@@ -739,6 +739,58 @@
         pointer-events: auto !important;
       }
     }
+
+    /* ==============================================================
+       3. GRAPH-BADGE FEINJUSTIERUNG (MOBILE & DESKTOP)
+       Präzise Ausrichtung an den Kurven-Punkten + kompaktere Schrift rechts
+       ============================================================== */
+    #chart-container {
+      height: 215px;
+    }
+    .chart-badge-pill {
+      padding: 3px 7px;
+      font-size: 8px;
+      line-height: 1.2;
+      gap: 4px;
+    }
+    .chart-badge-right .chart-badge-pill {
+      font-size: 7.5px;
+      padding: 2.5px 6px;
+      gap: 4px;
+    }
+    .chart-badge-pill .chart-badge-dot {
+      width: 5px;
+      height: 5px;
+      flex-shrink: 0;
+    }
+    .chart-pos-1 { left: 4%; top: 13%; }
+    .chart-pos-2 { right: 0%; left: auto; top: 26.5%; }
+    .chart-pos-3 { left: 41%; top: 61%; }
+    .chart-pos-4 { right: 0.5%; left: auto; top: 46.5%; }
+
+    @media (min-width: 640px) {
+      #chart-container {
+        height: 310px;
+      }
+      .chart-badge-pill {
+        padding: 4px 10px;
+        font-size: 10px;
+        gap: 6px;
+      }
+      .chart-badge-right .chart-badge-pill {
+        font-size: 9px;
+        padding: 3.5px 9px;
+        gap: 5px;
+      }
+      .chart-badge-pill .chart-badge-dot {
+        width: 6px;
+        height: 6px;
+      }
+      .chart-pos-1 { left: 13%; top: 6%; }
+      .chart-pos-2 { left: 38%; right: auto; top: 19%; }
+      .chart-pos-3 { left: 45%; top: 71%; }
+      .chart-pos-4 { right: 1.5%; left: auto; top: 47%; }
+    }
   
   </style>
 </head>
@@ -1365,37 +1417,37 @@
     </div>
 
     <!-- Kompakte Zeichenfläche -->
-    <div id="chart-container" class="relative w-full h-[270px] sm:h-[310px] select-none">
+    <div id="chart-container" class="relative w-full select-none">
       
-      <!-- 1. LABEL (Kleiner): Roter Marktstandard-Peak -->
-      <div class="chart-label transition-all duration-700 ease-out absolute z-20 pointer-events-none opacity-0 translate-y-1" style="left: 16%; top: 5%;" data-delay="800">
-        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#1a0f10]/80 border border-red-500/40 text-[9px] sm:text-[10px] font-display font-semibold text-red-300 whitespace-nowrap">
-          <span class="w-1.5 h-1.5 rounded-full bg-red-400"></span>
+      <!-- 1. LABEL: Roter Marktstandard-Peak -->
+      <div class="chart-label chart-pos-1 transition-all duration-700 ease-out absolute z-20 pointer-events-none opacity-0 translate-y-1" data-delay="800">
+        <div class="chart-badge-pill inline-flex items-center rounded bg-[#1a0f10]/85 border border-red-500/40 font-display font-semibold text-red-300 whitespace-nowrap">
+          <span class="chart-badge-dot rounded-full bg-red-400"></span>
           <span data-i18n="graph.label1">Marktstandard: Kurzer Peak</span>
         </div>
       </div>
 
-      <!-- 2. LABEL (Kleiner): YourGaya +60% Steady-Flow Plateau -->
-      <div class="chart-label transition-all duration-700 ease-out absolute z-20 pointer-events-none opacity-0 translate-y-1" style="left: 35%; top: 20%;" data-delay="1700">
-        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#0c2219]/85 border border-[#d4af37]/80 text-[9px] sm:text-[10px] font-display font-bold tracking-wider uppercase text-[#f3d478] whitespace-nowrap">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#f3d478] animate-pulse"></span>
+      <!-- 2. LABEL: YourGaya Konstante Energie & Fokus -->
+      <div class="chart-label chart-pos-2 chart-badge-right transition-all duration-700 ease-out absolute z-20 pointer-events-none opacity-0 translate-y-1" data-delay="1700">
+        <div class="chart-badge-pill inline-flex items-center rounded bg-[#0c2219]/85 border border-[#d4af37]/80 font-display font-bold tracking-wider uppercase text-[#f3d478] whitespace-nowrap">
+          <span class="chart-badge-dot rounded-full bg-[#f3d478] animate-pulse"></span>
           <span data-i18n="graph.label2">YOURGAYA: Konstante Energie &amp; Fokus</span>
         </div>
       </div>
 
-      <!-- 3. LABEL (Kleiner): Roter Leistungs-Crash (-25%) -->
-      <div class="chart-label transition-all duration-700 ease-out absolute z-20 pointer-events-none opacity-0 translate-y-1" style="left: 44%; top: 76%;" data-delay="2400">
-        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#1a0f10]/80 border border-red-500/35 text-[9px] sm:text-[10px] font-display font-medium text-red-400 whitespace-nowrap">
-          <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+      <!-- 3. LABEL: Roter Leistungs-Crash -->
+      <div class="chart-label chart-pos-3 transition-all duration-700 ease-out absolute z-20 pointer-events-none opacity-0 translate-y-1" data-delay="2400">
+        <div class="chart-badge-pill inline-flex items-center rounded bg-[#1a0f10]/85 border border-red-500/35 font-display font-medium text-red-400 whitespace-nowrap">
+          <span class="chart-badge-dot rounded-full bg-red-500"></span>
           <span data-i18n="graph.label3">Leistungs-Crash</span>
         </div>
       </div>
 
-      <!-- 4. LABEL (Kleiner): YourGaya Soft Landing (endet bei 0%) -->
-      <div class="chart-label transition-all duration-700 ease-out absolute z-20 pointer-events-none opacity-0 translate-y-1" style="right: 2%; top: 43%;" data-delay="3200">
-        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#0c2219]/85 border border-[#d4af37]/50 text-[9px] sm:text-[10px] font-display font-semibold text-[#e5c875] whitespace-nowrap">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#e5c875]"></span>
-          <span data-i18n="graph.label4">Sanftes Ausklingen ohne Absturz</span>
+      <!-- 4. LABEL: YourGaya Soft Landing (endet bei 0%) -->
+      <div class="chart-label chart-pos-4 chart-badge-right transition-all duration-700 ease-out absolute z-20 pointer-events-none opacity-0 translate-y-1" data-delay="3200">
+        <div class="chart-badge-pill inline-flex items-center rounded bg-[#0c2219]/85 border border-[#d4af37]/50 font-display font-semibold text-[#e5c875] whitespace-nowrap">
+          <span class="chart-badge-dot rounded-full bg-[#e5c875]"></span>
+          <span data-i18n="graph.label4">Soft Landing. No Crash.</span>
         </div>
       </div>
 
@@ -2262,7 +2314,7 @@
         "graph.label1": "Marktstandard: Kurzer Peak",
         "graph.label2": "YOURGAYA: Konstante Energie & Fokus",
         "graph.label3": "Leistungs-Crash",
-        "graph.label4": "Sanftes Ausklingen ohne Absturz",
+        "graph.label4": "Soft Landing. No Crash.",
 
         "waitlist.subtitle": "Sei von Anfang an dabei.",
         "waitlist.desc": "Wähle deine Sportart, setze dich auf die exklusive Warteliste für den ersten Produkt-Release und erfahre als Erster von YourGaya.",
@@ -2345,7 +2397,7 @@
         "graph.label1": "Market Standard: Short Peak",
         "graph.label2": "YOURGAYA: Steady Energy & Focus",
         "graph.label3": "Performance Crash",
-        "graph.label4": "Smooth Finish Without Crash",
+        "graph.label4": "Soft Landing. No Crash.",
 
         "waitlist.subtitle": "Be there from the very beginning.",
         "waitlist.desc": "Select your sport, secure your spot on the exclusive waitlist for our first product release, and be the first to experience YourGaya.",
