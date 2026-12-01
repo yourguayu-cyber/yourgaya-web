@@ -668,9 +668,54 @@
   }
 
     /* ==============================================================
-       1. MOBILE HEADER TEXT ANPASSUNG (NUR FÜR SMARTPHONES / < 640px)
-       Kompaktere Texte, perfekte Lesbarkeit, jeder Satz auf eigener Zeile
+       1. HERO HEADER TYPOGRAFIE & FARBABSTIMMUNG (DESKTOP & MOBILE)
+       - FUEL YOUR NEXT CHAPTER minimal weniger grell/hell
+       - Gesamter Hero-Textblock minimal kleiner & ausgewogener
        ============================================================== */
+    #hero-title {
+      color: rgba(236, 241, 238, 0.84);
+      font-size: 1.6rem;
+      line-height: 1.08;
+    }
+    #hero-title .hero-next-accent,
+    #hero-title span {
+      color: #218550;
+    }
+    #hero-subtitle {
+      font-size: 0.8rem;
+      line-height: 1.4;
+    }
+    #hero-note {
+      font-size: 0.68rem;
+      line-height: 1.38;
+    }
+
+    @media (min-width: 640px) {
+      #hero-title {
+        font-size: 2.55rem;
+      }
+      #hero-subtitle {
+        font-size: 1.02rem;
+        line-height: 1.5;
+      }
+      #hero-note {
+        font-size: 0.8125rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      #hero-title {
+        font-size: 3.15rem;
+      }
+      #hero-subtitle {
+        font-size: 1.12rem;
+        line-height: 1.5;
+      }
+      #hero-note {
+        font-size: 0.85rem;
+      }
+    }
+
     @media (max-width: 640px) {
       #hero-header-content {
         transform: translateY(0px);
@@ -678,20 +723,14 @@
         padding-bottom: 1rem;
       }
       #hero-title {
-        font-size: 1.85rem;
-        line-height: 1.1;
-        margin-bottom: 0.75rem;
+        margin-bottom: 0.7rem;
         letter-spacing: -0.01em;
       }
       #hero-subtitle {
-        font-size: 0.82rem;
-        line-height: 1.38;
-        margin-bottom: 0.65rem;
+        margin-bottom: 0.6rem;
       }
       #hero-note {
-        font-size: 0.72rem;
-        line-height: 1.32;
-        margin-bottom: 1rem;
+        margin-bottom: 0.95rem;
       }
     }
 
@@ -931,20 +970,20 @@
 
     <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-12 w-full py-10 sm:py-20 lg:py-24">
       <div id="hero-header-content" class="max-w-xl transition-all duration-300">
-        <p class="font-display text-[10.5px] sm:text-xs md:text-sm tracking-[0.22em] text-gray-300 uppercase mb-2.5 sm:mb-4 flex items-center gap-2">
+        <p class="font-display text-[10px] sm:text-[11px] md:text-xs tracking-[0.22em] text-gray-300 uppercase mb-2 sm:mb-3.5 flex items-center gap-2">
           <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-gayaAccent animate-ping"></span>
           <span data-i18n="hero.badge">YOURGAYA – PRE-LAUNCH 2026</span>
         </p>
-        <h1 id="hero-title" data-i18n="hero.title" class="font-display font-extrabold text-2xl sm:text-5xl lg:text-6xl leading-[1.08] tracking-wide uppercase text-white mb-3.5 sm:mb-6">
+        <h1 id="hero-title" data-i18n="hero.title" class="font-display font-extrabold leading-[1.08] tracking-wide uppercase mb-3 sm:mb-5">
           FUEL YOUR<br>
-          <span class="text-[#28a362]">NEXT</span> CHAPTER.
+          <span class="hero-next-accent">NEXT</span> CHAPTER.
         </h1>
-        <p id="hero-subtitle" data-i18n="hero.subtitle" class="text-xs sm:text-lg md:text-xl font-medium text-white mb-3 sm:mb-3 leading-snug sm:leading-normal">
-          Eine neue Ära natürlicher Energie.<br>
+        <p id="hero-subtitle" data-i18n="hero.subtitle" class="font-medium text-white/90 mb-2.5 sm:mb-3">
+          Dein natürliches Energy Upgrade.<br>
           Performance &amp; Fokus der nächsten Generation.<br>
-          Spürbar schneller im Ziel. Kein Leistungseinbruch.
+          Kein Leistungseinbruch. Kein Aufgeben.
         </p>
-        <p id="hero-note" data-i18n="hero.note" class="text-[10px] sm:text-sm md:text-[14.5px] text-gray-300/80 sm:text-gray-300 leading-snug sm:leading-relaxed mb-4 sm:mb-7 max-w-lg">
+        <p id="hero-note" data-i18n="hero.note" class="text-gray-300/80 sm:text-gray-300 mb-4 sm:mb-7 max-w-lg">
           Hinweis: Zum Schutz unserer Entwicklung veröffentlichen wir das Produkt sowie die genaue Zusammensetzung erst zum offiziellen Launch.
         </p>
         <div id="hero-cta-buttons" class="flex flex-wrap items-center gap-2.5 sm:gap-4">
@@ -2280,8 +2319,8 @@
         "nav.langLabel": "Sprache / Language",
 
         "hero.badge": "YOURGAYA – PRE-LAUNCH 2026",
-        "hero.title": "FUEL YOUR<br><span class=\"text-[#28a362]\">NEXT</span> CHAPTER.",
-        "hero.subtitle": "Eine neue Ära natürlicher Energie.<br>Performance &amp; Fokus der nächsten Generation.<br>Spürbar schneller im Ziel. Kein Leistungseinbruch.",
+        "hero.title": "FUEL YOUR<br><span class=\"hero-next-accent\">NEXT</span> CHAPTER.",
+        "hero.subtitle": "Dein natürliches Energy Upgrade.<br>Performance &amp; Fokus der nächsten Generation.<br>Kein Leistungseinbruch. Kein Aufgeben.",
         "hero.note": "Hinweis: Zum Schutz unserer Entwicklung veröffentlichen wir das Produkt sowie die genaue Zusammensetzung erst zum offiziellen Launch.",
         "hero.btnDiscover": "DISCOVER YOURGAYA",
         "hero.btnPhysio": "ZUR PHYSIOLOGIE",
@@ -2363,8 +2402,8 @@
         "nav.langLabel": "Language / Sprache",
 
         "hero.badge": "YOURGAYA – PRE-LAUNCH 2026",
-        "hero.title": "FUEL YOUR<br><span class=\"text-[#28a362]\">NEXT</span> CHAPTER.",
-        "hero.subtitle": "A new era of natural energy.<br>Next-generation performance &amp; focus.<br>Noticeably faster at the finish line. Zero performance crash.",
+        "hero.title": "FUEL YOUR<br><span class=\"hero-next-accent\">NEXT</span> CHAPTER.",
+        "hero.subtitle": "Your natural energy upgrade.<br>Next-generation performance &amp; focus.<br>Zero performance crash. Never give up.",
         "hero.note": "Note: To protect our proprietary development, the product and its exact composition will be unveiled at the official launch.",
         "hero.btnDiscover": "DISCOVER YOURGAYA",
         "hero.btnPhysio": "EXPLORE PHYSIOLOGY",
