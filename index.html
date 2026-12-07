@@ -1651,8 +1651,9 @@
               Wähle deine Sportart, setze dich auf die exklusive Warteliste für den ersten Produkt-Release und erfahre als Erster von YourGaya.
             </p>
 
-            <!-- Interaktives Waitlist-Formular -->
-            <form id="waitlist-form" class="space-y-3" onsubmit="handleWaitlistSubmit(event)">
+            <!-- Interaktives Waitlist-Formular (verbunden mit Mailchimp) -->
+            <form id="waitlist-form" action="https://yourgaya.us8.list-manage.com/subscribe/post?u=db4604be49f97564ec2be8f5f&amp;id=7986d2e6c4&amp;f_id=00e2d3e1f0" method="post" target="mc-hidden-iframe" class="space-y-3" onsubmit="handleWaitlistSubmit(event)">
+              <input type="hidden" id="mc-sportart-hidden" name="SPORTART" value="">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <!-- Sportart-Auswahl -->
                 <div class="relative">
@@ -1693,13 +1694,18 @@
                   <label for="email-input" data-i18n="waitlist.emailLabel" class="block font-display text-[9.5px] tracking-[0.2em] uppercase text-gray-300 mb-1 font-semibold">
                     Deine E-Mail-Adresse *
                   </label>
-                  <input id="email-input" type="email" required="" data-i18n-placeholder="waitlist.emailPlaceholder" placeholder="E-Mail-Adresse eingeben" class="w-full bg-white/5 border border-white/20 focus:border-gayaAccent text-white placeholder-gray-400 text-xs px-3.5 py-3 rounded-sm outline-none transition">
+                  <input id="email-input" name="EMAIL" type="email" required="" data-i18n-placeholder="waitlist.emailPlaceholder" placeholder="E-Mail-Adresse eingeben" class="w-full bg-white/5 border border-white/20 focus:border-gayaAccent text-white placeholder-gray-400 text-xs px-3.5 py-3 rounded-sm outline-none transition">
                 </div>
               </div>
 
+              <!-- Mailchimp Bot-Schutz (Honeypot) -->
+              <div aria-hidden="true" style="position: absolute; left: -5000px;">
+                <input type="text" name="b_db4604be49f97564ec2be8f5f_7986d2e6c4" tabindex="-1" value="">
+              </div>
+
               <div class="flex flex-col sm:flex-row sm:items-center gap-3 pt-1">
-                <button type="submit" class="bg-[#bbf46d] hover:bg-[#aef058] text-[#051a11] font-display font-bold text-xs tracking-[0.18em] uppercase px-7 py-3.5 rounded-lg transition shadow-md shadow-lime-500/10 flex items-center justify-center gap-2 group">
-                  <span>JOIN THE WAITLIST</span>
+                <button id="waitlist-submit-btn" type="submit" class="bg-[#bbf46d] hover:bg-[#aef058] text-[#051a11] font-display font-bold text-xs tracking-[0.18em] uppercase px-7 py-3.5 rounded-lg transition shadow-md shadow-lime-500/10 flex items-center justify-center gap-2 group cursor-pointer">
+                  <span id="waitlist-submit-label">JOIN THE WAITLIST</span>
                   <span class="group-hover:translate-x-1 transition">→</span>
                 </button>
                 <span data-i18n="waitlist.badge" class="text-[11px] text-gray-400 tracking-wide">
@@ -1711,7 +1717,11 @@
               <div id="waitlist-success" data-i18n="waitlist.success" class="hidden p-3 bg-gayaGreen/80 border border-gayaAccent/40 rounded text-xs text-gayaAccent font-medium">
                 ✓ Perfekt! Du stehst mit deiner Sportart auf der Liste für den ersten YourGaya Produkt-Release.
               </div>
+
+              <!-- Fehlermeldung -->
+              <div id="waitlist-error" class="hidden p-3 bg-red-950/80 border border-red-500/40 rounded text-xs text-red-300 font-medium"></div>
             </form>
+            <iframe name="mc-hidden-iframe" id="mc-hidden-iframe" title="Mailchimp Submission" style="display:none;width:0;height:0;border:0;"></iframe>
           </div>
         </div>
 
@@ -2109,31 +2119,126 @@
       }
     }
 
-    // WARTELISTEN SUBMIT
+    // WARTELISTEN SUBMIT (MAILCHIMP ANBINDUNG)
     function handleWaitlistSubmit(event) {
       event.preventDefault();
+      const form = event.target;
       const sportSelect = document.getElementById('sport-select');
       const customSportInput = document.getElementById('custom-sport-input');
+      const hiddenSportInput = document.getElementById('mc-sportart-hidden');
       const emailInput = document.getElementById('email-input');
       const successMsg = document.getElementById('waitlist-success');
+      const errorMsg = document.getElementById('waitlist-error');
+      const submitBtn = document.getElementById('waitlist-submit-btn');
+      const submitLabel = document.getElementById('waitlist-submit-label');
 
       let sport = sportSelect ? sportSelect.value : '';
       if (sport === 'custom' && customSportInput && customSportInput.value.trim()) {
         sport = customSportInput.value.trim();
       }
 
-      const email = emailInput ? emailInput.value : '';
+      const email = emailInput ? emailInput.value.trim() : '';
+      if (!sport || !email) return;
 
-      if (sport && email) {
-        successMsg.textContent = `✓ Perfekt! Du bist für "${sport}" mit ${email} erfolgreich auf der Vorab-Warteliste für den ersten YourGaya Release eingetragen.`;
-        successMsg.classList.remove('hidden');
-        event.target.reset();
+      if (hiddenSportInput) {
+        hiddenSportInput.value = sport;
+      }
+
+      const isEn = typeof currentLang !== 'undefined' && currentLang === 'en';
+
+      if (successMsg) successMsg.classList.add('hidden');
+      if (errorMsg) errorMsg.classList.add('hidden');
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitLabel) submitLabel.textContent = isEn ? 'JOINING...' : 'WIRD EINGETRAGEN...';
+
+      function finishSuccess(alreadySubscribed) {
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitLabel) submitLabel.textContent = 'JOIN THE WAITLIST';
+        if (successMsg) {
+          if (alreadySubscribed) {
+            successMsg.textContent = isEn
+              ? `✓ You're already on the priority waitlist with ${email} for "${sport}".`
+              : `✓ Du stehst mit ${email} bereits für "${sport}" auf der Vorab-Warteliste.`;
+          } else {
+            successMsg.textContent = isEn
+              ? `✓ Perfect! You're on the priority waitlist for "${sport}" with ${email} for the first YourGaya release.`
+              : `✓ Perfekt! Du bist für "${sport}" mit ${email} erfolgreich auf der Vorab-Warteliste für den ersten YourGaya Release eingetragen.`;
+          }
+          successMsg.classList.remove('hidden');
+        }
+        form.reset();
         if (customSportInput) {
           customSportInput.required = false;
           const container = document.getElementById('custom-sport-container');
           if (container) container.classList.add('hidden');
         }
       }
+
+      function finishError(rawMessage) {
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitLabel) submitLabel.textContent = 'JOIN THE WAITLIST';
+        const tmp = document.createElement('div');
+        tmp.innerHTML = rawMessage || '';
+        const cleanText = (tmp.textContent || tmp.innerText || '').trim();
+        if (errorMsg) {
+          errorMsg.textContent = cleanText || (isEn
+            ? 'Please check your email address and try again.'
+            : 'Bitte überprüfe deine E-Mail-Adresse und versuche es erneut.');
+          errorMsg.classList.remove('hidden');
+        }
+      }
+
+      const callbackName = 'mcCallback_' + Date.now();
+      let settled = false;
+
+      const fallbackTimer = setTimeout(() => {
+        if (settled) return;
+        settled = true;
+        try { delete window[callbackName]; } catch (e) {}
+        form.submit();
+        finishSuccess(false);
+      }, 4500);
+
+      window[callbackName] = function(data) {
+        if (settled) return;
+        settled = true;
+        clearTimeout(fallbackTimer);
+        try { delete window[callbackName]; } catch (e) {}
+        if (scriptEl && scriptEl.parentNode) scriptEl.parentNode.removeChild(scriptEl);
+
+        if (data && data.result === 'success') {
+          finishSuccess(false);
+        } else {
+          const msg = (data && data.msg) ? String(data.msg) : '';
+          if (msg.toLowerCase().includes('already subscribed') || msg.toLowerCase().includes('bereits')) {
+            finishSuccess(true);
+          } else {
+            finishError(msg);
+          }
+        }
+      };
+
+      const mcJsonUrl =
+        'https://yourgaya.us8.list-manage.com/subscribe/post-json' +
+        '?u=db4604be49f97564ec2be8f5f' +
+        '&id=7986d2e6c4' +
+        '&f_id=00e2d3e1f0' +
+        '&EMAIL=' + encodeURIComponent(email) +
+        '&SPORTART=' + encodeURIComponent(sport) +
+        '&b_db4604be49f97564ec2be8f5f_7986d2e6c4=' +
+        '&c=' + encodeURIComponent(callbackName);
+
+      const scriptEl = document.createElement('script');
+      scriptEl.src = mcJsonUrl;
+      scriptEl.onerror = function() {
+        if (settled) return;
+        settled = true;
+        clearTimeout(fallbackTimer);
+        try { delete window[callbackName]; } catch (e) {}
+        form.submit();
+        finishSuccess(false);
+      };
+      document.body.appendChild(scriptEl);
     }
 
     // ================= MODAL FENSTER (IMPRESSUM, DATENSCHUTZ, KONTAKT) =================
