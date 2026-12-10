@@ -803,7 +803,7 @@
       flex-shrink: 0;
     }
     .chart-pos-1 { left: 4%; top: 13%; }
-    .chart-pos-2 { left: 44%; right: auto; top: 29.5%; }
+    .chart-pos-2 { left: 44%; right: auto; top: 24.5%; }
     .chart-pos-3 { left: 41%; top: 63.5%; }
     .chart-pos-4 { right: 0.5%; left: auto; top: 46.5%; }
 
@@ -826,7 +826,7 @@
         height: 6px;
       }
       .chart-pos-1 { left: 13%; top: 6%; }
-      .chart-pos-2 { left: 46.5%; right: auto; top: 25.5%; }
+      .chart-pos-2 { left: 46%; right: auto; top: 19%; }
       .chart-pos-3 { left: 45%; top: 75.5%; }
       .chart-pos-4 { right: 1.5%; left: auto; top: 47%; }
     }
@@ -872,9 +872,9 @@
           CONTACT
         </a>
 
-        <!-- Early Access Button -->
-        <a href="#waitlist" class="bg-[#bbf46d] hover:bg-[#aef058] text-[#051a11] font-display font-bold text-xs px-4 lg:px-5 py-2.5 rounded-lg tracking-[0.14em] transition shadow-md shadow-lime-500/10 whitespace-nowrap ml-1">
-          <span data-i18n="nav.earlyAccess">EARLY ACCESS</span>
+        <!-- Early Access Link (dezent in der Navibar) -->
+        <a href="#waitlist" class="nav-item text-gray-200 hover:text-gayaAccent transition pb-1 whitespace-nowrap" data-i18n="nav.earlyAccess">
+          EARLY ACCESS
         </a>
 
         <!-- Clean Language Switcher Icon Button -->
@@ -898,7 +898,7 @@
           <span class="lang-mobile-indicator font-display text-[11px] font-bold tracking-wider text-gayaAccent">EN</span>
         </button>
 
-        <a href="#waitlist" class="bg-[#bbf46d] hover:bg-[#aef058] text-[#051a11] font-display font-bold text-[11px] px-3 py-1.5 rounded-lg tracking-[0.12em] transition whitespace-nowrap">
+        <a href="#waitlist" class="text-gray-200 hover:text-gayaAccent font-display font-semibold text-[11px] px-2 py-1.5 tracking-[0.14em] transition whitespace-nowrap">
           <span data-i18n="nav.earlyAccess">EARLY ACCESS</span>
         </a>
 
@@ -938,7 +938,7 @@
           <span class="text-[10px] text-gray-400">05</span>
         </a>
         <div class="pt-2">
-          <a href="#waitlist" onclick="closeMobileMenu()" class="block text-center bg-[#bbf46d] hover:bg-[#aef058] text-[#051a11] font-display font-bold text-xs py-3 rounded-lg tracking-[0.16em] transition shadow-lg shadow-lime-500/20">
+          <a href="#waitlist" onclick="closeMobileMenu()" class="block text-center border border-white/25 hover:border-gayaAccent text-white hover:text-gayaAccent font-display font-semibold text-xs py-3 rounded-lg tracking-[0.16em] transition">
             <span data-i18n="nav.earlyAccessDrawer">EARLY ACCESS SICHERN</span>
           </a>
         </div>
@@ -983,7 +983,7 @@
           Hinweis: Zum Schutz unserer Entwicklung veröffentlichen wir das Produkt sowie die genaue Zusammensetzung erst zum offiziellen Launch.
         </p>
         <div id="hero-cta-buttons" class="flex flex-wrap items-center gap-2.5 sm:gap-4">
-          <a href="#marathon" class="inline-flex items-center space-x-2 sm:space-x-3 border border-white/50 hover:border-gayaAccent hover:bg-gayaAccent hover:text-gayaDark text-white font-display text-[10px] sm:text-xs font-semibold tracking-[0.16em] sm:tracking-[0.2em] uppercase px-4 sm:px-7 py-2.5 sm:py-4 transition duration-300">
+          <a href="#marathon" class="inline-flex items-center space-x-2 sm:space-x-3 border border-[#bbf46d] bg-[#bbf46d] hover:bg-[#aef058] hover:border-[#aef058] text-[#051a11] font-display text-[10px] sm:text-xs font-bold tracking-[0.16em] sm:tracking-[0.2em] uppercase px-4 sm:px-7 py-2.5 sm:py-4 shadow-[0_0_25px_rgba(187,244,109,0.38)] hover:shadow-[0_0_32px_rgba(187,244,109,0.55)] transition duration-300">
             <span data-i18n="hero.btnDiscover">ENTDECKE YOURGAYA</span>
             <span>→</span>
           </a>
@@ -1534,12 +1534,12 @@
         <!-- ROTE KURVE: Startet bei 0% (80, 210) -> Peak (+80%) -> Crash (-25%) -> Endet exakt bei 0% (780, 210) -->
         <path id="red-curve" d="M 80 210 C 130 95, 175 55, 215 55 C 260 55, 305 165, 345 210 C 395 262, 455 268, 515 265 C 610 260, 700 225, 780 210" fill="none" stroke="#d9534f" stroke-width="2.3" stroke-linecap="round" style="stroke-dasharray: 878.319; stroke-dashoffset: 878.319; transition: stroke-dashoffset 4.2s cubic-bezier(0.22, 1, 0.36, 1);"></path>
 
-        <!-- YOURGAYA GRÜNE KURVE: Optimaler Anfangs-Peak (228, 74) -> sanftes Einpendeln Richtung FLOW bis 60 min (430, 115) -> ruhiger, konstanter Abfall bis zur BASIS (780, 210) -->
-        <path id="gold-curve" d="M 80 210 C 126 108, 180 74, 228 74 C 275 74, 365 97.4, 430 115 C 545 146.2, 665 178.8, 780 210" fill="none" stroke="#bbf46d" stroke-width="3.2" stroke-linecap="round" filter="url(#yourgaya-green-glow)" style="stroke-dasharray: 785; stroke-dashoffset: 785; transition: stroke-dashoffset 4.2s cubic-bezier(0.22, 1, 0.36, 1);"></path>
+        <!-- YOURGAYA GRÜNE KURVE: Gleiche Peak-Höhe (y=74), ca. 8 Min. nach dem roten Peak (x=262) -> leichter Abfall in hohe Konstanz (x=380 bis x=615) -> etwas stärkeres Soft Landing auf BASIS (780, 210) -->
+        <path id="gold-curve" d="M 80 210 C 135 115, 205 74, 262 74 C 305 74, 340 88.6, 380 92 C 440 97.1, 555 101.2, 615 112 C 675 122.8, 730 178, 780 210" fill="none" stroke="#bbf46d" stroke-width="3.2" stroke-linecap="round" filter="url(#yourgaya-green-glow)" style="stroke-dasharray: 790; stroke-dashoffset: 790; transition: stroke-dashoffset 4.2s cubic-bezier(0.22, 1, 0.36, 1);"></path>
 
         <!-- Dezente Punkte auf den Kurven (inkl. gemeinsamem Endpunkt bei 180 min / BASIS) -->
         <circle class="chart-dot transition-opacity duration-500 opacity-0" data-delay="800" cx="215" cy="55" r="3.5" fill="#d9534f"></circle>
-        <circle class="chart-dot transition-opacity duration-500 opacity-0" data-delay="1700" cx="430" cy="115" r="4" fill="#bbf46d"></circle>
+        <circle class="chart-dot transition-opacity duration-500 opacity-0" data-delay="1700" cx="430" cy="95.5" r="4" fill="#bbf46d"></circle>
         <circle class="chart-dot transition-opacity duration-500 opacity-0" data-delay="2400" cx="490" cy="265" r="3.5" fill="#d9534f"></circle>
         <circle class="chart-dot transition-opacity duration-500 opacity-0" data-delay="3200" cx="780" cy="210" r="4.5" fill="#bbf46d"></circle>
       </svg>
@@ -2052,7 +2052,8 @@
         { ids: ['marathon', 'cycling', 'hyrox'], navHref: '#marathon' },
         { ids: ['graph-section', 'kinetik'], navHref: '#graph-section' },
         { ids: ['multi-sport'], navHref: '#multi-sport' },
-        { ids: ['waitlist', 'investors'], navHref: '#investors' }
+        { ids: ['waitlist'], navHref: '#waitlist' },
+        { ids: ['investors'], navHref: '#investors' }
       ];
 
       function updateScrollSpy() {
