@@ -803,7 +803,7 @@
       flex-shrink: 0;
     }
     .chart-pos-1 { left: 4%; top: 13%; }
-    .chart-pos-2 { right: 0%; left: auto; top: 26.5%; }
+    .chart-pos-2 { left: 44%; right: auto; top: 29.5%; }
     .chart-pos-3 { left: 41%; top: 63.5%; }
     .chart-pos-4 { right: 0.5%; left: auto; top: 46.5%; }
 
@@ -826,7 +826,7 @@
         height: 6px;
       }
       .chart-pos-1 { left: 13%; top: 6%; }
-      .chart-pos-2 { left: 46%; right: auto; top: 17.5%; }
+      .chart-pos-2 { left: 46.5%; right: auto; top: 25.5%; }
       .chart-pos-3 { left: 45%; top: 75.5%; }
       .chart-pos-4 { right: 1.5%; left: auto; top: 47%; }
     }
@@ -862,9 +862,8 @@
         <a href="#marathon" class="nav-item text-gray-200 hover:text-white transition pb-1 whitespace-nowrap" data-i18n="nav.sports">
           SPORTS
         </a>
-        <a href="#graph-section" class="nav-item text-gray-200 hover:text-gayaGoldBright transition pb-1 flex items-center gap-1.5 whitespace-nowrap">
-          <span class="w-1.5 h-1.5 rounded-full bg-gayaGold animate-pulse"></span>
-          <span data-i18n="nav.physio">PERFORMANCE</span>
+        <a href="#graph-section" class="nav-item text-gray-200 hover:text-gayaGoldBright transition pb-1 whitespace-nowrap" data-i18n="nav.physio">
+          PERFORMANCE
         </a>
         <a href="#multi-sport" class="nav-item text-gray-200 hover:text-white transition pb-1 whitespace-nowrap" data-i18n="nav.about">
           ABOUT
@@ -927,10 +926,7 @@
           <span class="text-[10px] text-gray-400">02</span>
         </a>
         <a href="#graph-section" onclick="closeMobileMenu()" class="mobile-nav-link text-gray-200 hover:text-gayaGoldBright py-2.5 border-b border-white/5 transition flex items-center justify-between">
-          <span class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-gayaGold animate-pulse"></span>
-            <span data-i18n="nav.physio">PERFORMANCE</span>
-          </span>
+          <span data-i18n="nav.physio">PERFORMANCE</span>
           <span class="text-[10px] text-gayaGold">03</span>
         </a>
         <a href="#multi-sport" onclick="closeMobileMenu()" class="mobile-nav-link text-gray-200 hover:text-white py-2.5 border-b border-white/5 transition flex items-center justify-between">
@@ -1542,12 +1538,12 @@
         <!-- ROTE KURVE: Startet bei 0% (80, 210) -> Peak (+80%) -> Crash (-25%) -> Endet exakt bei 0% (780, 210) -->
         <path id="red-curve" d="M 80 210 C 130 95, 175 55, 215 55 C 260 55, 305 165, 345 210 C 395 262, 455 268, 515 265 C 610 260, 700 225, 780 210" fill="none" stroke="#d9534f" stroke-width="2.3" stroke-linecap="round" style="stroke-dasharray: 878.319; stroke-dashoffset: 878.319; transition: stroke-dashoffset 4.2s cubic-bezier(0.22, 1, 0.36, 1);"></path>
 
-        <!-- YOURGAYA GRÜNE KURVE: Steigt nah an den roten Peak an -> leicht höherer Anfangs-Peak (y=74) -> flacht minimal ab -> konstantes Plateau (y=89.5) -> Soft Landing auf BASIS (780, 210) -->
-        <path id="gold-curve" d="M 80 210 C 126 108, 180 74, 228 74 C 262 74, 290 89, 325 89 C 405 89, 485 90, 565 91 C 655 93, 725 158, 780 210" fill="none" stroke="#bbf46d" stroke-width="3.2" stroke-linecap="round" filter="url(#yourgaya-green-glow)" style="stroke-dasharray: 792; stroke-dashoffset: 792; transition: stroke-dashoffset 4.2s cubic-bezier(0.22, 1, 0.36, 1);"></path>
+        <!-- YOURGAYA GRÜNE KURVE: Optimaler Anfangs-Peak (228, 74) -> sanftes Einpendeln Richtung FLOW bis 60 min (430, 115) -> ruhiger, konstanter Abfall bis zur BASIS (780, 210) -->
+        <path id="gold-curve" d="M 80 210 C 126 108, 180 74, 228 74 C 275 74, 365 97.4, 430 115 C 545 146.2, 665 178.8, 780 210" fill="none" stroke="#bbf46d" stroke-width="3.2" stroke-linecap="round" filter="url(#yourgaya-green-glow)" style="stroke-dasharray: 785; stroke-dashoffset: 785; transition: stroke-dashoffset 4.2s cubic-bezier(0.22, 1, 0.36, 1);"></path>
 
         <!-- Dezente Punkte auf den Kurven (inkl. gemeinsamem Endpunkt bei 180 min / BASIS) -->
         <circle class="chart-dot transition-opacity duration-500 opacity-0" data-delay="800" cx="215" cy="55" r="3.5" fill="#d9534f"></circle>
-        <circle class="chart-dot transition-opacity duration-500 opacity-0" data-delay="1700" cx="430" cy="89.5" r="4" fill="#bbf46d"></circle>
+        <circle class="chart-dot transition-opacity duration-500 opacity-0" data-delay="1700" cx="430" cy="115" r="4" fill="#bbf46d"></circle>
         <circle class="chart-dot transition-opacity duration-500 opacity-0" data-delay="2400" cx="490" cy="265" r="3.5" fill="#d9534f"></circle>
         <circle class="chart-dot transition-opacity duration-500 opacity-0" data-delay="3200" cx="780" cy="210" r="4.5" fill="#bbf46d"></circle>
       </svg>
