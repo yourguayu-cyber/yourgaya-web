@@ -826,7 +826,7 @@
         height: 6px;
       }
       .chart-pos-1 { left: 13%; top: 6%; }
-      .chart-pos-2 { left: 46%; right: auto; top: 19%; }
+      .chart-pos-2 { left: 46%; right: auto; top: 17.5%; }
       .chart-pos-3 { left: 45%; top: 75.5%; }
       .chart-pos-4 { right: 1.5%; left: auto; top: 47%; }
     }
@@ -981,7 +981,7 @@
         <p id="hero-subtitle" data-i18n="hero.subtitle" class="font-medium text-white/90 mb-2.5 sm:mb-3">
           Dein natürliches Energy Upgrade.<br>
           Performance &amp; Fokus der nächsten Generation.<br>
-          Voller Drive. Kein Aufgeben.
+          &nbsp;
         </p>
         <p id="hero-note" data-i18n="hero.note" class="text-gray-300/80 sm:text-gray-300 mb-4 sm:mb-7 max-w-lg">
           Hinweis: Zum Schutz unserer Entwicklung veröffentlichen wir das Produkt sowie die genaue Zusammensetzung erst zum offiziellen Launch.
@@ -1475,8 +1475,8 @@
 
       <!-- 2. LABEL: YourGaya Konstante Energie & Fokus -->
       <div class="chart-label chart-pos-2 chart-badge-right transition-all duration-700 ease-out absolute z-20 pointer-events-none opacity-0 translate-y-1" data-delay="1700">
-        <div class="chart-badge-pill inline-flex items-center rounded bg-[#0c2219]/85 border border-[#d4af37]/80 font-display font-bold tracking-wider uppercase text-[#f3d478] whitespace-nowrap">
-          <span class="chart-badge-dot rounded-full bg-[#f3d478] animate-pulse"></span>
+        <div class="chart-badge-pill inline-flex items-center rounded bg-[#0c2219]/85 border border-[#bbf46d]/75 font-display font-bold tracking-wider uppercase text-[#bbf46d] whitespace-nowrap">
+          <span class="chart-badge-dot rounded-full bg-[#bbf46d] animate-pulse"></span>
           <span data-i18n="graph.label2">YOURGAYA</span>
         </div>
       </div>
@@ -1491,8 +1491,8 @@
 
       <!-- 4. LABEL: YourGaya Soft Landing (endet bei 0%) -->
       <div class="chart-label chart-pos-4 chart-badge-right transition-all duration-700 ease-out absolute z-20 pointer-events-none opacity-0 translate-y-1" data-delay="3200">
-        <div class="chart-badge-pill inline-flex items-center rounded bg-[#0c2219]/85 border border-[#d4af37]/50 font-display font-semibold text-[#e5c875] whitespace-nowrap">
-          <span class="chart-badge-dot rounded-full bg-[#e5c875]"></span>
+        <div class="chart-badge-pill inline-flex items-center rounded bg-[#0c2219]/85 border border-[#bbf46d]/55 font-display font-semibold text-[#bbf46d] whitespace-nowrap">
+          <span class="chart-badge-dot rounded-full bg-[#bbf46d]"></span>
           <span data-i18n="graph.label4">Soft Landing.</span>
         </div>
       </div>
@@ -1500,8 +1500,8 @@
       <!-- SCHMALERES SVG DIAGRAMM (Beide Linien starten & enden exakt bei 0% -> y=210) -->
       <svg viewBox="0 0 820 310" class="w-full h-full overflow-visible">
         <defs>
-          <filter id="gold-glow-subtle" x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="3.5" result="blur"></feGaussianBlur>
+          <filter id="yourgaya-green-glow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="3.8" result="blur"></feGaussianBlur>
             <feMerge>
               <feMergeNode in="blur"></feMergeNode>
               <feMergeNode in="SourceGraphic"></feMergeNode>
@@ -1542,14 +1542,14 @@
         <!-- ROTE KURVE: Startet bei 0% (80, 210) -> Peak (+80%) -> Crash (-25%) -> Endet exakt bei 0% (780, 210) -->
         <path id="red-curve" d="M 80 210 C 130 95, 175 55, 215 55 C 260 55, 305 165, 345 210 C 395 262, 455 268, 515 265 C 610 260, 700 225, 780 210" fill="none" stroke="#d9534f" stroke-width="2.3" stroke-linecap="round" style="stroke-dasharray: 878.319; stroke-dashoffset: 878.319; transition: stroke-dashoffset 4.2s cubic-bezier(0.22, 1, 0.36, 1);"></path>
 
-        <!-- GOLDENE KURVE: Startet bei 0% (80, 210) -> +60% Plateau (y~95) -> Soft Landing exakt auf 0% (780, 210) -->
-        <path id="gold-curve" d="M 80 210 C 130 140, 180 96, 245 95 C 390 93, 540 95, 635 115 C 700 132, 745 178, 780 210" fill="none" stroke="#ecc964" stroke-width="3.2" stroke-linecap="round" filter="url(#gold-glow-subtle)" style="stroke-dasharray: 775.6; stroke-dashoffset: 775.6; transition: stroke-dashoffset 4.2s cubic-bezier(0.22, 1, 0.36, 1);"></path>
+        <!-- YOURGAYA GRÜNE KURVE: Steigt nah an den roten Peak an -> leicht höherer Anfangs-Peak (y=74) -> flacht minimal ab -> konstantes Plateau (y=89.5) -> Soft Landing auf BASIS (780, 210) -->
+        <path id="gold-curve" d="M 80 210 C 126 108, 180 74, 228 74 C 262 74, 290 89, 325 89 C 405 89, 485 90, 565 91 C 655 93, 725 158, 780 210" fill="none" stroke="#bbf46d" stroke-width="3.2" stroke-linecap="round" filter="url(#yourgaya-green-glow)" style="stroke-dasharray: 792; stroke-dashoffset: 792; transition: stroke-dashoffset 4.2s cubic-bezier(0.22, 1, 0.36, 1);"></path>
 
-        <!-- Dezente Punkte auf den Kurven (inkl. gemeinsamem Endpunkt bei 180 min / 0%) -->
+        <!-- Dezente Punkte auf den Kurven (inkl. gemeinsamem Endpunkt bei 180 min / BASIS) -->
         <circle class="chart-dot transition-opacity duration-500 opacity-0" data-delay="800" cx="215" cy="55" r="3.5" fill="#d9534f"></circle>
-        <circle class="chart-dot transition-opacity duration-500 opacity-0" data-delay="1700" cx="430" cy="95" r="4" fill="#ecc964"></circle>
+        <circle class="chart-dot transition-opacity duration-500 opacity-0" data-delay="1700" cx="430" cy="89.5" r="4" fill="#bbf46d"></circle>
         <circle class="chart-dot transition-opacity duration-500 opacity-0" data-delay="2400" cx="490" cy="265" r="3.5" fill="#d9534f"></circle>
-        <circle class="chart-dot transition-opacity duration-500 opacity-0" data-delay="3200" cx="780" cy="210" r="4.5" fill="#ecc964"></circle>
+        <circle class="chart-dot transition-opacity duration-500 opacity-0" data-delay="3200" cx="780" cy="210" r="4.5" fill="#bbf46d"></circle>
       </svg>
 
     </div>
@@ -2422,7 +2422,7 @@
 
         "hero.badge": "YOURGAYA – PRE-LAUNCH 2026",
         "hero.title": "FUEL YOUR<br><span class=\"hero-next-accent\">NEXT</span> CHAPTER.",
-        "hero.subtitle": "Dein natürliches Energy Upgrade.<br>Performance &amp; Fokus der nächsten Generation.<br>Voller Drive. Kein Aufgeben.",
+        "hero.subtitle": "Dein natürliches Energy Upgrade.<br>Performance &amp; Fokus der nächsten Generation.<br>&nbsp;",
         "hero.note": "Hinweis: Zum Schutz unserer Entwicklung veröffentlichen wir das Produkt sowie die genaue Zusammensetzung erst zum offiziellen Launch.",
         "hero.btnDiscover": "DISCOVER YOURGAYA",
         "hero.btnPhysio": "ZUM PERFORMANCE-PROFIL",
@@ -2505,7 +2505,7 @@
 
         "hero.badge": "YOURGAYA – PRE-LAUNCH 2026",
         "hero.title": "FUEL YOUR<br><span class=\"hero-next-accent\">NEXT</span> CHAPTER.",
-        "hero.subtitle": "Your natural energy upgrade.<br>Next-generation performance &amp; focus.<br>Sustained drive. Never give up.",
+        "hero.subtitle": "Your natural energy upgrade.<br>Next-generation performance &amp; focus.<br>&nbsp;",
         "hero.note": "Note: To protect our proprietary development, the product and its exact composition will be unveiled at the official launch.",
         "hero.btnDiscover": "DISCOVER YOURGAYA",
         "hero.btnPhysio": "EXPLORE PERFORMANCE",
