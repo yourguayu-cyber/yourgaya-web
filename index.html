@@ -1015,7 +1015,7 @@
           Hinweis: Zum Schutz unserer Entwicklung veröffentlichen wir das Produkt sowie die genaue Zusammensetzung erst zum offiziellen Launch.
         </p>
         <div id="hero-cta-buttons" class="flex flex-wrap items-center gap-2.5 sm:gap-4">
-          <a id="hero-discover-btn" href="#marathon" class="inline-flex items-center space-x-2 sm:space-x-3 border border-[#218550] bg-[#218550] hover:bg-[#1b6e42] hover:border-[#1b6e42] text-white font-display text-[10px] sm:text-xs font-bold tracking-[0.16em] sm:tracking-[0.2em] uppercase px-4 sm:px-7 py-2.5 sm:py-4 shadow-[0_0_20px_rgba(33,133,80,0.35)] hover:shadow-[0_0_26px_rgba(27,110,66,0.50)] transition duration-300">
+          <a id="hero-discover-btn" href="#lineup" class="inline-flex items-center space-x-2 sm:space-x-3 border border-[#218550] bg-[#218550] hover:bg-[#1b6e42] hover:border-[#1b6e42] text-white font-display text-[10px] sm:text-xs font-bold tracking-[0.16em] sm:tracking-[0.2em] uppercase px-4 sm:px-7 py-2.5 sm:py-4 shadow-[0_0_20px_rgba(33,133,80,0.35)] hover:shadow-[0_0_26px_rgba(27,110,66,0.50)] transition duration-300">
             <span data-i18n="hero.btnDiscover">ENTDECKE YOURGAYA</span>
             <span>→</span>
           </a>
@@ -1024,7 +1024,7 @@
     </div>
 
     <!-- Scroll Down Indicator -->
-    <a href="#marathon" class="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center text-gray-300 hover:text-white transition group">
+    <a href="#lineup" class="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center text-gray-300 hover:text-white transition group">
       <span data-i18n="hero.scrollDown" class="font-display text-[9px] sm:text-[10px] tracking-[0.25em] uppercase mb-1.5 sm:mb-2">SCROLL DOWN</span>
       <svg class="w-4 h-4 sm:w-5 sm:h-5 animate-bounce text-gayaAccent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
@@ -1130,6 +1130,127 @@
     });
   });
 </script>
+
+<!-- ================= LINEUP SEKTION (TRANSPARENTER WALD-HINTERGRUND) ================= -->
+<style>
+  .lineup-glass-card {
+    background: linear-gradient(180deg, rgba(4, 18, 12, 0.46) 0%, rgba(3, 12, 8, 0.58) 100%);
+  }
+  .lineup-product-stage {
+    position: relative;
+    height: 220px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .lineup-product-stage::before {
+    content: '';
+    position: absolute;
+    bottom: 6px;
+    width: 175px;
+    height: 175px;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(33, 133, 80, 0.24) 0%, rgba(187, 244, 109, 0.06) 45%, transparent 72%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .lineup-product-img {
+    position: relative;
+    z-index: 1;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.78));
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .lineup-img-stick {
+    max-height: 188px;
+  }
+  .lineup-img-shot {
+    max-height: 182px;
+  }
+  .lineup-img-can {
+    max-height: 206px;
+  }
+  .lineup-item:hover .lineup-product-img {
+    transform: translateY(-4px) scale(1.03);
+  }
+  @media (max-width: 767px) {
+    .lineup-product-stage {
+      height: 190px;
+    }
+    .lineup-img-stick {
+      max-height: 165px;
+    }
+    .lineup-img-shot {
+      max-height: 160px;
+    }
+    .lineup-img-can {
+      max-height: 180px;
+    }
+  }
+</style>
+
+<section id="lineup" class="pt-6 pb-4 px-2 sm:px-4 lg:px-6">
+  <div class="w-full max-w-6xl xl:max-w-7xl mx-auto rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-black/45 backdrop-blur-md lineup-glass-card p-6 sm:p-8 lg:p-10">
+    
+    <!-- Kopfbereich: Titel, Slogan & Subline -->
+    <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+      <h2 data-i18n="lineup.title" class="font-display font-extrabold text-lg sm:text-2xl lg:text-[26px] tracking-wide uppercase text-white">
+        YOURGAYA LINEUP — REDEFINING ENDURANCE FUEL
+      </h2>
+      <p data-i18n="lineup.subtitle" class="font-display font-semibold text-xs sm:text-sm tracking-[0.18em] uppercase text-gayaAccent mt-1.5">
+        CLEAR &amp; CONSTANT ENERGY. STEADY FLOW.
+      </p>
+      <p data-i18n="lineup.desc" class="text-xs sm:text-sm text-gray-300 mt-2 leading-relaxed">
+        Ein modulares System für Sport, Fokus und Alltag in drei Formaten — vom kompakten Wettkampf-Boost bis zur erfrischenden Cold-Brew-Energie.
+      </p>
+    </div>
+
+    <!-- 3 Produkte nebeneinander -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-end text-center">
+      
+      <!-- Produkt 1: 25 ml Performance Stick -->
+      <div class="lineup-item flex flex-col items-center">
+        <div class="lineup-product-stage w-full mb-4">
+          <img src="product_stick.png" alt="YOURGAYA 25 ml Performance Stick" class="lineup-product-img lineup-img-stick">
+        </div>
+        <h3 data-i18n="lineup.p1Title" class="font-display font-bold text-xs sm:text-[13px] tracking-[0.14em] uppercase text-white">
+          25 ml · PERFORMANCE STICK
+        </h3>
+        <p data-i18n="lineup.p1Desc" class="text-[11px] sm:text-xs text-gray-300 mt-1">
+          Ausdauer &amp; Wettkampf · Ultraschnell &amp; kompakt
+        </p>
+      </div>
+
+      <!-- Produkt 2: 25 ml Energy Shot -->
+      <div class="lineup-item flex flex-col items-center">
+        <div class="lineup-product-stage w-full mb-4">
+          <img src="product_shot.png" alt="YOURGAYA 25 ml Energy Shot" class="lineup-product-img lineup-img-shot">
+        </div>
+        <h3 data-i18n="lineup.p2Title" class="font-display font-bold text-xs sm:text-[13px] tracking-[0.14em] uppercase text-white">
+          25 ml · ENERGY SHOT
+        </h3>
+        <p data-i18n="lineup.p2Desc" class="text-[11px] sm:text-xs text-gray-300 mt-1">
+          Fokus &amp; Training · Konzentrierte Kraft
+        </p>
+      </div>
+
+      <!-- Produkt 3: 250 ml Cold Brew Energy Drink -->
+      <div class="lineup-item flex flex-col items-center">
+        <div class="lineup-product-stage w-full mb-4">
+          <img src="product_can.png" alt="YOURGAYA 250 ml Cold Brew Energy Drink" class="lineup-product-img lineup-img-can">
+        </div>
+        <h3 data-i18n="lineup.p3Title" class="font-display font-bold text-xs sm:text-[13px] tracking-[0.14em] uppercase text-white">
+          250 ml · COLD BREW ENERGY DRINK
+        </h3>
+        <p data-i18n="lineup.p3Desc" class="text-[11px] sm:text-xs text-gray-300 mt-1">
+          Alltag, Gym &amp; Fokus · Erfrischende Energie
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
 
 <!-- ================= SPORT SEKTIONEN (KOMPAKTERES DESIGN, SCHMALERE VIDEOS, MARKANTER TEXT) ================= -->
   <!-- Videos sind schmaler (4 Cols) und dezent abgedunkelt, Banner (8 Cols) stechen mit klarer Info & Typo ins Auge -->
@@ -2080,7 +2201,7 @@
 
       // Section Mapping für ScrollSpy (Wunsch 1: Passt sich beim Scrollen automatisch an)
       const sectionMap = [
-        { ids: ['vision', 'hero-section'], navHref: '#vision' },
+        { ids: ['vision', 'hero-section', 'lineup'], navHref: '#vision' },
         { ids: ['marathon', 'cycling', 'hyrox'], navHref: '#marathon' },
         { ids: ['graph-section', 'kinetik'], navHref: '#graph-section' },
         { ids: ['multi-sport'], navHref: '#multi-sport' },
@@ -2451,6 +2572,26 @@
         "hero.note": "Hinweis: Zum Schutz unserer Entwicklung veröffentlichen wir das Produkt sowie die genaue Zusammensetzung erst zum offiziellen Launch.",
         "hero.btnDiscover": "ENTDECKE YOURGAYA",
         "hero.scrollDown": "SCROLL DOWN",
+
+        "lineup.title": "YOURGAYA LINEUP — REDEFINING ENDURANCE FUEL",
+        "lineup.subtitle": "CLEAR &amp; CONSTANT ENERGY. STEADY FLOW.",
+        "lineup.desc": "A modular system for sport, focus, and everyday performance in three formats — from the compact race boost to refreshing cold brew energy.",
+        "lineup.p1Title": "25 ml · PERFORMANCE STICK",
+        "lineup.p1Desc": "Endurance &amp; Competition · Ultra-fast &amp; compact",
+        "lineup.p2Title": "25 ml · ENERGY SHOT",
+        "lineup.p2Desc": "Focus &amp; Training · Concentrated power",
+        "lineup.p3Title": "250 ml · COLD BREW ENERGY DRINK",
+        "lineup.p3Desc": "Everyday, Gym &amp; Focus · Refreshing energy",
+
+        "lineup.title": "YOURGAYA LINEUP — REDEFINING ENDURANCE FUEL",
+        "lineup.subtitle": "CLEAR &amp; CONSTANT ENERGY. STEADY FLOW.",
+        "lineup.desc": "Ein modulares System für Sport, Fokus und Alltag in drei Formaten — vom kompakten Wettkampf-Boost bis zur erfrischenden Cold-Brew-Energie.",
+        "lineup.p1Title": "25 ml · PERFORMANCE STICK",
+        "lineup.p1Desc": "Ausdauer &amp; Wettkampf · Ultraschnell &amp; kompakt",
+        "lineup.p2Title": "25 ml · ENERGY SHOT",
+        "lineup.p2Desc": "Fokus &amp; Training · Konzentrierte Kraft",
+        "lineup.p3Title": "250 ml · COLD BREW ENERGY DRINK",
+        "lineup.p3Desc": "Alltag, Gym &amp; Fokus · Erfrischende Energie",
 
         "marathon.desc": "Lange Distanzen verlangen mehr als körperliche Ausdauer. Mentale Klarheit und ein magenschonendes Koffein-Upgrade ohne unnötigen Ballast spielen im Rennen eine entscheidende Rolle.",
         "marathon.challengeTitle": "DIE HERAUSFORDERUNG",
