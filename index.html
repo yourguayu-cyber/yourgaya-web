@@ -157,12 +157,12 @@
   <!-- Production Tailwind CSS (Lokal, vorkompiliert & minifiziert – ersetzt 124KB CDN) -->
   <link rel="stylesheet" href="tailwind.min.css">
 
-  <!-- Preload Critical Hero Media (Sofortige Anzeige ohne Verzögerung) -->
+  <!-- Preload Critical Hero Media (Video & Poster zuerst, danach Produktfotos & Hintergrund) -->
   <link rel="preload" as="image" href="hero_poster.jpg" fetchpriority="high">
-  <link rel="preload" as="image" href="forest_bg.jpg">
   <link rel="preload" as="image" href="product_stick.png">
   <link rel="preload" as="image" href="product_shot.png">
   <link rel="preload" as="image" href="product_can.png">
+  <link rel="preload" as="image" href="forest_bg.jpg">
   <style>
     :root {
       --bg-dark: #040d09;
@@ -995,7 +995,7 @@
   <!-- ================= HERO SECTION (DESIGN & TYPOGRAFIE EXAKT WIE REFERENZ) ================= -->
   <section id="vision" class="relative min-h-screen flex items-center pt-16 sm:pt-20 overflow-hidden">
     <div class="absolute inset-0 z-0 overflow-hidden">
-      <video id="hero-full-video" src="hero.mp4" poster="hero_poster.jpg" loop muted playsinline webkit-playsinline preload="metadata" class="w-full h-full object-cover object-center transform scale-[1.01]"></video>
+      <video id="hero-full-video" src="hero.mp4" poster="hero_poster.jpg" autoplay loop muted playsinline webkit-playsinline preload="auto" class="w-full h-full object-cover object-center transform scale-[1.01]"></video>
       <div class="absolute inset-0 bg-gradient-to-r from-gayaDark/95 via-gayaDark/75 to-transparent"></div>
       <div class="absolute inset-0 bg-gradient-to-t from-gayaDark via-transparent to-gayaDark/30"></div>
     </div>
@@ -1059,8 +1059,8 @@
       }
     }
 
-    // Initialer Start leicht verzögert (350ms), damit Hero-Standbild & Produktbilder sofort ohne Bandbreiten-Stau laden
-    setTimeout(kickstartHero, 350);
+    // Initialer Start
+    kickstartHero();
 
     // 2. iOS Freeze-Watchdog: Prüft, ob das Video nach dem Entsperren wirklich läuft oder im Limbo hängt
     let watchdogTimer = null;
@@ -1135,21 +1135,24 @@
   });
 </script>
 
-<!-- ================= LINEUP SEKTION (FREI SCHWEBEND VOR DEM WALD-HINTERGRUND) ================= -->
+<!-- ================= LINEUP SEKTION (TEXT OBEN FREI, TRANSPARENTER RAHMEN NUR HINTER PRODUKTEN & UNTERTEXT) ================= -->
 <style>
   .lineup-section {
     position: relative;
-    padding: 3.75rem 1rem 3rem;
-  }
-  .lineup-wrapper {
-    width: 100%;
-    max-width: 1120px;
-    margin: 0 auto;
+    padding-top: 3.25rem;
+    padding-bottom: 1rem;
   }
   .lineup-header {
     text-align: center;
     max-width: 760px;
-    margin: 0 auto 2.75rem;
+    margin: 0 auto 2rem;
+    padding: 0 1rem;
+  }
+  .lineup-products-card {
+    background: linear-gradient(135deg, rgba(4, 15, 10, 0.48) 0%, rgba(6, 22, 16, 0.58) 100%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    padding: 2rem 1.5rem 2.25rem;
   }
   .lineup-grid {
     display: grid;
@@ -1157,6 +1160,8 @@
     gap: 2rem;
     align-items: end;
     text-align: center;
+    max-width: 1080px;
+    margin: 0 auto;
   }
   .lineup-item {
     display: flex;
@@ -1192,10 +1197,10 @@
     transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .lineup-img-stick {
-    max-height: 192px;
+    max-height: 202px;
   }
   .lineup-img-shot {
-    max-height: 185px;
+    max-height: 194px;
   }
   .lineup-img-can {
     max-height: 212px;
@@ -1220,16 +1225,20 @@
   }
   @media (max-width: 639px) {
     .lineup-section {
-      padding: 2.5rem 0.65rem 2.25rem;
+      padding-top: 2.25rem;
+      padding-bottom: 1rem;
     }
     .lineup-header {
-      margin-bottom: 1.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .lineup-products-card {
+      padding: 1.35rem 0.65rem 1.5rem;
     }
     .lineup-grid {
       gap: 0.5rem;
     }
     .lineup-product-stage {
-      height: 145px;
+      height: 148px;
       margin-bottom: 0.65rem;
     }
     .lineup-product-stage::before {
@@ -1237,10 +1246,10 @@
       height: 110px;
     }
     .lineup-img-stick {
-      max-height: 124px;
+      max-height: 130px;
     }
     .lineup-img-shot {
-      max-height: 118px;
+      max-height: 124px;
     }
     .lineup-img-can {
       max-height: 138px;
@@ -1256,29 +1265,28 @@
   }
 </style>
 
-<section id="lineup" class="lineup-section">
-  <div class="lineup-wrapper">
-    
-    <!-- Kopfbereich: Frei schwebend -->
-    <div class="lineup-header">
-      <h2 data-i18n="lineup.title" class="font-display font-extrabold text-lg sm:text-2xl lg:text-[26px] tracking-wide uppercase text-white">
-        YOURGAYA LINEUP — REDEFINING ENDURANCE FUEL
-      </h2>
-      <p data-i18n="lineup.subtitle" class="font-display font-semibold text-xs sm:text-sm tracking-[0.18em] uppercase text-gayaAccent mt-1.5">
-        CLEAR &amp; CONSTANT ENERGY. STEADY FLOW.
-      </p>
-      <p data-i18n="lineup.desc" class="text-xs sm:text-sm text-gray-300 mt-2 leading-relaxed">
-        Ein modulares System für Sport, Fokus und Alltag in drei Formaten — vom kompakten Wettkampf-Boost bis zur erfrischenden Cold-Brew-Energie.
-      </p>
-    </div>
+<section id="lineup" class="lineup-section px-2 sm:px-4 lg:px-6">
+  <!-- Kopfbereich über den Produkten: Frei schwebend ohne Rahmen -->
+  <div class="lineup-header">
+    <h2 data-i18n="lineup.title" class="font-display font-extrabold text-lg sm:text-2xl lg:text-[26px] tracking-wide uppercase text-white">
+      YOURGAYA LINEUP — REDEFINING ENDURANCE FUEL
+    </h2>
+    <p data-i18n="lineup.subtitle" class="font-display font-semibold text-xs sm:text-sm tracking-[0.18em] uppercase text-gayaAccent mt-1.5">
+      CLEAR &amp; CONSTANT ENERGY. STEADY FLOW.
+    </p>
+    <p data-i18n="lineup.desc" class="text-xs sm:text-sm text-gray-300 mt-2 leading-relaxed">
+      Ein modulares System für Sport, Fokus und Alltag in drei Formaten — vom kompakten Wettkampf-Boost bis zur erfrischenden Alltags-Energie.
+    </p>
+  </div>
 
-    <!-- 3 Produkte nebeneinander, frei schwebend -->
+  <!-- Durchsichtiger Rahmen NUR hinter den Produktbildern und dem Text darunter -->
+  <div class="w-full max-w-6xl xl:max-w-7xl mx-auto rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-black/50 backdrop-blur-md lineup-products-card">
     <div class="lineup-grid">
       
-      <!-- Produkt 1: 25 ml Performance Stick -->
+      <!-- Produkt 1: 25 ml Performance Stick (+5% größer) -->
       <div class="lineup-item">
         <div class="lineup-product-stage">
-          <img src="product_stick.png" alt="YOURGAYA 25 ml Performance Stick" decoding="async" fetchpriority="high" class="lineup-product-img lineup-img-stick">
+          <img src="product_stick.png" alt="YOURGAYA 25 ml Performance Stick" decoding="async" class="lineup-product-img lineup-img-stick">
         </div>
         <h3 data-i18n="lineup.p1Title" class="lineup-item-title">
           25 ml · PERFORMANCE STICK
@@ -1288,10 +1296,10 @@
         </p>
       </div>
 
-      <!-- Produkt 2: 25 ml Energy Shot -->
+      <!-- Produkt 2: 25 ml Energy Shot (+5% größer) -->
       <div class="lineup-item">
         <div class="lineup-product-stage">
-          <img src="product_shot.png" alt="YOURGAYA 25 ml Energy Shot" decoding="async" fetchpriority="high" class="lineup-product-img lineup-img-shot">
+          <img src="product_shot.png" alt="YOURGAYA 25 ml Energy Shot" decoding="async" class="lineup-product-img lineup-img-shot">
         </div>
         <h3 data-i18n="lineup.p2Title" class="lineup-item-title">
           25 ml · ENERGY SHOT
@@ -1301,13 +1309,13 @@
         </p>
       </div>
 
-      <!-- Produkt 3: 250 ml Cold Brew Energy Drink -->
+      <!-- Produkt 3: 250 ml Cold Brew Energy Drink (Größe unverändert) -->
       <div class="lineup-item">
         <div class="lineup-product-stage">
-          <img src="product_can.png" alt="YOURGAYA 250 ml Cold Brew Energy Drink" decoding="async" fetchpriority="high" class="lineup-product-img lineup-img-can">
+          <img src="product_can.png" alt="YOURGAYA 250 ml Cold Brew Energy Drink" decoding="async" class="lineup-product-img lineup-img-can">
         </div>
         <h3 data-i18n="lineup.p3Title" class="lineup-item-title">
-          250 ml · COLD BREW ENERGY DRINK
+          250 ml · NATURAL ENERGY DRINK
         </h3>
         <p data-i18n="lineup.p3Desc" class="lineup-item-desc">
           Alltag, Gym &amp; Fokus · Erfrischende Energie
@@ -2641,12 +2649,12 @@
 
         "lineup.title": "YOURGAYA LINEUP — REDEFINING ENDURANCE FUEL",
         "lineup.subtitle": "CLEAR &amp; CONSTANT ENERGY. STEADY FLOW.",
-        "lineup.desc": "Ein modulares System für Sport, Fokus und Alltag in drei Formaten — vom kompakten Wettkampf-Boost bis zur erfrischenden Cold-Brew-Energie.",
+        "lineup.desc": "Ein modulares System für Sport, Fokus und Alltag in drei Formaten — vom kompakten Wettkampf-Boost bis zur erfrischenden Alltags-Energie.",
         "lineup.p1Title": "25 ml · PERFORMANCE STICK",
         "lineup.p1Desc": "Ausdauer &amp; Wettkampf · Ultraschnell &amp; kompakt",
         "lineup.p2Title": "25 ml · ENERGY SHOT",
         "lineup.p2Desc": "Fokus &amp; Training · Konzentrierte Kraft",
-        "lineup.p3Title": "250 ml · COLD BREW ENERGY DRINK",
+        "lineup.p3Title": "250 ml · NATURAL ENERGY DRINK",
         "lineup.p3Desc": "Alltag, Gym &amp; Fokus · Erfrischende Energie",
 
         "marathon.desc": "Lange Distanzen verlangen mehr als körperliche Ausdauer. Mentale Klarheit und ein magenschonendes Koffein-Upgrade ohne unnötigen Ballast spielen im Rennen eine entscheidende Rolle.",
@@ -2733,12 +2741,12 @@
 
         "lineup.title": "YOURGAYA LINEUP — REDEFINING ENDURANCE FUEL",
         "lineup.subtitle": "CLEAR &amp; CONSTANT ENERGY. STEADY FLOW.",
-        "lineup.desc": "A modular system for sport, focus, and everyday performance in three formats — from the compact race boost to refreshing cold brew energy.",
+        "lineup.desc": "A modular system for sport, focus, and everyday performance in three formats — from the compact race boost to refreshing everyday energy.",
         "lineup.p1Title": "25 ml · PERFORMANCE STICK",
         "lineup.p1Desc": "Endurance &amp; Competition · Ultra-fast &amp; compact",
         "lineup.p2Title": "25 ml · ENERGY SHOT",
         "lineup.p2Desc": "Focus &amp; Training · Concentrated power",
-        "lineup.p3Title": "250 ml · COLD BREW ENERGY DRINK",
+        "lineup.p3Title": "250 ml · NATURAL ENERGY DRINK",
         "lineup.p3Desc": "Everyday, Gym &amp; Focus · Refreshing energy",
 
         "marathon.desc": "Long distances demand far more than physical stamina. Mental clarity and a stomach-friendly caffeine upgrade with zero unnecessary ballast play a decisive role on race day.",
