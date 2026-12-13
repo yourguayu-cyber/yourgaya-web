@@ -159,6 +159,10 @@
 
   <!-- Preload Critical Hero Media (Sofortige Anzeige ohne Verzögerung) -->
   <link rel="preload" as="image" href="hero_poster.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="forest_bg.jpg">
+  <link rel="preload" as="image" href="product_stick.png">
+  <link rel="preload" as="image" href="product_shot.png">
+  <link rel="preload" as="image" href="product_can.png">
   <style>
     :root {
       --bg-dark: #040d09;
@@ -991,7 +995,7 @@
   <!-- ================= HERO SECTION (DESIGN & TYPOGRAFIE EXAKT WIE REFERENZ) ================= -->
   <section id="vision" class="relative min-h-screen flex items-center pt-16 sm:pt-20 overflow-hidden">
     <div class="absolute inset-0 z-0 overflow-hidden">
-      <video id="hero-full-video" src="hero.mp4" poster="hero_poster.jpg" autoplay loop muted playsinline webkit-playsinline preload="auto" class="w-full h-full object-cover object-center transform scale-[1.01]"></video>
+      <video id="hero-full-video" src="hero.mp4" poster="hero_poster.jpg" loop muted playsinline webkit-playsinline preload="metadata" class="w-full h-full object-cover object-center transform scale-[1.01]"></video>
       <div class="absolute inset-0 bg-gradient-to-r from-gayaDark/95 via-gayaDark/75 to-transparent"></div>
       <div class="absolute inset-0 bg-gradient-to-t from-gayaDark via-transparent to-gayaDark/30"></div>
     </div>
@@ -1055,8 +1059,8 @@
       }
     }
 
-    // Initialer Start
-    kickstartHero();
+    // Initialer Start leicht verzögert (350ms), damit Hero-Standbild & Produktbilder sofort ohne Bandbreiten-Stau laden
+    setTimeout(kickstartHero, 350);
 
     // 2. iOS Freeze-Watchdog: Prüft, ob das Video nach dem Entsperren wirklich läuft oder im Limbo hängt
     let watchdogTimer = null;
@@ -1131,26 +1135,51 @@
   });
 </script>
 
-<!-- ================= LINEUP SEKTION (TRANSPARENTER WALD-HINTERGRUND) ================= -->
+<!-- ================= LINEUP SEKTION (FREI SCHWEBEND VOR DEM WALD-HINTERGRUND) ================= -->
 <style>
-  .lineup-glass-card {
-    background: linear-gradient(180deg, rgba(4, 18, 12, 0.46) 0%, rgba(3, 12, 8, 0.58) 100%);
+  .lineup-section {
+    position: relative;
+    padding: 3.75rem 1rem 3rem;
+  }
+  .lineup-wrapper {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  .lineup-header {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto 2.75rem;
+  }
+  .lineup-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+    align-items: end;
+    text-align: center;
+  }
+  .lineup-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
   .lineup-product-stage {
     position: relative;
-    height: 220px;
+    width: 100%;
+    height: 225px;
     display: flex;
     align-items: flex-end;
     justify-content: center;
+    margin-bottom: 1.1rem;
   }
   .lineup-product-stage::before {
     content: '';
     position: absolute;
-    bottom: 6px;
-    width: 175px;
-    height: 175px;
+    bottom: 4px;
+    width: 185px;
+    height: 185px;
     border-radius: 9999px;
-    background: radial-gradient(circle, rgba(33, 133, 80, 0.24) 0%, rgba(187, 244, 109, 0.06) 45%, transparent 72%);
+    background: radial-gradient(circle, rgba(33, 133, 80, 0.22) 0%, rgba(187, 244, 109, 0.05) 45%, transparent 72%);
     pointer-events: none;
     z-index: 0;
   }
@@ -1159,42 +1188,79 @@
     z-index: 1;
     width: auto;
     object-fit: contain;
-    filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.78));
+    filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.85));
     transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .lineup-img-stick {
-    max-height: 188px;
+    max-height: 192px;
   }
   .lineup-img-shot {
-    max-height: 182px;
+    max-height: 185px;
   }
   .lineup-img-can {
-    max-height: 206px;
+    max-height: 212px;
   }
   .lineup-item:hover .lineup-product-img {
-    transform: translateY(-4px) scale(1.03);
+    transform: translateY(-5px) scale(1.035);
   }
-  @media (max-width: 767px) {
+  .lineup-item-title {
+    font-family: 'Montserrat', 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #ffffff;
+    line-height: 1.35;
+  }
+  .lineup-item-desc {
+    font-size: 0.75rem;
+    color: #d1d5db;
+    margin-top: 0.25rem;
+    line-height: 1.4;
+  }
+  @media (max-width: 639px) {
+    .lineup-section {
+      padding: 2.5rem 0.65rem 2.25rem;
+    }
+    .lineup-header {
+      margin-bottom: 1.75rem;
+    }
+    .lineup-grid {
+      gap: 0.5rem;
+    }
     .lineup-product-stage {
-      height: 190px;
+      height: 145px;
+      margin-bottom: 0.65rem;
+    }
+    .lineup-product-stage::before {
+      width: 110px;
+      height: 110px;
     }
     .lineup-img-stick {
-      max-height: 165px;
+      max-height: 124px;
     }
     .lineup-img-shot {
-      max-height: 160px;
+      max-height: 118px;
     }
     .lineup-img-can {
-      max-height: 180px;
+      max-height: 138px;
+    }
+    .lineup-item-title {
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+    }
+    .lineup-item-desc {
+      font-size: 0.6rem;
+      line-height: 1.3;
     }
   }
 </style>
 
-<section id="lineup" class="pt-6 pb-4 px-2 sm:px-4 lg:px-6">
-  <div class="w-full max-w-6xl xl:max-w-7xl mx-auto rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-black/45 backdrop-blur-md lineup-glass-card p-6 sm:p-8 lg:p-10">
+<section id="lineup" class="lineup-section">
+  <div class="lineup-wrapper">
     
-    <!-- Kopfbereich: Titel, Slogan & Subline -->
-    <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+    <!-- Kopfbereich: Frei schwebend -->
+    <div class="lineup-header">
       <h2 data-i18n="lineup.title" class="font-display font-extrabold text-lg sm:text-2xl lg:text-[26px] tracking-wide uppercase text-white">
         YOURGAYA LINEUP — REDEFINING ENDURANCE FUEL
       </h2>
@@ -1206,44 +1272,44 @@
       </p>
     </div>
 
-    <!-- 3 Produkte nebeneinander -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-end text-center">
+    <!-- 3 Produkte nebeneinander, frei schwebend -->
+    <div class="lineup-grid">
       
       <!-- Produkt 1: 25 ml Performance Stick -->
-      <div class="lineup-item flex flex-col items-center">
-        <div class="lineup-product-stage w-full mb-4">
-          <img src="product_stick.png" alt="YOURGAYA 25 ml Performance Stick" class="lineup-product-img lineup-img-stick">
+      <div class="lineup-item">
+        <div class="lineup-product-stage">
+          <img src="product_stick.png" alt="YOURGAYA 25 ml Performance Stick" decoding="async" fetchpriority="high" class="lineup-product-img lineup-img-stick">
         </div>
-        <h3 data-i18n="lineup.p1Title" class="font-display font-bold text-xs sm:text-[13px] tracking-[0.14em] uppercase text-white">
+        <h3 data-i18n="lineup.p1Title" class="lineup-item-title">
           25 ml · PERFORMANCE STICK
         </h3>
-        <p data-i18n="lineup.p1Desc" class="text-[11px] sm:text-xs text-gray-300 mt-1">
+        <p data-i18n="lineup.p1Desc" class="lineup-item-desc">
           Ausdauer &amp; Wettkampf · Ultraschnell &amp; kompakt
         </p>
       </div>
 
       <!-- Produkt 2: 25 ml Energy Shot -->
-      <div class="lineup-item flex flex-col items-center">
-        <div class="lineup-product-stage w-full mb-4">
-          <img src="product_shot.png" alt="YOURGAYA 25 ml Energy Shot" class="lineup-product-img lineup-img-shot">
+      <div class="lineup-item">
+        <div class="lineup-product-stage">
+          <img src="product_shot.png" alt="YOURGAYA 25 ml Energy Shot" decoding="async" fetchpriority="high" class="lineup-product-img lineup-img-shot">
         </div>
-        <h3 data-i18n="lineup.p2Title" class="font-display font-bold text-xs sm:text-[13px] tracking-[0.14em] uppercase text-white">
+        <h3 data-i18n="lineup.p2Title" class="lineup-item-title">
           25 ml · ENERGY SHOT
         </h3>
-        <p data-i18n="lineup.p2Desc" class="text-[11px] sm:text-xs text-gray-300 mt-1">
+        <p data-i18n="lineup.p2Desc" class="lineup-item-desc">
           Fokus &amp; Training · Konzentrierte Kraft
         </p>
       </div>
 
       <!-- Produkt 3: 250 ml Cold Brew Energy Drink -->
-      <div class="lineup-item flex flex-col items-center">
-        <div class="lineup-product-stage w-full mb-4">
-          <img src="product_can.png" alt="YOURGAYA 250 ml Cold Brew Energy Drink" class="lineup-product-img lineup-img-can">
+      <div class="lineup-item">
+        <div class="lineup-product-stage">
+          <img src="product_can.png" alt="YOURGAYA 250 ml Cold Brew Energy Drink" decoding="async" fetchpriority="high" class="lineup-product-img lineup-img-can">
         </div>
-        <h3 data-i18n="lineup.p3Title" class="font-display font-bold text-xs sm:text-[13px] tracking-[0.14em] uppercase text-white">
+        <h3 data-i18n="lineup.p3Title" class="lineup-item-title">
           250 ml · COLD BREW ENERGY DRINK
         </h3>
-        <p data-i18n="lineup.p3Desc" class="text-[11px] sm:text-xs text-gray-300 mt-1">
+        <p data-i18n="lineup.p3Desc" class="lineup-item-desc">
           Alltag, Gym &amp; Fokus · Erfrischende Energie
         </p>
       </div>
@@ -1262,7 +1328,7 @@
         
         <!-- Video links (4 Cols) – Schmal & dezent abgedunkelt, lenkt nicht ab -->
         <div class="lg:col-span-4 media-container media-fly-from-left h-full min-h-[260px] sm:min-h-[300px] lg:min-h-full animated" data-start="0" data-end="9.5">
-          <img src="still_marathon.jpg" alt="Marathon Läufer an der Spitze" class="still-image absolute inset-0 w-full h-full object-cover object-center">
+          <img src="still_marathon.jpg" alt="Marathon Läufer an der Spitze" decoding="async" class="still-image absolute inset-0 w-full h-full object-cover object-center">
           <video src="marathon.mp4" muted playsinline preload="none" loop class="scene-video absolute inset-0 w-full h-full object-cover object-center"></video>
           <!-- Dezent abgedunkelter Look -->
           <div class="absolute inset-0 bg-black/25 pointer-events-none z-12"></div>
@@ -1394,7 +1460,7 @@
 
         <!-- Video rechts (4 Cols) – Schmal & dezent abgedunkelt -->
         <div class="lg:col-span-4 order-1 lg:order-2 media-container media-fly-from-right h-full min-h-[260px] sm:min-h-[300px] lg:min-h-full animated" data-start="10" data-end="19.5">
-          <img src="still_cycling.jpg" alt="Rennradfahrer Stadt-Marathon in Paris mit Eiffelturm" class="still-image absolute inset-0 w-full h-full object-cover object-center">
+          <img src="still_cycling.jpg" alt="Rennradfahrer Stadt-Marathon in Paris mit Eiffelturm" loading="lazy" decoding="async" class="still-image absolute inset-0 w-full h-full object-cover object-center">
           <video src="cycling.mp4" muted playsinline preload="none" loop class="scene-video absolute inset-0 w-full h-full object-cover object-center"></video>
           <!-- Dezent abgedunkelter Look -->
           <div class="absolute inset-0 bg-black/25 pointer-events-none z-12"></div>
@@ -1415,7 +1481,7 @@
         
         <!-- Video links (4 Cols) – Schmal & dezent abgedunkelt -->
         <div class="lg:col-span-4 media-container media-fly-from-left h-full min-h-[260px] sm:min-h-[300px] lg:min-h-full animated" data-start="20" data-end="29.5">
-          <img src="still_hyrox.jpg" alt="HYROX Functional Fitness Arena Sled Push" class="still-image absolute inset-0 w-full h-full object-cover object-center">
+          <img src="still_hyrox.jpg" alt="HYROX Functional Fitness Arena Sled Push" loading="lazy" decoding="async" class="still-image absolute inset-0 w-full h-full object-cover object-center">
           <video src="hyrox.mp4" muted playsinline preload="none" loop class="scene-video absolute inset-0 w-full h-full object-cover object-center"></video>
           <!-- Dezent abgedunkelter Look -->
           <div class="absolute inset-0 bg-black/25 pointer-events-none z-12"></div>
@@ -1571,7 +1637,7 @@
 
         <!-- Video rechts (4 Cols) – Schmal & dezent abgedunkelt -->
         <div class="lg:col-span-4 order-1 lg:order-2 media-container media-fly-from-right h-full min-h-[260px] sm:min-h-[300px] lg:min-h-full animated" data-start="0" data-end="17">
-          <img src="still_othersports.jpg" alt="Tennis und Multi-Sport Performance" class="still-image absolute inset-0 w-full h-full object-cover object-center">
+          <img src="still_othersports.jpg" alt="Tennis und Multi-Sport Performance" loading="lazy" decoding="async" class="still-image absolute inset-0 w-full h-full object-cover object-center">
           <video src="othersports.mp4" muted playsinline preload="none" loop class="scene-video absolute inset-0 w-full h-full object-cover object-center"></video>
           <!-- Dezent abgedunkelter Look -->
           <div class="absolute inset-0 bg-black/25 pointer-events-none z-12"></div>
@@ -1590,7 +1656,7 @@
   
   <!-- Durchscheinender Wald-Hintergrund hinter dem Graphen-Banner -->
   <div class="absolute inset-0 z-0">
-    <img src="forest_bg.jpg" alt="Dunkler Wald Hintergrund" class="w-full h-full object-cover object-center opacity-45">
+    <img src="forest_bg.jpg" alt="Dunkler Wald Hintergrund" loading="lazy" decoding="async" class="w-full h-full object-cover object-center opacity-45">
     <div class="absolute inset-0 bg-gradient-to-b from-[#061510] via-[#061510]/55 to-[#061510]"></div>
   </div>
 
@@ -1872,7 +1938,7 @@
 
         <!-- Rechts: Hochauflösendes Bild Bergläufer im Sonnenuntergang -->
         <div class="lg:col-span-5 h-72 lg:h-full min-h-[340px] relative">
-          <img src="still_waitlist.jpg" alt="Athlet am Berggipfel bei Sonnenuntergang" class="w-full h-full object-cover object-center">
+          <img src="still_waitlist.jpg" alt="Athlet am Berggipfel bei Sonnenuntergang" loading="lazy" decoding="async" class="w-full h-full object-cover object-center">
           <div class="absolute inset-0 bg-gradient-to-r from-gayaDark via-gayaDark/30 to-transparent"></div>
           <div class="absolute inset-0 bg-gradient-to-t from-gayaDark/50 via-transparent to-transparent"></div>
         </div>
@@ -2575,16 +2641,6 @@
 
         "lineup.title": "YOURGAYA LINEUP — REDEFINING ENDURANCE FUEL",
         "lineup.subtitle": "CLEAR &amp; CONSTANT ENERGY. STEADY FLOW.",
-        "lineup.desc": "A modular system for sport, focus, and everyday performance in three formats — from the compact race boost to refreshing cold brew energy.",
-        "lineup.p1Title": "25 ml · PERFORMANCE STICK",
-        "lineup.p1Desc": "Endurance &amp; Competition · Ultra-fast &amp; compact",
-        "lineup.p2Title": "25 ml · ENERGY SHOT",
-        "lineup.p2Desc": "Focus &amp; Training · Concentrated power",
-        "lineup.p3Title": "250 ml · COLD BREW ENERGY DRINK",
-        "lineup.p3Desc": "Everyday, Gym &amp; Focus · Refreshing energy",
-
-        "lineup.title": "YOURGAYA LINEUP — REDEFINING ENDURANCE FUEL",
-        "lineup.subtitle": "CLEAR &amp; CONSTANT ENERGY. STEADY FLOW.",
         "lineup.desc": "Ein modulares System für Sport, Fokus und Alltag in drei Formaten — vom kompakten Wettkampf-Boost bis zur erfrischenden Cold-Brew-Energie.",
         "lineup.p1Title": "25 ml · PERFORMANCE STICK",
         "lineup.p1Desc": "Ausdauer &amp; Wettkampf · Ultraschnell &amp; kompakt",
@@ -2674,6 +2730,16 @@
         "hero.note": "Note: To protect our proprietary development, the product and its exact composition will be unveiled at the official launch.",
         "hero.btnDiscover": "DISCOVER YOURGAYA",
         "hero.scrollDown": "SCROLL DOWN",
+
+        "lineup.title": "YOURGAYA LINEUP — REDEFINING ENDURANCE FUEL",
+        "lineup.subtitle": "CLEAR &amp; CONSTANT ENERGY. STEADY FLOW.",
+        "lineup.desc": "A modular system for sport, focus, and everyday performance in three formats — from the compact race boost to refreshing cold brew energy.",
+        "lineup.p1Title": "25 ml · PERFORMANCE STICK",
+        "lineup.p1Desc": "Endurance &amp; Competition · Ultra-fast &amp; compact",
+        "lineup.p2Title": "25 ml · ENERGY SHOT",
+        "lineup.p2Desc": "Focus &amp; Training · Concentrated power",
+        "lineup.p3Title": "250 ml · COLD BREW ENERGY DRINK",
+        "lineup.p3Desc": "Everyday, Gym &amp; Focus · Refreshing energy",
 
         "marathon.desc": "Long distances demand far more than physical stamina. Mental clarity and a stomach-friendly caffeine upgrade with zero unnecessary ballast play a decisive role on race day.",
         "marathon.challengeTitle": "THE CHALLENGE",
