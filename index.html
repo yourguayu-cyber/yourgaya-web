@@ -1159,7 +1159,7 @@
     <div id="chart-container" class="relative w-full select-none">
       
       <!-- 1. LABEL: Roter Marktstandard-Peak -->
-      <div class="chart-label chart-pos-1 transition-all duration-700 ease-out absolute z-20 pointer-events-none opacity-0 translate-y-1" data-delay="800">
+      <div class="chart-label chart-pos-1 transition-all duration-700 ease-out absolute z-20 pointer-events-none opacity-0 translate-y-1" data-delay="1300">
         <div class="chart-badge-pill inline-flex items-center rounded bg-[#1a0f10]/85 border border-red-500/40 font-display font-semibold text-red-300 whitespace-nowrap">
           <span class="chart-badge-dot rounded-full bg-red-400"></span>
           <span data-i18n="graph.label1">Klassische Stimulanzien</span>
@@ -1167,7 +1167,7 @@
       </div>
 
       <!-- 2. LABEL: YourGaya Konstante Energie & Fokus -->
-      <div class="chart-label chart-pos-2 chart-badge-right transition-all duration-700 ease-out absolute z-20 pointer-events-none opacity-0 translate-y-1" data-delay="1700">
+      <div class="chart-label chart-pos-2 chart-badge-right transition-all duration-700 ease-out absolute z-20 pointer-events-none opacity-0 translate-y-1" data-delay="2750">
         <div class="chart-badge-pill inline-flex items-center rounded bg-[#0c2219]/85 border border-[#bbf46d]/75 font-display font-bold tracking-wider uppercase text-[#bbf46d] whitespace-nowrap">
           <span class="chart-badge-dot rounded-full bg-[#bbf46d] animate-pulse"></span>
           <span data-i18n="graph.label2">YOURGAYA</span>
@@ -1175,7 +1175,7 @@
       </div>
 
       <!-- 3. LABEL: Roter Leistungs-Crash -->
-      <div class="chart-label chart-pos-3 transition-all duration-700 ease-out absolute z-20 pointer-events-none opacity-0 translate-y-1" data-delay="2400">
+      <div class="chart-label chart-pos-3 transition-all duration-700 ease-out absolute z-20 pointer-events-none opacity-0 translate-y-1" data-delay="3900">
         <div class="chart-badge-pill inline-flex items-center rounded bg-[#1a0f10]/85 border border-red-500/35 font-display font-medium text-red-400 whitespace-nowrap">
           <span class="chart-badge-dot rounded-full bg-red-500"></span>
           <span data-i18n="graph.label3">Schnelles Abflachen</span>
@@ -1183,7 +1183,7 @@
       </div>
 
       <!-- 4. LABEL: YourGaya Soft Landing (endet bei 0%) -->
-      <div class="chart-label chart-pos-4 chart-badge-right transition-all duration-700 ease-out absolute z-20 pointer-events-none opacity-0 translate-y-1" data-delay="3200">
+      <div class="chart-label chart-pos-4 chart-badge-right transition-all duration-700 ease-out absolute z-20 pointer-events-none opacity-0 translate-y-1" data-delay="5200">
         <div class="chart-badge-pill inline-flex items-center rounded bg-[#0c2219]/85 border border-[#bbf46d]/55 font-display font-semibold text-[#bbf46d] whitespace-nowrap">
           <span class="chart-badge-dot rounded-full bg-[#bbf46d]"></span>
           <span data-i18n="graph.label4">Soft Landing.</span>
@@ -1233,16 +1233,16 @@
         <text x="780" y="300" fill="#9caea6" font-size="11" text-anchor="middle">180 min</text>
 
         <!-- ROTE KURVE: Startet bei 0% (80, 210) -> Peak (+80%) -> Crash (-25%) -> Endet exakt bei 0% (780, 210) -->
-        <path id="red-curve" d="M 80 210 C 130 95, 175 55, 215 55 C 260 55, 305 165, 345 210 C 395 262, 455 268, 515 265 C 610 260, 700 225, 780 210" fill="none" stroke="#d9534f" stroke-width="2.3" stroke-linecap="round" style="stroke-dasharray: 878.319; stroke-dashoffset: 878.319; transition: stroke-dashoffset 4.2s cubic-bezier(0.22, 1, 0.36, 1);"></path>
+        <path id="red-curve" d="M 80 210 C 130 95, 175 55, 215 55 C 260 55, 305 165, 345 210 C 395 262, 455 268, 515 265 C 610 260, 700 225, 780 210" fill="none" stroke="#d9534f" stroke-width="2.3" stroke-linecap="round" style="stroke-dasharray: 878.319; stroke-dashoffset: 878.319; transition: stroke-dashoffset 6.8s cubic-bezier(0.22, 1, 0.36, 1);"></path>
 
         <!-- YOURGAYA GRÜNE KURVE: Gleiche Peak-Höhe (y=74), ca. 8 Min. nach dem roten Peak (x=262) -> leichter Abfall in hohe Konstanz (x=380 bis x=615) -> etwas stärkeres Soft Landing auf BASIS (780, 210) -->
-        <path id="gold-curve" d="M 80 210 C 135 115, 205 74, 262 74 C 305 74, 340 88.6, 380 92 C 440 97.1, 555 101.2, 615 112 C 675 122.8, 730 178, 780 210" fill="none" stroke="#bbf46d" stroke-width="3.2" stroke-linecap="round" filter="url(#yourgaya-green-glow)" style="stroke-dasharray: 790; stroke-dashoffset: 790; transition: stroke-dashoffset 4.2s cubic-bezier(0.22, 1, 0.36, 1);"></path>
+        <path id="gold-curve" d="M 80 210 C 135 115, 205 74, 262 74 C 305 74, 340 88.6, 380 92 C 440 97.1, 555 101.2, 615 112 C 675 122.8, 730 178, 780 210" fill="none" stroke="#bbf46d" stroke-width="3.2" stroke-linecap="round" filter="url(#yourgaya-green-glow)" style="stroke-dasharray: 790; stroke-dashoffset: 790; transition: stroke-dashoffset 6.8s cubic-bezier(0.22, 1, 0.36, 1);"></path>
 
         <!-- Dezente Punkte auf den Kurven (inkl. gemeinsamem Endpunkt bei 180 min / BASIS) -->
-        <circle class="chart-dot transition-opacity duration-500 opacity-0" data-delay="800" cx="215" cy="55" r="3.5" fill="#d9534f"></circle>
-        <circle class="chart-dot transition-opacity duration-500 opacity-0" data-delay="1700" cx="430" cy="95.5" r="4" fill="#bbf46d"></circle>
-        <circle class="chart-dot transition-opacity duration-500 opacity-0" data-delay="2400" cx="490" cy="265" r="3.5" fill="#d9534f"></circle>
-        <circle class="chart-dot transition-opacity duration-500 opacity-0" data-delay="3200" cx="780" cy="210" r="4.5" fill="#bbf46d"></circle>
+        <circle class="chart-dot transition-opacity duration-500 opacity-0" data-delay="1300" cx="215" cy="55" r="3.5" fill="#d9534f"></circle>
+        <circle class="chart-dot transition-opacity duration-500 opacity-0" data-delay="2750" cx="430" cy="95.5" r="4" fill="#bbf46d"></circle>
+        <circle class="chart-dot transition-opacity duration-500 opacity-0" data-delay="3900" cx="490" cy="265" r="3.5" fill="#d9534f"></circle>
+        <circle class="chart-dot transition-opacity duration-500 opacity-0" data-delay="5200" cx="780" cy="210" r="4.5" fill="#bbf46d"></circle>
       </svg>
 
     </div>
@@ -1265,7 +1265,7 @@
       const length = path.getTotalLength();
       path.style.strokeDasharray = length;
       path.style.strokeDashoffset = length;
-      path.style.transition = 'stroke-dashoffset 4.2s cubic-bezier(0.22, 1, 0.36, 1)';
+      path.style.transition = 'stroke-dashoffset 6.8s cubic-bezier(0.22, 1, 0.36, 1)';
     });
 
     let labelTimeouts = [];
@@ -1308,7 +1308,7 @@
           });
           setTimeout(() => {
             [redCurve, goldCurve].forEach(path => {
-              path.style.transition = 'stroke-dashoffset 4.2s cubic-bezier(0.22, 1, 0.36, 1)';
+              path.style.transition = 'stroke-dashoffset 6.8s cubic-bezier(0.22, 1, 0.36, 1)';
             });
           }, 40);
           labels.forEach(label => {
@@ -1385,7 +1385,7 @@
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 2rem;
-    align-items: end;
+    align-items: start;
     text-align: center;
     max-width: 1080px;
     margin: 0 auto;
@@ -1398,7 +1398,7 @@
   .lineup-product-stage {
     position: relative;
     width: 100%;
-    height: 225px;
+    height: 248px;
     display: flex;
     align-items: flex-end;
     justify-content: center;
@@ -1424,10 +1424,10 @@
     transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .lineup-img-stick {
-    max-height: 202px;
+    max-height: 232px;
   }
   .lineup-img-shot {
-    max-height: 194px;
+    max-height: 210px;
   }
   .lineup-img-can {
     max-height: 212px;
@@ -1465,7 +1465,7 @@
       gap: 0.5rem;
     }
     .lineup-product-stage {
-      height: 148px;
+      height: 164px;
       margin-bottom: 0.65rem;
     }
     .lineup-product-stage::before {
@@ -1473,10 +1473,10 @@
       height: 110px;
     }
     .lineup-img-stick {
-      max-height: 130px;
+      max-height: 150px;
     }
     .lineup-img-shot {
-      max-height: 124px;
+      max-height: 134px;
     }
     .lineup-img-can {
       max-height: 138px;
