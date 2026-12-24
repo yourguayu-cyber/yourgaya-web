@@ -545,11 +545,6 @@
           CONTACT
         </a>
 
-        <!-- Early Access Link (dezent in der Navibar) -->
-        <a href="#waitlist" class="nav-item text-gray-200 hover:text-gayaAccent transition pb-1 whitespace-nowrap" data-i18n="nav.earlyAccess">
-          EARLY ACCESS
-        </a>
-
         <!-- Clean Language Switcher Icon Button -->
         <button id="lang-switch-desktop" onclick="toggleLanguage()" title="Sprache wechseln / Switch Language" aria-label="Switch Language / Sprache wechseln" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-white/20 hover:border-gayaAccent/80 bg-white/5 hover:bg-gayaAccent/10 text-white transition cursor-pointer select-none group ml-1 shadow-sm">
           <svg class="w-4 h-4 text-gayaAccent group-hover:scale-110 transition-transform flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -570,10 +565,6 @@
           </svg>
           <span class="lang-mobile-indicator font-display text-[11px] font-bold tracking-wider text-gayaAccent">EN</span>
         </button>
-
-        <a href="#waitlist" class="text-gray-200 hover:text-gayaAccent font-display font-semibold text-[11px] px-2 py-1.5 tracking-[0.14em] transition whitespace-nowrap">
-          <span data-i18n="nav.earlyAccess">EARLY ACCESS</span>
-        </a>
 
         <button id="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Menü umschalten" class="text-white hover:text-gayaAccent p-1.5 rounded-lg border border-white/10 hover:border-white/25 bg-white/5 transition flex items-center justify-center cursor-pointer">
           <svg id="hamburger-icon" class="w-5 h-5 text-gray-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -1802,6 +1793,14 @@
         <span data-i18n="modal.btnSendEmail">E-MAIL SCHREIBEN</span>
         <span>→</span>
       </a>
+
+      <div class="mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <span data-i18n="modal.briefingLabel" class="text-gray-300 font-semibold">Investment Briefing</span>
+        <a href="https://www.yourgaya.de/briefing" target="_blank" rel="noopener noreferrer" class="text-gayaAccent hover:underline font-medium inline-flex items-center gap-1.5">
+          <span data-i18n="modal.briefingLink">Mehr Informationen</span>
+          <span>→</span>
+        </a>
+      </div>
     </div>
   </div>
 
@@ -2021,7 +2020,6 @@
         { ids: ['graph-section', 'kinetik'], navHref: '#graph-section' },
         { ids: ['lineup', 'marathon', 'cycling', 'hyrox'], navHref: '#marathon' },
         { ids: ['multi-sport'], navHref: '#multi-sport' },
-        { ids: ['waitlist'], navHref: '#waitlist' },
         { ids: ['investors'], navHref: '#investors' }
       ];
 
@@ -2367,7 +2365,6 @@
         "nav.physio": "PERFORMANCE",
         "nav.about": "DISCIPLINES",
         "nav.contact": "CONTACT",
-        "nav.earlyAccess": "EARLY ACCESS",
         "nav.earlyAccessDrawer": "EARLY ACCESS SICHERN",
         "nav.langLabel": "Sprache / Language",
 
@@ -2452,7 +2449,9 @@
         "modal.kontaktSubtitle": "Für allgemeine Fragen, Sportler-Anfragen oder strategische Partnerschaften.",
         "modal.contactPerson": "Ansprechpartner:",
         "modal.emailGeneral": "E-Mail:",
-        "modal.btnSendEmail": "E-MAIL SCHREIBEN"
+        "modal.btnSendEmail": "E-MAIL SCHREIBEN",
+        "modal.briefingLabel": "Investment Briefing",
+        "modal.briefingLink": "Mehr Informationen"
       },
       en: {
         "nav.vision": "THE VISION",
@@ -2460,7 +2459,6 @@
         "nav.physio": "PERFORMANCE",
         "nav.about": "DISCIPLINES",
         "nav.contact": "CONTACT",
-        "nav.earlyAccess": "EARLY ACCESS",
         "nav.earlyAccessDrawer": "GET EARLY ACCESS",
         "nav.langLabel": "Language / Sprache",
 
@@ -2545,7 +2543,9 @@
         "modal.kontaktSubtitle": "For general inquiries, athlete partnerships, or strategic investments.",
         "modal.contactPerson": "Contact Person:",
         "modal.emailGeneral": "Email:",
-        "modal.btnSendEmail": "SEND EMAIL"
+        "modal.btnSendEmail": "SEND EMAIL",
+        "modal.briefingLabel": "Investment Briefing",
+        "modal.briefingLink": "More Information"
       }
     };
 
