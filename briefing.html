@@ -1,0 +1,2023 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Striktes Suchmaschinen-Verbot (Vertrauliches Pre-NDA-Briefing) -->
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="referrer" content="no-referrer">
+
+  <title>YOURGAYA – Vertrauliches Pre-NDA Investoren-Briefing</title>
+  <meta name="description" content="Streng vertrauliches Pre-NDA-Briefing für ausgewählte Investoren und strategische Partner von YOURGAYA.">
+  <meta name="theme-color" content="#040d09">
+
+  <!-- Favicons (identisch mit index.html) -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=2">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+  <link rel="shortcut icon" href="favicon.ico?v=2">
+
+  <!-- Google Fonts (identisch mit index.html) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Montserrat:wght@400;500;600;700;800;900&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       YOURGAYA DESIGN SYSTEM (EXAKT AUS INDEX.HTML)
+       ========================================================================== */
+    :root {
+      --bg-dark: #040d09;
+      --bg-deep: #030805;
+      --panel-bg: linear-gradient(135deg, rgba(4, 15, 10, 0.72) 0%, rgba(6, 22, 16, 0.80) 100%);
+      --panel-bg-strong: rgba(6, 25, 18, 0.88);
+      --gold: #d4af37;
+      --gold-bright: #f5e49b;
+      --gold-border: rgba(212, 175, 55, 0.28);
+      --gold-border-soft: rgba(212, 175, 55, 0.16);
+      --accent: #bbf46d;
+      --accent-green: #218550;
+      --text-white: #f5f9f6;
+      --text-muted: #a3bcaf;
+      --text-dim: #708c7e;
+      --font-display: 'Montserrat', 'Plus Jakarta Sans', -apple-system, sans-serif;
+      --font-heading: 'Plus Jakarta Sans', 'Montserrat', -apple-system, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius: 18px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-deep);
+      color: var(--text-white);
+      font-family: var(--font-body);
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(11, 38, 28, 0.42) 0%, rgba(3, 10, 7, 0.72) 48%, rgba(3, 8, 5, 0.90) 100%),
+        url('forest_bg.jpg');
+      background-repeat: repeat-y;
+      background-size: 100% auto;
+      background-attachment: fixed;
+      background-position: center top;
+      color: var(--text-white);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      line-height: 1.55;
+    }
+
+    /* Fix für iOS Safari (background-attachment: fixed glitch) */
+    @supports (-webkit-touch-callout: none) {
+      body {
+        background-attachment: scroll;
+        background-size: cover;
+      }
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      background: none;
+      border: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    [role="slider"]:focus-visible {
+      outline: 2px solid var(--gold-bright);
+      outline-offset: 3px;
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: var(--bg-dark);
+    }
+
+    /* Dezentes Architektur-Raster oben (wie im Pitch-Deck) */
+    .ambient-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(212, 175, 55, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212, 175, 55, 0.025) 1px, transparent 1px);
+      background-size: 96px 96px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 18%, #000 0%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 18%, #000 0%, transparent 100%);
+    }
+
+    /* Container */
+    .page-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.25rem 3.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .page-shell {
+        padding: 0 2rem 4.5rem;
+      }
+    }
+
+    /* Goldene Eckklammern (Pitch-Deck-Signaturmotiv) */
+    .glass-panel {
+      position: relative;
+      background: var(--panel-bg);
+      backdrop-filter: blur(20px) saturate(130%);
+      -webkit-backdrop-filter: blur(20px) saturate(130%);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius);
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.62),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .corner-accent {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      pointer-events: none;
+      z-index: 3;
+      border-color: var(--gold);
+      border-style: solid;
+      opacity: 0.72;
+    }
+    .corner-tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; border-top-left-radius: var(--radius); }
+    .corner-tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; border-top-right-radius: var(--radius); }
+    .corner-bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; border-bottom-left-radius: var(--radius); }
+    .corner-br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; border-bottom-right-radius: var(--radius); }
+
+    /* Section Eyebrow */
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-bottom: 0.65rem;
+    }
+
+    .section-eyebrow::before {
+      content: '';
+      width: 20px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    /* ==========================================================================
+       1. MINIMALISTISCHER HEADER
+       ========================================================================== */
+    .briefing-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(to bottom, rgba(3, 8, 5, 0.94) 0%, rgba(3, 8, 5, 0.74) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--gold-border-soft);
+    }
+
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.95rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    @media (min-width: 768px) {
+      .header-inner {
+        padding: 1.15rem 2rem;
+      }
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 1.15rem;
+      letter-spacing: 0.28em;
+      color: #ffffff;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: color 0.25s var(--ease);
+    }
+
+    @media (min-width: 640px) {
+      .brand-wordmark {
+        font-size: 1.35rem;
+      }
+    }
+
+    .brand-wordmark:hover {
+      color: var(--accent);
+    }
+
+    .confidential-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      font-family: var(--font-display);
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      white-space: nowrap;
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.08);
+    }
+
+    .badge-dot {
+      position: relative;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      flex-shrink: 0;
+    }
+
+    .badge-dot::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      opacity: 0.7;
+      animation: pulse-ring 2.2s ease-out infinite;
+    }
+
+    @keyframes pulse-ring {
+      0% { transform: scale(0.75); opacity: 0.9; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    /* Kompakte Einleitung über dem Audio-Player */
+    .briefing-intro {
+      padding: 2.75rem 0 1.75rem;
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 768px) {
+      .briefing-intro {
+        padding: 3.5rem 0 2.15rem;
+      }
+    }
+
+    .intro-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.85rem;
+    }
+
+    .intro-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.6rem, 3.8vw, 2.55rem);
+      letter-spacing: -0.015em;
+      line-height: 1.15;
+      color: #ffffff;
+      margin-bottom: 0.8rem;
+    }
+
+    .intro-title span {
+      background: linear-gradient(110deg, var(--gold-bright) 0%, var(--gold) 55%, #e6b84c 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .intro-sub {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 640px) {
+      .intro-sub {
+        font-size: 0.98rem;
+      }
+    }
+
+    /* Goldene Trennlinie */
+    .gold-rule {
+      width: 72px;
+      height: 1px;
+      margin: 1.25rem auto 0;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0.7;
+    }
+
+    /* Sektionsabstand */
+    .briefing-section {
+      margin-top: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .briefing-section {
+        margin-top: 2.5rem;
+      }
+    }
+
+    /* ==========================================================================
+       2. CUSTOM AUDIO PLAYER
+       ========================================================================== */
+    .audio-card {
+      padding: 1.5rem 1.25rem 1.35rem;
+    }
+
+    @media (min-width: 640px) {
+      .audio-card {
+        padding: 2rem 2.25rem 1.75rem;
+      }
+    }
+
+    .audio-header {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1.4rem;
+      padding-bottom: 1.15rem;
+      border-bottom: 1px solid var(--gold-border-soft);
+    }
+
+    @media (min-width: 680px) {
+      .audio-header {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1.5rem;
+      }
+    }
+
+    .audio-title {
+      font-family: var(--font-heading);
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+
+    @media (min-width: 640px) {
+      .audio-title {
+        font-size: 1.32rem;
+      }
+    }
+
+    .audio-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+      max-width: 580px;
+      line-height: 1.55;
+    }
+
+    .audio-meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      padding: 0.32rem 0.72rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      align-self: flex-start;
+    }
+
+    @media (min-width: 680px) {
+      .audio-meta-pill {
+        align-self: auto;
+      }
+    }
+
+    /* Hauptzeile Controls + Waveform */
+    .player-core {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 1.1rem 1.35rem;
+    }
+
+    @media (max-width: 639px) {
+      .player-core {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+    }
+
+    .player-transport {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      justify-content: center;
+    }
+
+    .btn-play {
+      position: relative;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #f7e7a5 0%, #d4af37 58%, #b38c22 100%);
+      color: #040d09;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 10px 28px rgba(212, 175, 55, 0.28),
+        inset 0 1px 1px rgba(255, 255, 255, 0.65);
+      transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease);
+      flex-shrink: 0;
+    }
+
+    .btn-play:hover {
+      transform: scale(1.055);
+      box-shadow:
+        0 14px 36px rgba(212, 175, 55, 0.42),
+        inset 0 1px 1px rgba(255, 255, 255, 0.75);
+    }
+
+    .btn-play:active {
+      transform: scale(0.97);
+    }
+
+    .btn-play::after {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .audio-card.is-playing .btn-play::after {
+      opacity: 1;
+      animation: play-aura 2s ease-out infinite;
+    }
+
+    @keyframes play-aura {
+      0% { transform: scale(0.96); opacity: 0.75; }
+      100% { transform: scale(1.32); opacity: 0; }
+    }
+
+    .btn-skip {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s var(--ease);
+    }
+
+    .btn-skip:hover {
+      color: var(--gold-bright);
+      border-color: var(--gold-border);
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    /* Waveform Track */
+    .player-track-area {
+      min-width: 0;
+    }
+
+    .waveform-scrubber {
+      position: relative;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      touch-action: none;
+      user-select: none;
+      padding: 4px 0;
+    }
+
+    @media (max-width: 639px) {
+      .waveform-scrubber {
+        height: 48px;
+        gap: 2px;
+      }
+    }
+
+    .wave-bar {
+      flex: 1;
+      min-width: 2px;
+      border-radius: 999px;
+      background: rgba(163, 188, 175, 0.22);
+      transition: background-color 0.12s linear, transform 0.2s var(--ease);
+      pointer-events: none;
+    }
+
+    .wave-bar.is-played {
+      background: linear-gradient(to top, var(--gold) 0%, var(--gold-bright) 72%, var(--accent) 100%);
+      box-shadow: 0 0 8px rgba(212, 175, 55, 0.22);
+    }
+
+    .wave-bar.is-buffered:not(.is-played) {
+      background: rgba(163, 188, 175, 0.36);
+    }
+
+    .wave-bar.is-preview:not(.is-played) {
+      background: rgba(212, 175, 55, 0.45);
+    }
+
+    .hover-time-tip {
+      position: absolute;
+      top: -26px;
+      transform: translateX(-50%);
+      background: rgba(4, 13, 9, 0.96);
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      color: var(--gold-bright);
+      font-family: 'Inter', monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+      white-space: nowrap;
+      z-index: 5;
+    }
+
+    .hover-time-tip.visible {
+      opacity: 1;
+    }
+
+    .playhead-line {
+      position: absolute;
+      top: 2px;
+      bottom: 2px;
+      width: 2px;
+      background: var(--gold-bright);
+      border-radius: 2px;
+      box-shadow: 0 0 10px rgba(245, 228, 155, 0.75);
+      pointer-events: none;
+      left: 0%;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .audio-card.has-started .playhead-line,
+    .waveform-scrubber:hover .playhead-line {
+      opacity: 1;
+    }
+
+    /* Zeit & Speed Bar */
+    .player-bottom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.55rem;
+    }
+
+    .time-readout {
+      font-family: var(--font-body);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .time-readout strong {
+      color: var(--gold-bright);
+      font-weight: 600;
+    }
+
+    .player-right-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .speed-group {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 1px;
+    }
+
+    .speed-btn {
+      font-family: var(--font-display);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      padding: 0.26rem 0.55rem;
+      border-radius: 999px;
+      transition: all 0.18s var(--ease);
+    }
+
+    .speed-btn:hover {
+      color: #ffffff;
+    }
+
+    .speed-btn.active {
+      background: rgba(212, 175, 55, 0.2);
+      color: var(--gold-bright);
+      box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.45);
+    }
+
+    .btn-mute {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-muted);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s var(--ease);
+    }
+
+    @media (min-width: 640px) {
+      .btn-mute {
+        display: flex;
+      }
+    }
+
+    .btn-mute:hover {
+      color: var(--gold-bright);
+      border-color: var(--gold-border);
+    }
+
+    /* Kapitel-Sprungmarken (abgeglichen mit echtem Audio) */
+    .chapter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.25rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .chapter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.4rem 0.78rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      transition: all 0.2s var(--ease);
+    }
+
+    .chapter-chip:hover {
+      border-color: var(--gold-border);
+      color: #ffffff;
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    .chapter-chip.active {
+      border-color: rgba(187, 244, 109, 0.55);
+      background: rgba(187, 244, 109, 0.09);
+      color: var(--accent);
+    }
+
+    .chapter-time {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: 0.68rem;
+      color: var(--gold-bright);
+      letter-spacing: 0.04em;
+    }
+
+    .chapter-chip.active .chapter-time {
+      color: var(--accent);
+    }
+
+    .audio-error {
+      display: none;
+      margin-top: 0.9rem;
+      padding: 0.7rem 0.95rem;
+      border-radius: 10px;
+      background: rgba(180, 60, 60, 0.16);
+      border: 1px solid rgba(230, 100, 100, 0.35);
+      font-size: 0.8rem;
+      color: #ffc5c5;
+    }
+
+    .audio-error.visible {
+      display: block;
+    }
+
+    /* ==========================================================================
+       3. PDF PRÄSENTATION EMBED + TOOLBAR + MOBILE FALLBACK
+       ========================================================================== */
+    .deck-card {
+      padding: 1.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .deck-card {
+        padding: 1.75rem 2rem 2rem;
+      }
+    }
+
+    .deck-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      padding-bottom: 1.15rem;
+      margin-bottom: 1.15rem;
+      border-bottom: 1px solid var(--gold-border-soft);
+    }
+
+    @media (min-width: 780px) {
+      .deck-toolbar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .deck-title-group h2 {
+      font-family: var(--font-heading);
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+
+    @media (min-width: 640px) {
+      .deck-title-group h2 {
+        font-size: 1.32rem;
+      }
+    }
+
+    .deck-meta {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      margin-top: 0.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .deck-meta .dot {
+      opacity: 0.45;
+    }
+
+    .deck-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.56rem 0.92rem;
+      border-radius: 10px;
+      font-family: var(--font-display);
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.04);
+      color: #ffffff;
+      transition: all 0.2s var(--ease);
+      white-space: nowrap;
+    }
+
+    .action-btn:hover {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.12);
+      color: var(--gold-bright);
+    }
+
+    .action-btn.primary {
+      background: linear-gradient(135deg, #d4af37 0%, #f0d77a 100%);
+      border-color: rgba(245, 228, 155, 0.6);
+      color: #040d09;
+      box-shadow: 0 8px 22px rgba(212, 175, 55, 0.22);
+    }
+
+    .action-btn.primary:hover {
+      background: linear-gradient(135deg, #e0bd48 0%, #f9e69a 100%);
+      color: #040d09;
+      transform: translateY(-1px);
+      box-shadow: 0 12px 26px rgba(212, 175, 55, 0.34);
+    }
+
+    /* Viewer Stage */
+    .pdf-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 460px;
+      max-height: 82vh;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #06140e;
+      border: 1px solid rgba(212, 175, 55, 0.18);
+    }
+
+    .pdf-object {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #06140e;
+    }
+
+    /* Fullscreen Exit Overlay Button */
+    .btn-exit-fs {
+      display: none;
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 20;
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(4, 13, 9, 0.92);
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      font-family: var(--font-display);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+    }
+
+    .pdf-stage:fullscreen,
+    .pdf-stage:-webkit-full-screen {
+      width: 100vw;
+      height: 100vh;
+      max-height: none;
+      border-radius: 0;
+      border: none;
+      background: #020806;
+    }
+
+    .pdf-stage:fullscreen .btn-exit-fs,
+    .pdf-stage:-webkit-full-screen .btn-exit-fs {
+      display: inline-flex;
+    }
+
+    /* Desktop Fallback-Hinweis direkt unter dem Embed */
+    .deck-helper-note {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.85rem;
+      font-size: 0.76rem;
+      color: var(--text-dim);
+    }
+
+    .deck-helper-note a {
+      color: var(--gold-bright);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .deck-helper-note a:hover {
+      color: var(--accent);
+    }
+
+    /* Mobile Fallback (zeigt gestochen scharfe Slide-1-Vorschau + Direkt-Aktionen) */
+    .mobile-deck-fallback {
+      display: none;
+    }
+
+    @media (max-width: 767px) {
+      .desktop-pdf-wrap {
+        display: none;
+      }
+      .mobile-deck-fallback {
+        display: block;
+      }
+      .deck-helper-note {
+        display: none;
+      }
+      .deck-actions {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.45rem;
+      }
+      .deck-actions .action-btn {
+        padding: 0.52rem 0.45rem;
+        font-size: 0.6rem;
+        letter-spacing: 0.08em;
+        gap: 0.3rem;
+      }
+    }
+
+    .cover-preview-link {
+      position: relative;
+      display: block;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      background: #06140e;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .cover-preview-link img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .cover-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0.7rem;
+      background: linear-gradient(to top, rgba(3, 10, 7, 0.88) 0%, rgba(3, 10, 7, 0.12) 45%, transparent 100%);
+    }
+
+    .cover-open-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      padding: 0.46rem 0.95rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #d4af37 0%, #f5e49b 100%);
+      color: #040d09;
+      font-family: var(--font-display);
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+    }
+
+    .mobile-fallback-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 0.85rem;
+      line-height: 1.5;
+    }
+
+    /* Fallback inside <object> if desktop browser lacks inline PDF support */
+    .inline-pdf-fallback {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      padding: 2rem;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(4, 15, 10, 0.9), rgba(6, 22, 16, 0.95));
+    }
+
+    .inline-pdf-fallback img {
+      max-width: 480px;
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--gold-border);
+    }
+
+    /* ==========================================================================
+       4. KOMPAKTER KONTAKTBLOCK AM ENDE
+       ========================================================================== */
+    .contact-card {
+      padding: 1.6rem 1.25rem;
+    }
+
+    @media (min-width: 768px) {
+      .contact-card {
+        padding: 2rem 2.25rem;
+      }
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    @media (min-width: 820px) {
+      .contact-layout {
+        grid-template-columns: 1fr 1.25fr;
+        gap: 2.25rem;
+      }
+    }
+
+    .founder-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .founder-monogram {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.16), rgba(33, 133, 80, 0.18));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      color: var(--gold-bright);
+      flex-shrink: 0;
+    }
+
+    .founder-name {
+      font-family: var(--font-heading);
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .founder-role {
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-top: 0.25rem;
+    }
+
+    .contact-note {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-top: 0.9rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+    }
+
+    @media (min-width: 500px) {
+      .contact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .contact-item.span-2 {
+        grid-column: span 2;
+      }
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.78rem;
+      padding: 0.72rem 0.9rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.03);
+      transition: all 0.22s var(--ease);
+      min-width: 0;
+    }
+
+    .contact-item:hover {
+      border-color: rgba(212, 175, 55, 0.45);
+      background: rgba(212, 175, 55, 0.08);
+      transform: translateY(-1px);
+    }
+
+    .contact-item.whatsapp:hover {
+      border-color: rgba(37, 211, 102, 0.55);
+      background: rgba(37, 211, 102, 0.09);
+    }
+
+    .contact-item.linkedin:hover {
+      border-color: rgba(10, 102, 194, 0.6);
+      background: rgba(10, 102, 194, 0.12);
+    }
+
+    .contact-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      color: var(--gold-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-item.whatsapp .contact-icon {
+      color: #4ade80;
+      background: rgba(37, 211, 102, 0.12);
+      border-color: rgba(37, 211, 102, 0.28);
+    }
+
+    .contact-item.linkedin .contact-icon {
+      color: #60a5fa;
+      background: rgba(10, 102, 194, 0.14);
+      border-color: rgba(10, 102, 194, 0.34);
+    }
+
+    .contact-label {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      line-height: 1.2;
+    }
+
+    .contact-value {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 500;
+      color: #ffffff;
+      margin-top: 0.12rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Footer */
+    .briefing-footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--gold-border-soft);
+      background: rgba(3, 8, 5, 0.85);
+      padding: 1.4rem 1.25rem;
+    }
+
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--text-dim);
+    }
+
+    @media (min-width: 680px) {
+      .footer-inner {
+        flex-direction: row;
+        text-align: left;
+      }
+    }
+
+    .footer-link {
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    .footer-link:hover {
+      color: var(--accent);
+    }
+
+    /* Toast Feedback */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translate(-50%, 16px);
+      background: rgba(4, 13, 9, 0.96);
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      padding: 0.65rem 1.15rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s var(--ease);
+      z-index: 60;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111111 !important;
+      }
+      .ambient-grid,
+      .briefing-header,
+      .audio-section,
+      .deck-actions,
+      .deck-helper-note,
+      .toast {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-grid" aria-hidden="true"></div>
+
+  <!-- ==========================================================================
+       1. MINIMALISTISCHER HEADER
+       ========================================================================== -->
+  <header class="briefing-header">
+    <div class="header-inner">
+      <a href="https://www.yourgaya.de/" class="brand-wordmark" aria-label="YOURGAYA Hauptseite">YOURGAYA</a>
+      <div class="confidential-badge" role="status">
+        <span class="badge-dot" aria-hidden="true"></span>
+        <span>VERTRAULICH</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+
+    <!-- Kompakte Editorial-Eröffnung -->
+    <section class="briefing-intro" aria-label="Briefing Übersicht">
+      <div class="intro-kicker">Pre-NDA Investor Briefing · 2026</div>
+      <h1 class="intro-title">Willkommen zum <span>YourGaya</span> Briefing.</h1>
+      <p class="intro-sub">
+        Kompakte Einführung in die Idee, die Besonderheit unserer Produktarchitektur und den aktuellen Pre-NDA-Überblick — streng vertraulich und nur für den direkten Austausch bestimmt.
+      </p>
+      <div class="gold-rule" aria-hidden="true"></div>
+    </section>
+
+    <!-- ==========================================================================
+         2. EIGENER, EDEL GESTYLTER AUDIO-PLAYER (KEIN AUTOPLAY)
+         ========================================================================== -->
+    <section class="briefing-section audio-section" aria-label="Audio-Briefing">
+      <div class="glass-panel audio-card" id="audio-card">
+        <span class="corner-accent corner-tl" aria-hidden="true"></span>
+        <span class="corner-accent corner-tr" aria-hidden="true"></span>
+        <span class="corner-accent corner-bl" aria-hidden="true"></span>
+        <span class="corner-accent corner-br" aria-hidden="true"></span>
+
+        <div class="audio-header">
+          <div>
+            <div class="section-eyebrow">01 // Audio-Einführung</div>
+            <h2 class="audio-title">Produkt, Besonderheit &amp; die Idee hinter YourGaya</h2>
+            <p class="audio-desc">
+              Eine kurze, persönliche Einordnung in das Wirkprinzip, die Produkt-Besonderheiten und die zweistufige Markenidee — bevor Rohstoff-Details nach NDA geteilt werden.
+            </p>
+          </div>
+          <div class="audio-meta-pill" id="audio-duration-pill">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+            <span id="audio-meta-text">5:25 MIN</span>
+          </div>
+        </div>
+
+        <!-- Natives Audio-Element ohne Autoplay -->
+        <audio id="briefing-audio" src="briefing.mp3" preload="metadata"></audio>
+
+        <div class="player-core">
+          <!-- Play/Pause + ±15s -->
+          <div class="player-transport">
+            <button type="button" class="btn-skip" id="btn-back" aria-label="15 Sekunden zurück" title="15s zurück">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+                <text x="12" y="15.5" font-size="8" font-weight="700" text-anchor="middle" fill="currentColor" stroke="none" font-family="Inter, sans-serif">15</text>
+              </svg>
+            </button>
+
+            <button type="button" class="btn-play" id="btn-play" aria-label="Audio abspielen">
+              <svg id="icon-play" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="margin-left: 2px;">
+                <path d="M7 4.5v15a1 1 0 0 0 1.52.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5Z"/>
+              </svg>
+              <svg id="icon-pause" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display: none;">
+                <rect x="6" y="4.5" width="4.2" height="15" rx="1.2"/>
+                <rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2"/>
+              </svg>
+            </button>
+
+            <button type="button" class="btn-skip" id="btn-fwd" aria-label="15 Sekunden vor" title="15s vor">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>
+                <text x="12" y="15.5" font-size="8" font-weight="700" text-anchor="middle" fill="currentColor" stroke="none" font-family="Inter, sans-serif">15</text>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Interaktive Waveform-Fortschrittsleiste -->
+          <div class="player-track-area">
+            <div
+              class="waveform-scrubber"
+              id="waveform"
+              role="slider"
+              tabindex="0"
+              aria-label="Audio-Fortschritt"
+              aria-valuemin="0"
+              aria-valuemax="325"
+              aria-valuenow="0"
+              aria-valuetext="0:00 von 5:25"
+            >
+              <div class="hover-time-tip" id="hover-tip">0:00</div>
+              <div class="playhead-line" id="playhead"></div>
+              <!-- Bars werden per JS erzeugt -->
+            </div>
+
+            <div class="player-bottom-row">
+              <div class="time-readout">
+                <strong id="time-current">0:00</strong>
+                <span aria-hidden="true"> / </span>
+                <span id="time-total">5:25</span>
+              </div>
+
+              <div class="player-right-controls">
+                <div class="speed-group" role="group" aria-label="Abspielgeschwindigkeit">
+                  <button type="button" class="speed-btn active" data-rate="1">1×</button>
+                  <button type="button" class="speed-btn" data-rate="1.25">1.25×</button>
+                  <button type="button" class="speed-btn" data-rate="1.5">1.5×</button>
+                  <button type="button" class="speed-btn" data-rate="1.75">1.75×</button>
+                  <button type="button" class="speed-btn" data-rate="2">2×</button>
+                </div>
+
+                <button type="button" class="btn-mute" id="btn-mute" aria-label="Ton stummschalten" title="Ton an/aus">
+                  <svg id="icon-vol-on" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                  </svg>
+                  <svg id="icon-vol-off" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: none;">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                    <line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kapitel-Schnellsprünge passend zur Tonspur -->
+        <div class="chapter-bar" aria-label="Audio-Kapitel">
+          <button type="button" class="chapter-chip" data-time="0">
+            <span class="chapter-time">0:00</span>
+            <span>Einstieg &amp; Kontext</span>
+          </button>
+          <button type="button" class="chapter-chip" data-time="49">
+            <span class="chapter-time">0:49</span>
+            <span>Das Wirkprinzip</span>
+          </button>
+          <button type="button" class="chapter-chip" data-time="156">
+            <span class="chapter-time">2:36</span>
+            <span>Produkt-Besonderheit</span>
+          </button>
+          <button type="button" class="chapter-chip" data-time="251">
+            <span class="chapter-time">4:11</span>
+            <span>Vision &amp; Partnerschaft</span>
+          </button>
+        </div>
+
+        <div class="audio-error" id="audio-error" role="alert">
+          Die Audio-Datei konnte nicht geladen werden. Bitte öffne <strong>briefing.mp3</strong> direkt oder lade die Seite neu.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         3. EINGEBETTETE PRÄSENTATION (PDF + VOLLBILD, DRUCKEN, DOWNLOAD, MOBILE-FALLBACK)
+         ========================================================================== -->
+    <section class="briefing-section" aria-label="Präsentation">
+      <div class="glass-panel deck-card">
+        <span class="corner-accent corner-tl" aria-hidden="true"></span>
+        <span class="corner-accent corner-tr" aria-hidden="true"></span>
+        <span class="corner-accent corner-bl" aria-hidden="true"></span>
+        <span class="corner-accent corner-br" aria-hidden="true"></span>
+
+        <div class="deck-toolbar">
+          <div class="deck-title-group">
+            <div class="section-eyebrow">02 // Präsentation · Pre-NDA</div>
+            <h2>YourGaya Investor Teaser Deck</h2>
+            <div class="deck-meta">
+              <span>9 Folien</span>
+              <span class="dot">•</span>
+              <span>16:9 PDF</span>
+              <span class="dot">•</span>
+              <span>Streng vertraulich</span>
+            </div>
+          </div>
+
+          <div class="deck-actions">
+            <button type="button" class="action-btn" id="btn-fullscreen" title="Präsentation im Vollbild anzeigen">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
+                <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>
+              </svg>
+              <span>Vollbild</span>
+            </button>
+
+            <button type="button" class="action-btn" id="btn-print" title="Präsentation drucken">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 6 2 18 2 18 9"/>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                <rect x="6" y="14" width="12" height="8"/>
+              </svg>
+              <span>Drucken</span>
+            </button>
+
+            <a href="yourgaya-pre-nda.pdf" download="YOURGAYA-Pre-NDA-Investor-Teaser.pdf" class="action-btn primary" title="PDF herunterladen">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>Download</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Desktop & Tablet Inline PDF Embed -->
+        <div class="desktop-pdf-wrap">
+          <div class="pdf-stage" id="pdf-stage">
+            <button type="button" class="btn-exit-fs" id="btn-exit-fs" aria-label="Vollbild beenden">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              <span>Schließen</span>
+            </button>
+
+            <object
+              id="pdf-object"
+              class="pdf-object"
+              data="yourgaya-pre-nda.pdf#view=FitH&toolbar=0&navpanes=0"
+              type="application/pdf"
+              aria-label="YOURGAYA Pre-NDA Investor Teaser PDF"
+            >
+              <iframe
+                class="pdf-object"
+                src="yourgaya-pre-nda.pdf#view=FitH&toolbar=0&navpanes=0"
+                title="YOURGAYA Pre-NDA Investor Teaser PDF"
+              >
+                <div class="inline-pdf-fallback">
+                  <img src="briefing-cover.jpg" alt="YOURGAYA Pre-NDA Investor Teaser Vorschau">
+                  <p style="font-size: 0.88rem; color: #a3bcaf; max-width: 440px;">
+                    Ihr Browser unterstützt keine direkte PDF-Ansicht im Fenster. Öffnen oder laden Sie die Präsentation direkt herunter.
+                  </p>
+                  <a href="yourgaya-pre-nda.pdf" target="_blank" rel="noopener noreferrer" class="action-btn primary">PDF öffnen</a>
+                </div>
+              </iframe>
+            </object>
+          </div>
+
+          <div class="deck-helper-note">
+            <span>Tipp: Innerhalb des Rahmens scrollen, um alle 9 Folien durchzusehen.</span>
+            <a href="yourgaya-pre-nda.pdf" target="_blank" rel="noopener noreferrer">In eigenem Tab öffnen →</a>
+          </div>
+        </div>
+
+        <!-- Mobile Fallback (optimiert für iOS & Android) -->
+        <div class="mobile-deck-fallback">
+          <a href="yourgaya-pre-nda.pdf" target="_blank" rel="noopener noreferrer" class="cover-preview-link" aria-label="Präsentation öffnen (9 Folien, PDF)">
+            <img src="briefing-cover.jpg" alt="YOURGAYA Pre-NDA Investor Teaser – Titelfolie">
+            <div class="cover-overlay">
+              <span class="cover-open-pill">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                Präsentation öffnen · 9 Folien
+              </span>
+            </div>
+          </a>
+          <p class="mobile-fallback-note">
+            Auf Mobilgeräten öffnet sich das 9-seitige Teaser-Deck direkt im System-PDF-Viewer mit Zoom-, Teilen- und Druckfunktion.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         4. KOMPAKTER KONTAKTBLOCK
+         ========================================================================== -->
+    <section class="briefing-section" aria-label="Direktkontakt">
+      <div class="glass-panel contact-card">
+        <span class="corner-accent corner-tl" aria-hidden="true"></span>
+        <span class="corner-accent corner-tr" aria-hidden="true"></span>
+        <span class="corner-accent corner-bl" aria-hidden="true"></span>
+        <span class="corner-accent corner-br" aria-hidden="true"></span>
+
+        <div class="contact-layout">
+          <div>
+            <div class="section-eyebrow">03 // Nächster Schritt</div>
+            <div class="founder-row">
+              <div class="founder-monogram" aria-hidden="true">LZ</div>
+              <div>
+                <h2 class="founder-name">Leonid Zokhin</h2>
+                <p class="founder-role">Founder, YOURGAYA</p>
+              </div>
+            </div>
+            <p class="contact-note">
+              Für ein kurzes, unverbindliches Gespräch (10 Min.), NDA-Unterlagen sowie Zugang zum vollständigen Investor Data Room melde dich gerne direkt über deinen bevorzugten Kanal.
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <!-- WhatsApp -->
+            <a
+              href="https://wa.me/352691209689?text=Hallo%20Leonid%2C%20ich%20habe%20mir%20gerade%20das%20YourGaya%20Pre-NDA-Briefing%20angesehen%20und%20freue%20mich%20%C3%BCber%20ein%20kurzes%20Gespr%C3%A4ch."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-item whatsapp"
+            >
+              <span class="contact-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.82 14.12c-.24.68-1.42 1.31-1.95 1.39-.5.07-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.37-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.5.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.5-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/>
+                </svg>
+              </span>
+              <span style="min-width:0;">
+                <span class="contact-label">WhatsApp</span>
+                <span class="contact-value">Nachricht senden</span>
+              </span>
+            </a>
+
+            <!-- Telefon -->
+            <a href="tel:+352691209689" class="contact-item">
+              <span class="contact-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              </span>
+              <span style="min-width:0;">
+                <span class="contact-label">Telefon</span>
+                <span class="contact-value">+352 691 209 689</span>
+              </span>
+            </a>
+
+            <!-- E-Mail -->
+            <a href="mailto:leonid@yourgaya.de?subject=YourGaya%20Pre-NDA%20Briefing%20%E2%80%93%20Gespr%C3%A4chsanfrage" class="contact-item">
+              <span class="contact-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg>
+              </span>
+              <span style="min-width:0;">
+                <span class="contact-label">E-Mail</span>
+                <span class="contact-value">leonid@yourgaya.de</span>
+              </span>
+            </a>
+
+            <!-- LinkedIn -->
+            <a href="https://www.linkedin.com/in/leonid-zokhin/" target="_blank" rel="noopener noreferrer" class="contact-item linkedin">
+              <span class="contact-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/>
+                </svg>
+              </span>
+              <span style="min-width:0;">
+                <span class="contact-label">LinkedIn</span>
+                <span class="contact-value">in/leonid-zokhin</span>
+              </span>
+            </a>
+
+            <!-- Website -->
+            <a href="https://www.yourgaya.de/" target="_blank" rel="noopener noreferrer" class="contact-item span-2">
+              <span class="contact-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                </svg>
+              </span>
+              <span style="min-width:0;">
+                <span class="contact-label">Website</span>
+                <span class="contact-value">www.yourgaya.de</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="briefing-footer">
+    <div class="footer-inner">
+      <span>© YOURGAYA 2026 · Streng vertraulich · Keine Weitergabe ohne Zustimmung</span>
+      <a href="https://www.yourgaya.de/" class="footer-link">Zur Hauptseite →</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      // ========================================================================
+      // 1. CUSTOM AUDIO PLAYER (KEIN AUTOPLAY, WAVEFORM, SPEED, KAPITEL)
+      // ========================================================================
+      const audio = document.getElementById('briefing-audio');
+      const card = document.getElementById('audio-card');
+      const btnPlay = document.getElementById('btn-play');
+      const iconPlay = document.getElementById('icon-play');
+      const iconPause = document.getElementById('icon-pause');
+      const btnBack = document.getElementById('btn-back');
+      const btnFwd = document.getElementById('btn-fwd');
+      const btnMute = document.getElementById('btn-mute');
+      const iconVolOn = document.getElementById('icon-vol-on');
+      const iconVolOff = document.getElementById('icon-vol-off');
+      const waveform = document.getElementById('waveform');
+      const playhead = document.getElementById('playhead');
+      const hoverTip = document.getElementById('hover-tip');
+      const timeCurrent = document.getElementById('time-current');
+      const timeTotal = document.getElementById('time-total');
+      const metaText = document.getElementById('audio-meta-text');
+      const audioError = document.getElementById('audio-error');
+      const speedBtns = document.querySelectorAll('.speed-btn');
+      const chapterChips = document.querySelectorAll('.chapter-chip');
+
+      const BAR_COUNT = 64;
+      const FALLBACK_DURATION = 325;
+      const bars = [];
+
+      // Harmonische Pseudo-Wellenform erzeugen (ruhiger Einstieg, klarer Mittelteil, ruhiger Ausklang)
+      for (let i = 0; i < BAR_COUNT; i++) {
+        const t = i / (BAR_COUNT - 1);
+        const envelope = 0.42 + 0.52 * Math.sin(t * Math.PI);
+        const ripple =
+          0.26 * Math.sin(i * 0.72 + 0.8) +
+          0.20 * Math.cos(i * 1.48 - 0.5) +
+          0.14 * Math.sin(i * 2.35 + 1.1);
+        const pct = Math.round(Math.max(18, Math.min(96, (envelope + ripple * 0.55) * 86)));
+        const bar = document.createElement('span');
+        bar.className = 'wave-bar';
+        bar.style.height = pct + '%';
+        waveform.appendChild(bar);
+        bars.push(bar);
+      }
+
+      const formatTime = (sec) => {
+        if (!Number.isFinite(sec) || sec < 0) return '0:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return m + ':' + String(s).padStart(2, '0');
+      };
+
+      const getDuration = () => (Number.isFinite(audio.duration) && audio.duration > 0) ? audio.duration : FALLBACK_DURATION;
+
+      function updatePlayStateUI() {
+        const playing = !audio.paused && !audio.ended;
+        card.classList.toggle('is-playing', playing);
+        iconPlay.style.display = playing ? 'none' : 'block';
+        iconPause.style.display = playing ? 'block' : 'none';
+        btnPlay.setAttribute('aria-label', playing ? 'Audio pausieren' : 'Audio abspielen');
+      }
+
+      function updateChapters(currentTime) {
+        let activeIdx = -1;
+        chapterChips.forEach((chip, idx) => {
+          const t = parseFloat(chip.dataset.time || '0');
+          if (currentTime >= t - 0.5) activeIdx = idx;
+        });
+        chapterChips.forEach((chip, idx) => {
+          chip.classList.toggle('active', activeIdx === idx && (audio.currentTime > 0 || !audio.paused));
+        });
+      }
+
+      function updateProgressUI() {
+        const dur = getDuration();
+        const cur = Math.min(Math.max(audio.currentTime || 0, 0), dur);
+        const ratio = dur > 0 ? cur / dur : 0;
+        const playedBars = Math.round(ratio * BAR_COUNT);
+
+        bars.forEach((bar, i) => {
+          bar.classList.toggle('is-played', i < playedBars);
+        });
+
+        playhead.style.left = (ratio * 100).toFixed(2) + '%';
+        timeCurrent.textContent = formatTime(cur);
+        timeTotal.textContent = formatTime(dur);
+        waveform.setAttribute('aria-valuemax', String(Math.round(dur)));
+        waveform.setAttribute('aria-valuenow', String(Math.round(cur)));
+        waveform.setAttribute('aria-valuetext', `${formatTime(cur)} von ${formatTime(dur)}`);
+        updateChapters(cur);
+      }
+
+      function updateBufferUI() {
+        const dur = getDuration();
+        if (!dur || !audio.buffered || !audio.buffered.length) return;
+        const end = audio.buffered.end(audio.buffered.length - 1);
+        const bufBars = Math.round((end / dur) * BAR_COUNT);
+        bars.forEach((bar, i) => {
+          bar.classList.toggle('is-buffered', i < bufBars);
+        });
+      }
+
+      function togglePlayback() {
+        if (audio.paused || audio.ended) {
+          if (audio.ended) audio.currentTime = 0;
+          card.classList.add('has-started');
+          const p = audio.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(() => {
+              audioError.classList.add('visible');
+            });
+          }
+        } else {
+          audio.pause();
+        }
+      }
+
+      function seekToRatio(ratio) {
+        const clamped = Math.min(Math.max(ratio, 0), 1);
+        const dur = getDuration();
+        card.classList.add('has-started');
+        audio.currentTime = clamped * dur;
+        updateProgressUI();
+      }
+
+      function ratioFromClientX(clientX) {
+        const rect = waveform.getBoundingClientRect();
+        if (!rect.width) return 0;
+        return Math.min(Math.max((clientX - rect.left) / rect.width, 0), 1);
+      }
+
+      btnPlay.addEventListener('click', togglePlayback);
+
+      btnBack.addEventListener('click', () => {
+        card.classList.add('has-started');
+        audio.currentTime = Math.max(0, (audio.currentTime || 0) - 15);
+        updateProgressUI();
+      });
+
+      btnFwd.addEventListener('click', () => {
+        card.classList.add('has-started');
+        audio.currentTime = Math.min(getDuration(), (audio.currentTime || 0) + 15);
+        updateProgressUI();
+      });
+
+      btnMute.addEventListener('click', () => {
+        audio.muted = !audio.muted;
+        iconVolOn.style.display = audio.muted ? 'none' : 'block';
+        iconVolOff.style.display = audio.muted ? 'block' : 'none';
+        btnMute.setAttribute('aria-label', audio.muted ? 'Ton einschalten' : 'Ton stummschalten');
+      });
+
+      // Speed Selector
+      speedBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const rate = parseFloat(btn.dataset.rate || '1');
+          audio.playbackRate = rate;
+          speedBtns.forEach(b => b.classList.toggle('active', b === btn));
+        });
+      });
+
+      // Chapter Jump Chips
+      chapterChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          const t = parseFloat(chip.dataset.time || '0');
+          card.classList.add('has-started');
+          audio.currentTime = Math.min(t, getDuration());
+          updateProgressUI();
+          if (audio.paused) {
+            const p = audio.play();
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+          }
+        });
+      });
+
+      // Waveform Hover & Drag Scrubbing
+      let isDragging = false;
+
+      const updateHoverPreview = (clientX) => {
+        const ratio = ratioFromClientX(clientX);
+        const dur = getDuration();
+        const previewIdx = Math.round(ratio * BAR_COUNT);
+        bars.forEach((bar, i) => {
+          bar.classList.toggle('is-preview', i < previewIdx);
+        });
+        hoverTip.style.left = (ratio * 100).toFixed(2) + '%';
+        hoverTip.textContent = formatTime(ratio * dur);
+        hoverTip.classList.add('visible');
+      };
+
+      waveform.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        waveform.setPointerCapture(e.pointerId);
+        seekToRatio(ratioFromClientX(e.clientX));
+        updateHoverPreview(e.clientX);
+      });
+
+      waveform.addEventListener('pointermove', (e) => {
+        updateHoverPreview(e.clientX);
+        if (isDragging) {
+          seekToRatio(ratioFromClientX(e.clientX));
+        }
+      });
+
+      const endDrag = () => {
+        isDragging = false;
+        hoverTip.classList.remove('visible');
+        bars.forEach(bar => bar.classList.remove('is-preview'));
+      };
+
+      waveform.addEventListener('pointerup', endDrag);
+      waveform.addEventListener('pointercancel', endDrag);
+      waveform.addEventListener('pointerleave', () => {
+        if (!isDragging) endDrag();
+      });
+
+      // Tastatursteuerung auf der Waveform
+      waveform.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          audio.currentTime = Math.min(getDuration(), audio.currentTime + 5);
+          updateProgressUI();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          audio.currentTime = Math.max(0, audio.currentTime - 5);
+          updateProgressUI();
+        } else if (e.key === ' ' || e.key === 'Enter') {
+          e.preventDefault();
+          togglePlayback();
+        }
+      });
+
+      // Audio Events
+      audio.addEventListener('loadedmetadata', () => {
+        const d = formatTime(audio.duration);
+        timeTotal.textContent = d;
+        metaText.textContent = d + ' MIN';
+        audioError.classList.remove('visible');
+        updateProgressUI();
+      });
+      audio.addEventListener('timeupdate', updateProgressUI);
+      audio.addEventListener('progress', updateBufferUI);
+      audio.addEventListener('play', updatePlayStateUI);
+      audio.addEventListener('pause', updatePlayStateUI);
+      audio.addEventListener('ended', () => {
+        updatePlayStateUI();
+        updateProgressUI();
+      });
+      audio.addEventListener('error', () => {
+        audioError.classList.add('visible');
+      });
+
+      updateProgressUI();
+
+      // ========================================================================
+      // 2. PDF VOLLBILD & DRUCKEN
+      // ========================================================================
+      const pdfStage = document.getElementById('pdf-stage');
+      const btnFullscreen = document.getElementById('btn-fullscreen');
+      const btnExitFs = document.getElementById('btn-exit-fs');
+      const btnPrint = document.getElementById('btn-print');
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
+      }
+
+      const openPdfTab = () => {
+        window.open('yourgaya-pre-nda.pdf', '_blank', 'noopener,noreferrer');
+      };
+
+      if (btnFullscreen) {
+        btnFullscreen.addEventListener('click', async () => {
+          // Auf schmalen Mobilgeräten PDF direkt im System-Viewer (Vollbild) öffnen
+          if (window.innerWidth < 768) {
+            openPdfTab();
+            return;
+          }
+          const isFs = document.fullscreenElement || document.webkitFullscreenElement;
+          try {
+            if (isFs) {
+              if (document.exitFullscreen) await document.exitFullscreen();
+              else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+            } else if (pdfStage.requestFullscreen) {
+              await pdfStage.requestFullscreen();
+            } else if (pdfStage.webkitRequestFullscreen) {
+              pdfStage.webkitRequestFullscreen();
+            } else {
+              openPdfTab();
+            }
+          } catch (_) {
+            openPdfTab();
+          }
+        });
+      }
+
+      if (btnExitFs) {
+        btnExitFs.addEventListener('click', () => {
+          if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+          else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+        });
+      }
+
+      if (btnPrint) {
+        btnPrint.addEventListener('click', () => {
+          // Auf Mobilgeräten oder wenn iframe-Druck blockiert ist: PDF sauber öffnen
+          if (window.innerWidth < 768) {
+            showToast('PDF wird zum Drucken geöffnet …');
+            openPdfTab();
+            return;
+          }
+          try {
+            const oldFrame = document.getElementById('pdf-print-frame');
+            if (oldFrame) oldFrame.remove();
+
+            const frame = document.createElement('iframe');
+            frame.id = 'pdf-print-frame';
+            frame.src = 'yourgaya-pre-nda.pdf';
+            frame.style.position = 'fixed';
+            frame.style.right = '0';
+            frame.style.bottom = '0';
+            frame.style.width = '1px';
+            frame.style.height = '1px';
+            frame.style.opacity = '0';
+            frame.style.pointerEvents = 'none';
+            frame.onload = () => {
+              setTimeout(() => {
+                try {
+                  frame.contentWindow.focus();
+                  frame.contentWindow.print();
+                } catch (_) {
+                  showToast('Drucken im Browser-PDF-Tab gestartet');
+                  openPdfTab();
+                }
+              }, 350);
+            };
+            document.body.appendChild(frame);
+            showToast('Druckdialog wird vorbereitet …');
+          } catch (_) {
+            openPdfTab();
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
