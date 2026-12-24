@@ -157,12 +157,8 @@
   <!-- Production Tailwind CSS (Lokal, vorkompiliert & minifiziert – ersetzt 124KB CDN) -->
   <link rel="stylesheet" href="tailwind.min.css">
 
-  <!-- Preload Critical Hero Media (Video & Poster zuerst, danach Produktfotos & Hintergrund) -->
+  <!-- Preload Critical Hero Media (nur Hero-Poster vorladen, volle Bandbreite für hero.mp4) -->
   <link rel="preload" as="image" href="hero_poster.jpg" fetchpriority="high">
-  <link rel="preload" as="image" href="product_stick.png">
-  <link rel="preload" as="image" href="product_shot.png">
-  <link rel="preload" as="image" href="product_can.png?v=2">
-  <link rel="preload" as="image" href="forest_bg.jpg">
   <style>
     :root {
       --bg-dark: #040d09;
@@ -790,12 +786,12 @@
       filter: brightness(0.68) contrast(1.08) !important;
       will-change: auto;
     }
-    #multi-sport.playing-video .still-image {
+    #multi-sport .media-container.playing-video .still-image {
       opacity: 0 !important;
       transform: none !important;
       pointer-events: none;
     }
-    #multi-sport.playing-video .scene-video {
+    #multi-sport .media-container.playing-video .scene-video {
       transform: none !important;
       opacity: 1 !important;
     }
@@ -872,6 +868,44 @@
         height: 310px;
       }
       .chart-pos-3 { left: 45%; top: 76.5%; }
+    }
+
+    /* ==============================================================
+       4. HERO FALLBACK-BILD & SANFTES VIDEO-EINBLENDEN (MOBILE FIX)
+       Verhindert leeren/schwarzen Hintergrund beim Laden oder Stromsparmodus
+       ============================================================== */
+    #vision {
+      background-color: #040d09;
+    }
+    #hero-poster-fallback {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.01);
+      z-index: 0;
+      pointer-events: none;
+    }
+    #hero-full-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.01);
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 0.45s ease-out;
+    }
+    #hero-full-video.is-ready {
+      opacity: 1;
+    }
+    .hero-bg-overlay {
+      z-index: 2;
+      pointer-events: none;
     }
   
   </style>
@@ -995,9 +1029,10 @@
   <!-- ================= HERO SECTION (DESIGN & TYPOGRAFIE EXAKT WIE REFERENZ) ================= -->
   <section id="vision" class="relative min-h-screen flex items-center pt-16 sm:pt-20 overflow-hidden">
     <div class="absolute inset-0 z-0 overflow-hidden">
-      <video id="hero-full-video" src="hero.mp4" poster="hero_poster.jpg" autoplay loop muted playsinline webkit-playsinline preload="auto" class="w-full h-full object-cover object-center transform scale-[1.01]"></video>
-      <div class="absolute inset-0 bg-gradient-to-r from-gayaDark/95 via-gayaDark/75 to-transparent"></div>
-      <div class="absolute inset-0 bg-gradient-to-t from-gayaDark via-transparent to-gayaDark/30"></div>
+      <img id="hero-poster-fallback" src="hero_poster.jpg" alt="" aria-hidden="true" fetchpriority="high" decoding="sync">
+      <video id="hero-full-video" src="hero.mp4" poster="hero_poster.jpg" autoplay loop muted playsinline webkit-playsinline preload="auto"></video>
+      <div class="hero-bg-overlay absolute inset-0 bg-gradient-to-r from-gayaDark/95 via-gayaDark/75 to-transparent"></div>
+      <div class="hero-bg-overlay absolute inset-0 bg-gradient-to-t from-gayaDark via-transparent to-gayaDark/30"></div>
     </div>
 
     <div id="hero-inner-container" class="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-12 w-full py-10 sm:py-20 lg:py-24">
@@ -1040,6 +1075,7 @@
 <script>
   document.addEventListener('DOMContentLoaded', () => {
     const heroVideo = document.getElementById('hero-full-video');
+    const heroSection = document.getElementById('vision');
     if (!heroVideo) return;
 
     // 1. Strikte iOS WebKit Attribute sicherstellen
@@ -1050,59 +1086,97 @@
     heroVideo.setAttribute('playsinline', '');
     heroVideo.setAttribute('webkit-playsinline', '');
 
+    let isHeroInView = true;
+    let heroHasStarted = false;
+    let watchdogTimer = null;
+
+    // Video erst sanft über das feste Fallback-Poster blenden, wenn echte Frames laufen
+    function revealHeroIfReady() {
+      if (!heroHasStarted && heroVideo.readyState >= 2 && heroVideo.currentTime > 0.05 && !heroVideo.paused) {
+        heroHasStarted = true;
+        heroVideo.classList.add('is-ready');
+      }
+    }
+    heroVideo.addEventListener('timeupdate', revealHeroIfReady);
+    heroVideo.addEventListener('playing', revealHeroIfReady);
+
     function kickstartHero() {
-      if (!heroVideo) return;
+      if (!heroVideo || !isHeroInView || document.visibilityState !== 'visible') return;
       heroVideo.muted = true;
       const promise = heroVideo.play();
       if (promise !== undefined) {
-        promise.catch(() => {});
+        promise.then(revealHeroIfReady).catch(() => {});
       }
+    }
+
+    // 2. Hero-Video beim Runterscrollen pausieren (gibt mobilen Decoder & Bandbreite für untere Videos frei)
+    if (heroSection && 'IntersectionObserver' in window) {
+      const heroVisibilityObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          isHeroInView = entry.isIntersecting;
+          if (isHeroInView) {
+            if (document.visibilityState === 'visible') {
+              kickstartHero();
+            }
+          } else {
+            clearTimeout(watchdogTimer);
+            if (!heroVideo.paused) {
+              heroVideo.pause();
+            }
+          }
+        });
+      }, { threshold: 0.05 });
+      heroVisibilityObserver.observe(heroSection);
     }
 
     // Initialer Start
     kickstartHero();
 
-    // 2. iOS Freeze-Watchdog: Prüft, ob das Video nach dem Entsperren wirklich läuft oder im Limbo hängt
-    let watchdogTimer = null;
+    // 3. Entschärfter iOS Freeze-Watchdog: greift niemals während des Pufferns ein (readyState < 3)
     function verifyHeroPlayback() {
-      if (document.visibilityState !== 'visible') return;
-      if (window.scrollY > window.innerHeight) return;
+      if (document.visibilityState !== 'visible' || !isHeroInView) return;
+      if (heroVideo.readyState < 3) return;
 
       const initialTime = heroVideo.currentTime;
       clearTimeout(watchdogTimer);
       watchdogTimer = setTimeout(() => {
-        if (document.visibilityState === 'visible' && window.scrollY < window.innerHeight) {
-          // iOS WebKit Bug: heroVideo.paused ist oft false, aber currentTime steht still (Decoder eingefroren)
-          if (heroVideo.paused || heroVideo.currentTime === initialTime) {
-            heroVideo.muted = true;
-            // Nudge zwingt den iOS Hardware-Decoder, einen neuen Frame zu rendern
-            if (!heroVideo.paused && heroVideo.currentTime === initialTime && heroVideo.duration > 0) {
-              try { heroVideo.currentTime += 0.05; } catch(e) {}
-            }
-            kickstartHero();
+        if (document.visibilityState !== 'visible' || !isHeroInView) return;
+        if (heroVideo.readyState < 3) return;
+
+        // iOS WebKit Bug nach Standby: paused ist false, aber Decoder steht still
+        if (heroVideo.paused || heroVideo.currentTime === initialTime) {
+          heroVideo.muted = true;
+          if (!heroVideo.paused && heroVideo.currentTime === initialTime && heroVideo.duration > 0) {
+            try {
+              const nextTime = heroVideo.currentTime + 0.05;
+              heroVideo.currentTime = nextTime < heroVideo.duration ? nextTime : 0;
+            } catch (e) {}
           }
+          kickstartHero();
         }
-      }, 350);
+      }, 450);
     }
 
-    // 3. Reaktivierung beim Entsperren des Handys / Tab-Wechsel (Page Visibility API)
-    // iOS WebKit benötigt 150-300ms, um die Hardware-Ressourcen des Decoders nach dem Standby neu zuzuordnen.
+    // 4. Reaktivierung beim Entsperren des Handys / Tab-Wechsel (Page Visibility API)
     function handleWakeup() {
       if (document.visibilityState === 'visible') {
-        // Erste Wiederaufnahme nach 200ms (verhindert Race Condition beim Aufwachen)
-        setTimeout(() => {
-          kickstartHero();
-          verifyHeroPlayback();
-        }, 200);
+        if (isHeroInView) {
+          setTimeout(() => {
+            kickstartHero();
+            verifyHeroPlayback();
+          }, 250);
 
-        // Zweiter Kontroll-Check nach 600ms
-        setTimeout(() => {
-          verifyHeroPlayback();
-        }, 600);
+          setTimeout(() => {
+            verifyHeroPlayback();
+          }, 800);
+        }
 
-        // Aktive untere Szenen-Videos reaktivieren, falls sichtbar
+        // Aktive untere Szenen-Videos reaktivieren, falls im sichtbaren Bereich
         document.querySelectorAll('.media-container.playing-video video').forEach(v => {
-          if (v.paused) v.play().catch(() => {});
+          const rect = v.getBoundingClientRect();
+          if (rect.bottom > 0 && rect.top < window.innerHeight && v.paused) {
+            v.play().catch(() => {});
+          }
         });
       }
     }
@@ -1111,25 +1185,25 @@
     window.addEventListener('pageshow', handleWakeup);
     window.addEventListener('focus', handleWakeup);
 
-    // 4. Native Pause-Überwachung: Wenn iOS das Video beim Sperren pausiert
+    // 5. Native Pause-Überwachung: nur reaktivieren, wenn Hero wirklich im Sichtfeld ist
     heroVideo.addEventListener('pause', () => {
-      if (document.visibilityState === 'visible' && window.scrollY < window.innerHeight) {
-        setTimeout(kickstartHero, 200);
+      if (document.visibilityState === 'visible' && isHeroInView) {
+        setTimeout(() => {
+          if (document.visibilityState === 'visible' && isHeroInView && heroVideo.paused) {
+            kickstartHero();
+          }
+        }, 250);
       }
     });
 
-    // 5. User-Interaction Trigger (iOS hebt bei Touch/Scroll alle Autoplay-Restriktionen auf)
+    // 6. Sanfter User-Interaction Trigger (ohne Scroll-Spam, stört kein Puffern)
     function onUserInteraction() {
-      if (window.scrollY < window.innerHeight) {
-        if (heroVideo.paused) {
-          kickstartHero();
-        } else {
-          verifyHeroPlayback();
-        }
+      if (isHeroInView && document.visibilityState === 'visible' && heroVideo.paused) {
+        kickstartHero();
       }
     }
 
-    ['touchstart', 'touchend', 'click', 'scroll'].forEach(evt => {
+    ['touchend', 'click'].forEach(evt => {
       window.addEventListener(evt, onUserInteraction, { passive: true });
     });
   });
@@ -1564,7 +1638,7 @@
         <!-- Video links (4 Cols) – Schmal & dezent abgedunkelt, lenkt nicht ab -->
         <div class="lg:col-span-4 media-container media-fly-from-left h-full min-h-[260px] sm:min-h-[300px] lg:min-h-full animated" data-start="0" data-end="9.5">
           <img src="still_marathon.jpg" alt="Marathon Läufer an der Spitze" decoding="async" class="still-image absolute inset-0 w-full h-full object-cover object-center">
-          <video src="marathon.mp4" muted playsinline preload="none" loop class="scene-video absolute inset-0 w-full h-full object-cover object-center"></video>
+          <video src="marathon.mp4" poster="still_marathon.jpg" muted playsinline webkit-playsinline preload="none" loop class="scene-video absolute inset-0 w-full h-full object-cover object-center"></video>
           <!-- Dezent abgedunkelter Look -->
           <div class="absolute inset-0 bg-black/25 pointer-events-none z-12"></div>
           <!-- Sanfter Übergang in den Banner -->
@@ -1696,7 +1770,7 @@
         <!-- Video rechts (4 Cols) – Schmal & dezent abgedunkelt -->
         <div class="lg:col-span-4 order-1 lg:order-2 media-container media-fly-from-right h-full min-h-[260px] sm:min-h-[300px] lg:min-h-full animated" data-start="10" data-end="19.5">
           <img src="still_cycling.jpg" alt="Rennradfahrer Stadt-Marathon in Paris mit Eiffelturm" loading="lazy" decoding="async" class="still-image absolute inset-0 w-full h-full object-cover object-center">
-          <video src="cycling.mp4" muted playsinline preload="none" loop class="scene-video absolute inset-0 w-full h-full object-cover object-center"></video>
+          <video src="cycling.mp4" poster="still_cycling.jpg" muted playsinline webkit-playsinline preload="none" loop class="scene-video absolute inset-0 w-full h-full object-cover object-center"></video>
           <!-- Dezent abgedunkelter Look -->
           <div class="absolute inset-0 bg-black/25 pointer-events-none z-12"></div>
           <!-- Sanfter Übergang in den Banner -->
@@ -1717,7 +1791,7 @@
         <!-- Video links (4 Cols) – Schmal & dezent abgedunkelt -->
         <div class="lg:col-span-4 media-container media-fly-from-left h-full min-h-[260px] sm:min-h-[300px] lg:min-h-full animated" data-start="20" data-end="29.5">
           <img src="still_hyrox.jpg" alt="HYROX Functional Fitness Arena Sled Push" loading="lazy" decoding="async" class="still-image absolute inset-0 w-full h-full object-cover object-center">
-          <video src="hyrox.mp4" muted playsinline preload="none" loop class="scene-video absolute inset-0 w-full h-full object-cover object-center"></video>
+          <video src="hyrox.mp4" poster="still_hyrox.jpg" muted playsinline webkit-playsinline preload="none" loop class="scene-video absolute inset-0 w-full h-full object-cover object-center"></video>
           <!-- Dezent abgedunkelter Look -->
           <div class="absolute inset-0 bg-black/25 pointer-events-none z-12"></div>
           <!-- Sanfter Übergang in den Banner -->
@@ -1873,7 +1947,7 @@
         <!-- Video rechts (4 Cols) – Schmal & dezent abgedunkelt -->
         <div class="lg:col-span-4 order-1 lg:order-2 media-container media-fly-from-right h-full min-h-[260px] sm:min-h-[300px] lg:min-h-full animated" data-start="0" data-end="17">
           <img src="still_othersports.jpg" alt="Tennis und Multi-Sport Performance" loading="lazy" decoding="async" class="still-image absolute inset-0 w-full h-full object-cover object-center">
-          <video src="othersports.mp4" muted playsinline preload="none" loop class="scene-video absolute inset-0 w-full h-full object-cover object-center"></video>
+          <video src="othersports.mp4" poster="still_othersports.jpg" muted playsinline webkit-playsinline preload="none" loop class="scene-video absolute inset-0 w-full h-full object-cover object-center"></video>
           <!-- Dezent abgedunkelter Look -->
           <div class="absolute inset-0 bg-black/25 pointer-events-none z-12"></div>
           <!-- Sanfter Übergang in den Banner -->
@@ -2181,12 +2255,16 @@
             const video = entry.target.querySelector('video');
             if (video && video.preload !== 'auto') {
               video.preload = 'auto';
+              // Auf iOS Safari startet das Vorladen nach Wechsel von preload="none" erst durch load()
+              if (video.readyState === 0) {
+                video.load();
+              }
             }
             mediaLazyObserver.unobserve(entry.target);
           }
         });
       }, {
-        rootMargin: '120px 0px 120px 0px'
+        rootMargin: '350px 0px 350px 0px'
       });
       mediaContainers.forEach(c => mediaLazyObserver.observe(c));
 
@@ -2197,17 +2275,45 @@
         const isMarathon = container.closest('#marathon') !== null;
         const targetPlaybackRate = isMarathon ? 1.0 : 0.85;
         let startTimeout = null;
+        let isContainerInView = false;
+        let onFrameReady = null;
 
         if (video) {
+          video.muted = true;
+          video.defaultMuted = true;
           video.loop = true;
+          video.playsInline = true;
+          video.setAttribute('playsinline', '');
+          video.setAttribute('webkit-playsinline', '');
           video.playbackRate = targetPlaybackRate;
+        }
+
+        function clearFrameListener() {
+          if (video && onFrameReady) {
+            video.removeEventListener('timeupdate', onFrameReady);
+            video.removeEventListener('playing', onFrameReady);
+            onFrameReady = null;
+          }
+        }
+
+        // Standbild erst ausblenden, wenn echte Videobilder gerendert werden (kein schwarzes Fenster!)
+        function revealVideoWhenReady() {
+          if (!video || !isContainerInView) return;
+          if (video.readyState >= 3 && video.currentTime > 0.05 && !video.paused) {
+            container.classList.add('playing-video');
+            if (badgeText) badgeText.textContent = 'Live Scene Active';
+            clearFrameListener();
+          }
         }
 
         const videoObserver = new IntersectionObserver((entries) => {
           entries.forEach(entry => {
             if (entry.isIntersecting) {
+              isContainerInView = true;
+
               // Mobil-Schutz: Erste 3 Sportarten bleiben auf Handys reines Standbild
               if (isMobileDevice() && !isMultiSport) {
+                clearFrameListener();
                 container.classList.remove('playing-video');
                 if (video) video.pause();
                 return;
@@ -2221,21 +2327,35 @@
                 badgeText.textContent = isMultiSport ? 'Standbild aktiv (1.0s)...' : 'Standbild aktiv (2.4s)...';
               }
 
+              clearTimeout(startTimeout);
               startTimeout = setTimeout(() => {
-                if (video) {
+                if (video && isContainerInView) {
+                  if (video.preload !== 'auto') {
+                    video.preload = 'auto';
+                  }
+                  video.muted = true;
                   video.playbackRate = targetPlaybackRate;
+
+                  clearFrameListener();
+                  onFrameReady = revealVideoWhenReady;
+                  video.addEventListener('timeupdate', onFrameReady);
+                  video.addEventListener('playing', onFrameReady);
+
                   const playPromise = video.play();
                   if (playPromise !== undefined) {
                     playPromise.then(() => {
-                      // Sofort klarer Übergang ohne Unschärfe/Skalierungsartefakte
-                      container.classList.add('playing-video');
-                      if (badgeText) badgeText.textContent = 'Live Scene Active';
-                    }).catch(() => {});
+                      revealVideoWhenReady();
+                    }).catch(() => {
+                      // Bei blockiertem Autoplay (z. B. iOS Stromsparmodus) bleibt das Standbild sauber stehen
+                      clearFrameListener();
+                    });
                   }
                 }
               }, delay);
             } else {
+              isContainerInView = false;
               clearTimeout(startTimeout);
+              clearFrameListener();
               container.classList.remove('playing-video');
               if (video) video.pause();
               if (badgeText) badgeText.textContent = 'Standbild • Video bereit';
