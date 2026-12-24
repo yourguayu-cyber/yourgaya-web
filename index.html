@@ -14,7 +14,7 @@
   <!-- Primary Meta Tags & SEO -->
   <meta name="title" content="YOURGAYA – Fuel Your Next Chapter | Founded by Leonid Zokhin">
   <meta name="description" content="YOURGAYA – Das gezielte Koffein- & Fokus-Upgrade für Ausdauersportler und die smarte Alternative zu herkömmlichen Energy Gels. Gegründet von Leonid Zokhin.">
-  <meta name="keywords" content="Leonid Zokhin, leonid zokhin, YOURGAYA, Gründer Leonid Zokhin, Founder Leonid Zokhin, Koffein-Upgrade Ausdauersport, Energy Gel Alternative, Energy Gel mit Koffein, Zero-Carb Performance Stick, Performance Nahrungsergänzungsmittel, Guayusa Cold Brew, Ausdauersport, Marathon, Triathlon, Cycling, Hyrox, Fokus, Sportnahrung">
+  <meta name="keywords" content="Leonid Zokhin, leonid zokhin, YOURGAYA, Gründer Leonid Zokhin, Founder Leonid Zokhin, Koffein-Upgrade Ausdauersport, Energy Gel Alternative, Energy Gel mit Koffein, Zero-Carb Performance Stick, Performance Nahrungsergänzungsmittel, Cold Brew, Ausdauersport, Marathon, Triathlon, Cycling, Hyrox, Fokus, Sportnahrung">
   <meta name="author" content="Leonid Zokhin">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://www.yourgaya.de/">
@@ -92,7 +92,7 @@
         },
         "url": "https://www.yourgaya.de/",
         "mainEntityOfPage": "https://www.yourgaya.de/",
-        "email": "mailto:leonid@yourgaya.de",
+        "email": "mailto:contact@yourgaya.de",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Schengen",
@@ -176,19 +176,33 @@
       --transition-fast: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    body {
+    html {
       background-color: #030805;
-      /* Vogelperspektive Wald als globaler Hintergrund sichtbar an allen Rändern und Lücken */
-      background-image: 
-        radial-gradient(ellipse at center, rgba(3, 10, 7, 0.58) 0%, rgba(3, 8, 5, 0.82) 100%),
-        url('forest_bg.jpg');
-      background-repeat: repeat-y;
-      background-size: 100% auto;
-      background-attachment: fixed;
+    }
+
+    body {
+      background-color: transparent;
       color: #ffffff;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
+    }
+
+    /* GPU-beschleunigter Wald-Hintergrund (verhindert Scroll-Ruckler auf Retina-/4K-Displays) */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-color: #030805;
+      background-image:
+        radial-gradient(ellipse at center, rgba(3, 10, 7, 0.58) 0%, rgba(3, 8, 5, 0.82) 100%),
+        url('forest_bg.jpg');
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      transform: translateZ(0);
     }
 
     /* Schwebendes Info-Banner mit sichtbarem Vogelperspektiven-Wald im Hintergrund */
@@ -255,417 +269,6 @@
     .media-container.playing-video .scene-video {
       transform: scale(1.0);
     }
-
-    /* Status-Badge auf Bild/Video */
-    .video-badge {
-      z-index: 30;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      background: rgba(3, 13, 9, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      transition: all 0.3s ease;
-    }
-    .media-container.playing-video .video-badge {
-      border-color: rgba(187, 244, 109, 0.45);
-      background: rgba(4, 16, 11, 0.88);
-    }
-
-    /* Dynamisch aufploppende Graphen-Badges (Wunsch 4) */
-    .graph-badge {
-      opacity: 0;
-      transform: translateY(12px) scale(0.90);
-      transform-origin: center center;
-      transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      pointer-events: none;
-    }
-    .graph-badge.visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    /* ================= WECHSELSEITIGE SCROLL-ANIMATIONEN ================= */
-    /* 1. Medien-Einflug von LINKS */
-    .media-fly-from-left {
-      opacity: 0;
-      transform: translateX(-75px) scale(0.96);
-      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
-      will-change: transform, opacity;
-    }
-    .media-fly-from-left.animated {
-      opacity: 1;
-      transform: translateX(0) scale(1);
-    }
-
-    /* 2. Medien-Einflug von RECHTS */
-    .media-fly-from-right {
-      opacity: 0;
-      transform: translateX(75px) scale(0.96);
-      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
-      will-change: transform, opacity;
-    }
-    .media-fly-from-right.animated {
-      opacity: 1;
-      transform: translateX(0) scale(1);
-    }
-
-    /* 3. Text fliegt von RECHTS in das leere Banner hinein */
-    .text-fly-from-right {
-      opacity: 0;
-      transform: translateX(80px);
-      transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.12s, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.12s;
-      will-change: transform, opacity;
-    }
-    .text-fly-from-right.animated {
-      opacity: 1;
-      transform: translateX(0);
-    }
-
-    /* 4. Text fliegt von LINKS in das leere Banner hinein */
-    .text-fly-from-left {
-      opacity: 0;
-      transform: translateX(-80px);
-      transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.12s, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.12s;
-      will-change: transform, opacity;
-    }
-    .text-fly-from-left.animated {
-      opacity: 1;
-      transform: translateX(0);
-    }
-
-    /* ================= WISSENSCHAFT & PHYSIOLOGIE ================= */
-    .kinetics-section {
-      position: relative;
-      background-image: 
-        linear-gradient(180deg, rgba(3, 8, 5, 0.72) 0%, rgba(3, 14, 9, 0.68) 50%, rgba(3, 8, 5, 0.80) 100%),
-        url('forest_bg.jpg');
-      background-size: cover;
-      background-position: center;
-      background-attachment: fixed;
-      padding: 5rem 1.25rem 5rem;
-      border-top: 1px solid var(--gold-border-soft);
-      border-bottom: 1px solid var(--gold-border-soft);
-      overflow: hidden;
-      font-family: var(--font-body);
-      color: var(--text-white);
-    }
-
-    .kinetics-glow-left {
-      position: absolute;
-      top: 15%;
-      left: -10%;
-      width: 500px;
-      height: 500px;
-      background: radial-gradient(circle, rgba(11, 38, 28, 0.65) 0%, transparent 70%);
-      filter: blur(80px);
-      pointer-events: none;
-    }
-
-    .kinetics-glow-right {
-      position: absolute;
-      bottom: 10%;
-      right: -10%;
-      width: 550px;
-      height: 550px;
-      background: radial-gradient(circle, rgba(212, 175, 55, 0.14) 0%, transparent 70%);
-      filter: blur(90px);
-      pointer-events: none;
-    }
-
-    .section-container {
-      max-width: 1140px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 2;
-    }
-
-    .section-header {
-      text-align: center;
-      margin-bottom: 2.5rem;
-    }
-
-    .section-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-family: var(--font-heading);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--gold-bright);
-      margin-bottom: 0.75rem;
-      padding: 0.32rem 0.95rem;
-      border-radius: 999px;
-      background: rgba(13, 38, 29, 0.75);
-      border: 1px solid var(--gold-border-soft);
-      backdrop-filter: blur(8px);
-    }
-
-    .section-title {
-      font-family: var(--font-heading);
-      font-size: clamp(1.85rem, 3.4vw, 2.7rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.18;
-      color: #ffffff;
-      margin-bottom: 0.75rem;
-    }
-
-    .section-subtitle {
-      font-size: 0.98rem;
-      color: var(--text-muted);
-      max-width: 720px;
-      margin: 0 auto;
-      line-height: 1.6;
-    }
-
-    .graph-card {
-      background: var(--glass-bg);
-      backdrop-filter: var(--glass-blur);
-      -webkit-backdrop-filter: var(--glass-blur);
-      border: 1px solid var(--gold-border);
-      border-radius: 20px;
-      padding: 2.2rem 2.2rem 1.8rem;
-      box-shadow: 0 35px 80px rgba(0, 0, 0, 0.9), 0 0 50px rgba(11, 35, 27, 0.55);
-      margin-bottom: 2.8rem;
-      position: relative;
-    }
-
-    .graph-legend-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1.25rem;
-      margin-bottom: 1.5rem;
-      padding-bottom: 1.25rem;
-      border-bottom: 1px solid rgba(212, 175, 55, 0.16);
-    }
-
-    .graph-headline-meta h3 {
-      font-family: var(--font-heading);
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 0.2rem;
-    }
-
-    .graph-headline-meta p {
-      font-size: 0.8rem;
-      color: var(--text-dim);
-    }
-
-    .legend-items {
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-    }
-
-    .legend-item {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
-
-    .legend-marker {
-      width: 24px;
-      height: 3px;
-      border-radius: 2px;
-      position: relative;
-    }
-
-    .legend-marker.market {
-      background: #e05252;
-      border-top: 1px dashed #ff8585;
-    }
-
-    .legend-marker.yourgaya {
-      background: linear-gradient(90deg, var(--gold-primary), var(--gold-bright));
-      box-shadow: 0 0 8px rgba(212, 175, 55, 0.75);
-    }
-
-    .legend-marker.yourgaya::after {
-      content: '';
-      position: absolute;
-      right: 0;
-      top: -2.5px;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--gold-bright);
-      box-shadow: 0 0 6px var(--gold-primary);
-    }
-
-    .svg-wrap {
-      width: 100%;
-      height: 340px;
-      position: relative;
-      user-select: none;
-      cursor: crosshair;
-    }
-
-    .kinetics-svg {
-      width: 100%;
-      height: 100%;
-      overflow: visible;
-    }
-
-    .graph-tooltip {
-      position: absolute;
-      top: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(4, 13, 9, 0.95);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--gold-border);
-      border-radius: 10px;
-      padding: 0.7rem 1.25rem;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.25s ease, transform 0.25s ease;
-      display: flex;
-      gap: 1.5rem;
-      align-items: center;
-      z-index: 10;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75), 0 0 18px rgba(212, 175, 55, 0.25);
-    }
-
-    .graph-tooltip.visible {
-      opacity: 1;
-    }
-
-    .tooltip-col h5 {
-      font-size: 0.68rem;
-      font-family: var(--font-heading);
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--text-dim);
-      margin-bottom: 0.15rem;
-    }
-
-    .tooltip-col .val-market {
-      color: #ff7676;
-      font-weight: 700;
-      font-size: 0.92rem;
-    }
-
-    .tooltip-col .val-yourgaya {
-      color: var(--gold-bright);
-      font-weight: 700;
-      font-size: 0.92rem;
-    }
-
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-    }
-
-    @media (max-width: 960px) {
-      .metrics-grid {
-        grid-template-columns: 1fr;
-      }
-      .graph-card {
-        padding: 1.6rem 1.3rem 1.5rem;
-      }
-      .svg-wrap {
-        height: 290px;
-      }
-    }
-
-    .metric-box {
-      background: rgba(7, 24, 18, 0.7);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(212, 175, 55, 0.2);
-      border-radius: 16px;
-      padding: 1.6rem 1.5rem;
-      position: relative;
-      transition: all var(--transition-fast);
-      overflow: hidden;
-    }
-
-    .metric-box:hover {
-      transform: translateY(-3px);
-      border-color: rgba(212, 175, 55, 0.45);
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.6), 0 0 30px rgba(11, 38, 28, 0.45);
-      background: rgba(10, 32, 24, 0.85);
-    }
-
-    .metric-box::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
-      opacity: 0;
-      transition: opacity var(--transition-fast);
-    }
-
-    .metric-box:hover::after {
-      opacity: 1;
-    }
-
-    .metric-icon-wrap {
-      width: 42px;
-      height: 42px;
-      border-radius: 11px;
-      background: rgba(212, 175, 55, 0.12);
-      border: 1px solid rgba(212, 175, 55, 0.3);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 1.1rem;
-      color: var(--gold-bright);
-    }
-
-    .metric-icon-wrap svg {
-      width: 22px;
-      height: 22px;
-    }
-
-    .metric-title {
-      font-family: var(--font-heading);
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 0.55rem;
-      line-height: 1.3;
-    }
-
-    .metric-desc {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-      line-height: 1.6;
-    }
-
-    
-  
-    /* Wort-für-Wort Fly-In von links nach rechts */
-    @keyframes slowWordFlyIn {
-    0% {
-      opacity: 0;
-      transform: translateX(-45px);
-      filter: blur(5px);
-    }
-    100% {
-      opacity: 1;
-      transform: translateX(0);
-      filter: blur(0);
-    }
-  }
-  .word-fly-slow {
-    display: inline-block;
-    opacity: 0;
-    /* Deutlich langsamere, majestätische Bewegung (1.25 Sekunden) */
-    animation: slowWordFlyIn 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  }
 
     /* ==============================================================
        1. HERO HEADER TYPOGRAFIE & FARBABSTIMMUNG (DESKTOP & MOBILE)
@@ -936,7 +539,7 @@
           SPORTS
         </a>
         <a href="#multi-sport" class="nav-item text-gray-200 hover:text-white transition pb-1 whitespace-nowrap" data-i18n="nav.about">
-          ABOUT
+          DISCIPLINES
         </a>
         <a href="#investors" onclick="openModal('modal-kontakt'); return false;" class="nav-item text-gray-200 hover:text-white transition pb-1 whitespace-nowrap" data-i18n="nav.contact">
           CONTACT
@@ -1000,7 +603,7 @@
           <span class="text-[10px] text-gray-400">03</span>
         </a>
         <a href="#multi-sport" onclick="closeMobileMenu()" class="mobile-nav-link text-gray-200 hover:text-white py-2.5 border-b border-white/5 transition flex items-center justify-between">
-          <span data-i18n="nav.about">ABOUT</span>
+          <span data-i18n="nav.about">DISCIPLINES</span>
           <span class="text-[10px] text-gray-400">04</span>
         </a>
         <a href="#investors" onclick="closeMobileMenu(); openModal('modal-kontakt'); return false;" class="mobile-nav-link text-gray-200 hover:text-white py-2.5 border-b border-white/5 transition flex items-center justify-between">
@@ -1026,6 +629,7 @@
     </div>
   </header>
 
+  <main>
   <!-- ================= HERO SECTION (DESIGN & TYPOGRAFIE EXAKT WIE REFERENZ) ================= -->
   <section id="vision" class="relative min-h-screen flex items-center pt-16 sm:pt-20 overflow-hidden">
     <div class="absolute inset-0 z-0 overflow-hidden">
@@ -1222,7 +826,7 @@
     <!-- Kompakter Kopfbereich -->
     <div class="border-b border-[#d4af37]/15 pb-3.5 mb-5">
       <h2 data-i18n="graph.title" class="font-display font-bold text-lg sm:text-xl text-white tracking-wide">
-        Energie &amp; Fokus im Wettkampf-Verlauf
+        Energie &amp; Fokus im Wettkampfverlauf
       </h2>
       <p data-i18n="graph.subtitle" class="text-[11px] sm:text-xs text-gray-300 mt-1">
         Idealtypisches Fokus- &amp; Belastungsprofil über 180 Minuten
@@ -1284,10 +888,10 @@
         <line x1="65" y1="130" x2="790" y2="130" stroke="rgba(255,255,255,0.08)" stroke-dasharray="5 5"></line>
 
         <!-- 0% BASIS-LINIE (y = 210) -->
-        <text x="48" y="214" fill="#e5c875" font-size="10.5" font-weight="700" text-anchor="end">BASIS</text>
+        <text x="48" y="214" fill="#e5c875" font-size="10.5" font-weight="700" text-anchor="end" data-i18n="graph.axisBasis">BASIS</text>
         <line x1="65" y1="210" x2="790" y2="210" stroke="rgba(212,175,55,0.4)" stroke-width="1.2"></line>
 
-        <text x="48" y="269" fill="#e06666" font-size="10" font-weight="700" text-anchor="end">ABFALL</text>
+        <text x="48" y="269" fill="#e06666" font-size="10" font-weight="700" text-anchor="end" data-i18n="graph.axisAbfall">ABFALL</text>
         <line x1="65" y1="265" x2="790" y2="265" stroke="rgba(224,102,102,0.18)" stroke-dasharray="5 5"></line>
 
         <!-- Vertikale Zeit-Linien & X-Achse -->
@@ -1613,7 +1217,7 @@
       <!-- Produkt 3: 250 ml Cold Brew Energy Drink (Größe unverändert) -->
       <div class="lineup-item">
         <div class="lineup-product-stage">
-          <img src="product_can.png?v=2" alt="YOURGAYA 250 ml Cold Brew Energy Drink" decoding="async" class="lineup-product-img lineup-img-can">
+          <img src="product_can.png?v=2" alt="YOURGAYA 250 ml Natural Energy Drink" decoding="async" class="lineup-product-img lineup-img-can">
         </div>
         <h3 data-i18n="lineup.p3Title" class="lineup-item-title">
           250 ml · NATURAL ENERGY DRINK
@@ -1637,7 +1241,7 @@
         
         <!-- Video links (4 Cols) – Schmal & dezent abgedunkelt, lenkt nicht ab -->
         <div class="lg:col-span-4 media-container media-fly-from-left h-full min-h-[260px] sm:min-h-[300px] lg:min-h-full animated" data-start="0" data-end="9.5">
-          <img src="still_marathon.jpg" alt="Marathon Läufer an der Spitze" decoding="async" class="still-image absolute inset-0 w-full h-full object-cover object-center">
+          <img src="still_marathon.jpg" alt="Marathonläufer an der Spitze" loading="lazy" decoding="async" class="still-image absolute inset-0 w-full h-full object-cover object-center">
           <video src="marathon.mp4" poster="still_marathon.jpg" muted playsinline webkit-playsinline preload="none" loop class="scene-video absolute inset-0 w-full h-full object-cover object-center"></video>
           <!-- Dezent abgedunkelter Look -->
           <div class="absolute inset-0 bg-black/25 pointer-events-none z-12"></div>
@@ -2040,7 +1644,7 @@
 
               <!-- Bestätigungsmeldung -->
               <div id="waitlist-success" data-i18n="waitlist.success" class="hidden p-3 bg-gayaGreen/80 border border-gayaAccent/40 rounded text-xs text-gayaAccent font-medium">
-                ✓ Perfekt! Du stehst mit deiner Sportart auf der Liste für den ersten YourGaya Produkt-Release.
+                ✓ Perfekt! Du stehst mit deiner Sportart auf der Liste für den ersten Produkt-Release von YourGaya.
               </div>
 
               <!-- Fehlermeldung -->
@@ -2088,7 +1692,7 @@
             </svg>
             <div class="text-xs">
               <p class="font-semibold text-white tracking-wide">Leonid Zokhin</p>
-              <a href="mailto:leonid@yourgaya.de" class="text-gray-300 hover:text-gayaAccent transition block font-mono text-[11px] mt-0.5">leonid@yourgaya.de</a>
+              <a href="mailto:contact@yourgaya.de" class="text-gray-300 hover:text-gayaAccent transition block font-mono text-[11px] mt-0.5">contact@yourgaya.de</a>
               <a href="https://www.linkedin.com/in/leonid-zokhin/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profil von Leonid Zokhin" class="text-gray-300 hover:text-gayaAccent transition" style="display:inline-flex;align-items:center;gap:6px;font-size:11px;margin-top:6px;"><svg width="14" height="14" style="width:14px;height:14px;display:block;flex-shrink:0;" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg><span>LinkedIn</span></a>
             </div>
           </div>
@@ -2101,6 +1705,8 @@
       </div>
     </div>
   </section>
+
+  </main>
 
   <!-- ================= FOOTER MIT FUNKTIONIERENDEN LINKS ================= -->
   <footer class="border-t border-white/15 bg-gayaDark py-10 px-6 lg:px-12">
@@ -2137,7 +1743,7 @@
       </p>
       <p class="mb-4">
         <strong class="text-white block mb-1">Kontakt:</strong>
-        E-Mail: <a href="mailto:leonid@yourgaya.de" class="text-gayaAccent hover:underline">leonid@yourgaya.de</a> / <a href="mailto:contact@yourgaya.de" class="text-gayaAccent hover:underline">contact@yourgaya.de</a><br>
+        E-Mail: <a href="mailto:contact@yourgaya.de" class="text-gayaAccent hover:underline">contact@yourgaya.de</a><br>
         Telefon: +352 691 209 689<br>
         Webseite: www.yourgaya.de
       </p>
@@ -2159,19 +1765,19 @@
       </h2>
       <p>
         <strong class="text-white">1. Verantwortlicher:</strong><br>
-        Verantwortlich für die Datenverarbeitung auf dieser Webseite im Sinne der Datenschutz-Grundverordnung (DSGVO) ist: Leonid Zokhin (Projekt / Marke: YOURGAYA), 10, Hemmeberreg, L-5444 Schengen, Luxemburg, Telefon: +352 691 209 689, E-Mail: <a href="mailto:leonid@yourgaya.de" class="text-gayaAccent hover:underline">leonid@yourgaya.de</a>.
+        Verantwortlich für die Datenverarbeitung auf dieser Webseite im Sinne der Datenschutz-Grundverordnung (DSGVO) ist: Leonid Zokhin (Projekt / Marke: YOURGAYA), 10, Hemmeberreg, L-5444 Schengen, Luxemburg, Telefon: +352 691 209 689, E-Mail: <a href="mailto:contact@yourgaya.de" class="text-gayaAccent hover:underline">contact@yourgaya.de</a>.
       </p>
       <p>
         <strong class="text-white">2. Zugriffsdaten &amp; Hosting:</strong><br>
         Beim Besuch dieser Webseite werden durch den Hosting-Anbieter automatisch technisch notwendige Verbindungsdaten (Server-Logfiles) erfasst, um einen sicheren und störungsfreien Betrieb der Webseite zu ermöglichen (Art. 6 Abs. 1 lit. f DSGVO).
       </p>
       <p>
-        <strong class="text-white">3. Warteliste &amp; Kontaktaufnahme:</strong><br>
-        Wenn Sie sich in unsere Warteliste für den Produktstart eintragen (Auswahl Ihrer Sportart und Eingabe Ihrer E-Mail-Adresse) oder uns per E-Mail kontaktieren, werden Ihre Angaben ausschließlich genutzt, um Sie über den ersten Produkt-Release von YourGaya zu informieren bzw. Ihre Anfrage zu beantworten (Art. 6 Abs. 1 lit. a und b DSGVO). Eine Weitergabe an Dritte erfolgt nicht.
+        <strong class="text-white">3. Warteliste (Mailchimp) &amp; Kontaktaufnahme:</strong><br>
+        Wenn Sie sich in unsere Warteliste für den Produktstart eintragen (Auswahl Ihrer Sportart und Eingabe Ihrer E-Mail-Adresse), nutzen wir Ihre Angaben auf Grundlage Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, Double-Opt-In-Verfahren), um Sie über den ersten Produkt-Release von YourGaya zu informieren. Für die Verwaltung der Warteliste und den E-Mail-Versand setzen wir den Dienstleister <strong>Mailchimp</strong> ein (Intuit Inc. / The Rocket Science Group LLC, 675 Ponce de Leon Ave NE, Suite 5000, Atlanta, GA 30308, USA). Ihre dabei eingegebenen Daten werden auf den Servern von Mailchimp in den USA gespeichert. Intuit/Mailchimp ist nach dem EU-US Data Privacy Framework (DPF) zertifiziert; ergänzend gelten EU-Standardvertragsklauseln (SCC). Weitere Informationen finden Sie in der Datenschutzerklärung von Intuit/Mailchimp unter <a href="https://www.intuit.com/privacy/statement/" target="_blank" rel="noopener noreferrer" class="text-gayaAccent hover:underline">intuit.com/privacy/statement</a>. Wenn Sie uns per E-Mail kontaktieren, verarbeiten wir Ihre Angaben zur Bearbeitung Ihrer Anfrage (Art. 6 Abs. 1 lit. b und f DSGVO).
       </p>
       <p>
-        <strong class="text-white">4. Ihre Rechte:</strong><br>
-        Sie haben jederzeit das Recht auf Auskunft, Berichtigung oder Löschung Ihrer gespeicherten Daten. Senden Sie hierzu einfach eine kurze E-Mail an <a href="mailto:leonid@yourgaya.de" class="text-gayaAccent hover:underline">leonid@yourgaya.de</a>.
+        <strong class="text-white">4. Widerruf &amp; Ihre Rechte:</strong><br>
+        Sie können Ihre Einwilligung zur Warteliste jederzeit mit Wirkung für die Zukunft widerrufen – über den Abmeldelink in jeder E-Mail oder per kurzer Nachricht an uns. Zudem haben Sie jederzeit das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung sowie Datenübertragbarkeit Ihrer gespeicherten Daten. Senden Sie hierzu einfach eine kurze E-Mail an <a href="mailto:contact@yourgaya.de" class="text-gayaAccent hover:underline">contact@yourgaya.de</a>.
       </p>
     </div>
   </div>
@@ -2188,11 +1794,11 @@
 
       <div class="space-y-3 mb-6 bg-gayaDark/60 p-4 border border-white/10 rounded-sm">
         <p><strong data-i18n="modal.contactPerson" class="text-white">Ansprechpartner:</strong> Leonid Zokhin</p>
-        <p><strong data-i18n="modal.emailGeneral" class="text-white">E-Mail (Allgemein):</strong> <a href="mailto:contact@yourgaya.de" class="text-gayaAccent hover:underline">contact@yourgaya.de</a></p>
+        <p><strong data-i18n="modal.emailGeneral" class="text-white">E-Mail:</strong> <a href="mailto:contact@yourgaya.de" class="text-gayaAccent hover:underline">contact@yourgaya.de</a></p>
         <p class="flex items-center gap-2"><strong class="text-white">LinkedIn:</strong> <a href="https://www.linkedin.com/in/leonid-zokhin/" target="_blank" rel="noopener noreferrer" class="text-gayaAccent hover:underline" style="display:inline-flex;align-items:center;gap:6px;"><svg width="14" height="14" style="width:14px;height:14px;display:block;flex-shrink:0;" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg><span>linkedin.com/in/leonid-zokhin</span></a></p>
       </div>
 
-      <a href="mailto:leonid@yourgaya.de?subject=Anfrage%20YourGaya" class="w-full bg-gayaAccent hover:bg-lime-300 text-gayaDark font-display font-bold text-xs tracking-[0.2em] uppercase py-4 rounded-sm transition flex items-center justify-center gap-2">
+      <a id="modal-kontakt-mailto" href="mailto:contact@yourgaya.de?subject=Anfrage%20YourGaya" class="w-full bg-gayaAccent hover:bg-lime-300 text-gayaDark font-display font-bold text-xs tracking-[0.2em] uppercase py-4 rounded-sm transition flex items-center justify-center gap-2">
         <span data-i18n="modal.btnSendEmail">E-MAIL SCHREIBEN</span>
         <span>→</span>
       </a>
@@ -2207,35 +1813,7 @@
 
       // 2. HERO VIDEO (Managed by #hero-full-video handler - 0 to 49s full loop)
 
-      // 3. WECHSELSEITIGE SCROLL-ANIMATIONEN: BILD & TEXT FLIEGEN REIN UND BLEIBEN DORT (WUNSCH 4)
-      const animatedElements = document.querySelectorAll(
-        '.media-fly-from-left, .media-fly-from-right, .text-fly-from-left, .text-fly-from-right'
-      );
-      const entranceObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('animated');
-          }
-        });
-      }, {
-        threshold: 0.05,
-        rootMargin: '100px 0px 0px 0px'
-      });
-      animatedElements.forEach(el => entranceObserver.observe(el));
-
-      // Sofort-Check: Elemente im oder nahe dem Viewport sofort sichtbar schalten
-      const checkVisibility = () => {
-        animatedElements.forEach(el => {
-          const rect = el.getBoundingClientRect();
-          if (rect.top < window.innerHeight + 150) {
-            el.classList.add('animated');
-          }
-        });
-      };
-      checkVisibility();
-      window.addEventListener('scroll', checkVisibility, { passive: true });
-
-      // 4. STANDBILD -> SCROLL-VIDEO SYNCHRONISATION
+      // 3. STANDBILD -> SCROLL-VIDEO SYNCHRONISATION
       // Marathon, Cycling, Hyrox (PC >= 1024px): 2.4s Standbild mit sanftem Ken Burns Dissolve
       // Marathon, Cycling, Hyrox (Mobile < 1024px): Bleiben 100% reines Standbild
       // Other Sports (#multi-sport, PC & Mobile): 1.0s Standbild, startet dann sofort kristallklar & flüssig
@@ -2370,13 +1948,22 @@
 
     });
 
-    // 1. DYNAMISCH GLEITENDER UNTERSTRICH IN DER NAVIGATION MIT SCROLLSPY (WUNSCH 1)
+    // 1. DYNAMISCH GLEITENDER UNTERSTRICH IN DER NAVIGATION MIT SCROLLSPY
+    let navIndicatorInitialized = false;
+    let repositionNavIndicator = null;
+
     function initNavGlidingIndicator() {
+      if (navIndicatorInitialized) {
+        if (typeof repositionNavIndicator === 'function') repositionNavIndicator();
+        return;
+      }
+
       const nav = document.getElementById('main-nav');
       const indicator = document.getElementById('nav-indicator');
       const navItems = document.querySelectorAll('.nav-item');
 
       if (!nav || !indicator || !navItems.length) return;
+      navIndicatorInitialized = true;
 
       function positionIndicator(target) {
         if (!target) return;
@@ -2390,8 +1977,13 @@
         indicator.style.opacity = '1';
       }
 
-      let activeItem = document.querySelector('#main-nav .nav-item[href="#vision"]') || navItems[0];
+      let activeItem = document.querySelector('#main-nav .nav-item[data-active="true"]')
+        || document.querySelector('#main-nav .nav-item[href="#vision"]')
+        || navItems[0];
       activeItem.setAttribute('data-active', 'true');
+
+      repositionNavIndicator = () => positionIndicator(activeItem);
+
       // Sofort und nach Font-Laden exakt positionieren
       positionIndicator(activeItem);
       setTimeout(() => positionIndicator(activeItem), 60);
@@ -2403,12 +1995,10 @@
       let isHoveringNav = false;
 
       navItems.forEach(item => {
-        // Beim Drüberfahren mit der Maus gleitet der Unterstrich dorthin
         item.addEventListener('mouseenter', () => {
           isHoveringNav = true;
           positionIndicator(item);
         });
-        // Beim Klicken wird es das neue aktive Element
         item.addEventListener('click', () => {
           navItems.forEach(i => i.removeAttribute('data-active'));
           item.setAttribute('data-active', 'true');
@@ -2417,7 +2007,6 @@
         });
       });
 
-      // Beim Verlassen des Menüs gleitet er zurück zur aktiven Kategorie
       nav.addEventListener('mouseleave', () => {
         isHoveringNav = false;
         positionIndicator(activeItem);
@@ -2427,7 +2016,6 @@
         positionIndicator(activeItem);
       });
 
-      // Section Mapping für ScrollSpy (Wunsch 1: Passt sich beim Scrollen automatisch an)
       const sectionMap = [
         { ids: ['vision', 'hero-section'], navHref: '#vision' },
         { ids: ['graph-section', 'kinetik'], navHref: '#graph-section' },
@@ -2442,9 +2030,8 @@
 
         let currentHref = '#vision';
 
-        // Wenn ganz oben (< 150px), immer THE VISION aktiv halten
         if (window.scrollY > 150) {
-          const scrollPos = window.scrollY + 220; // Offset für Sticky-Navbar
+          const scrollPos = window.scrollY + 220;
           for (let i = sectionMap.length - 1; i >= 0; i--) {
             const entry = sectionMap[i];
             const hasSection = entry.ids.some(id => {
@@ -2536,7 +2123,7 @@
           } else {
             successMsg.textContent = isEn
               ? `✓ Perfect! You're on the priority waitlist for "${sport}" with ${email} for the first YourGaya release.`
-              : `✓ Perfekt! Du bist für "${sport}" mit ${email} erfolgreich auf der Vorab-Warteliste für den ersten YourGaya Release eingetragen.`;
+              : `✓ Perfekt! Du bist für "${sport}" mit ${email} erfolgreich auf der Vorab-Warteliste für den ersten Produkt-Release von YourGaya eingetragen.`;
           }
           successMsg.classList.remove('hidden');
         }
@@ -2752,21 +2339,11 @@
           return;
         }
 
-        // Unterhalb von "SCROLL DOWN":
-        if (isMobileScreen) {
-          // Mobil: Beim Nach-oben-Scrollen (Scroll-Up) sofort wieder einblenden!
-          if (lastScrollY - currentScrollY > 6) {
-            showHeader();
-          } else if (currentScrollY - lastScrollY > 6) {
-            hideHeader();
-          }
-        } else {
-          // PC / Desktop: bleibt ausgeblendet, außer Maus ist am oberen Rand
-          if (isMouseNearTop || isHeaderHovered) {
-            showHeader();
-          } else {
-            hideHeader();
-          }
+        // Unterhalb von "SCROLL DOWN": sowohl auf Mobile als auch Desktop beim Hochscrollen einblenden
+        if (isMouseNearTop || isHeaderHovered || (lastScrollY - currentScrollY > 6)) {
+          showHeader();
+        } else if (currentScrollY - lastScrollY > 6) {
+          hideHeader();
         }
 
         lastScrollY = currentScrollY;
@@ -2788,7 +2365,7 @@
         "nav.vision": "THE VISION",
         "nav.sports": "SPORTS",
         "nav.physio": "PERFORMANCE",
-        "nav.about": "ABOUT",
+        "nav.about": "DISCIPLINES",
         "nav.contact": "CONTACT",
         "nav.earlyAccess": "EARLY ACCESS",
         "nav.earlyAccessDrawer": "EARLY ACCESS SICHERN",
@@ -2840,12 +2417,14 @@
         "multisport.visionTitle": "DIE YOURGAYA VISION",
         "multisport.visionDesc": "Vom hochkonzentrierten Performance-Impuls im Wettkampf bis zur erfrischenden Alltags-Energie – entwickelt für aktive Athleten, die im Training, im Match und im Alltag kompromisslose Klarheit erwarten.",
 
-        "graph.title": "Energie & Fokus im Wettkampf-Verlauf",
+        "graph.title": "Energie & Fokus im Wettkampfverlauf",
         "graph.subtitle": "Idealtypisches Fokus- & Belastungsprofil über 180 Minuten",
         "graph.label1": "Klassische Stimulanzien",
         "graph.label2": "YOURGAYA",
         "graph.label3": "Schnelles Abflachen",
         "graph.label4": "Soft Landing.",
+        "graph.axisBasis": "BASIS",
+        "graph.axisAbfall": "ABFALL",
 
         "waitlist.subtitle": "Sei von Anfang an dabei.",
         "waitlist.desc": "Wähle deine Sportart, setze dich auf die exklusive Warteliste für den ersten Produkt-Release und erfahre als Erster von YourGaya.",
@@ -2858,7 +2437,7 @@
         "waitlist.emailLabel": "Deine E-Mail-Adresse *",
         "waitlist.emailPlaceholder": "E-Mail-Adresse eingeben",
         "waitlist.badge": "Limited First Release – Exklusiver Vorabzugang.",
-        "waitlist.success": "✓ Perfekt! Du stehst mit deiner Sportart auf der Liste für den ersten YourGaya Produkt-Release.",
+        "waitlist.success": "✓ Perfekt! Du stehst mit deiner Sportart auf der Liste für den ersten Produkt-Release von YourGaya.",
 
         "investors.desc": "YourGaya befindet sich offiziell in der vorbereitenden Pre-Launch- und Entwicklungsphase. Wir sind offen für strategische Partnerschaften und ausgewählte Investoren, die unsere Vision unterstützen wollen.",
         "investors.btn": "GET IN TOUCH",
@@ -2872,15 +2451,14 @@
         "modal.kontaktTitle": "Kontakt",
         "modal.kontaktSubtitle": "Für allgemeine Fragen, Sportler-Anfragen oder strategische Partnerschaften.",
         "modal.contactPerson": "Ansprechpartner:",
-        "modal.emailDirect": "E-Mail (Direkt):",
-        "modal.emailGeneral": "E-Mail (Allgemein):",
+        "modal.emailGeneral": "E-Mail:",
         "modal.btnSendEmail": "E-MAIL SCHREIBEN"
       },
       en: {
         "nav.vision": "THE VISION",
         "nav.sports": "SPORTS",
         "nav.physio": "PERFORMANCE",
-        "nav.about": "ABOUT",
+        "nav.about": "DISCIPLINES",
         "nav.contact": "CONTACT",
         "nav.earlyAccess": "EARLY ACCESS",
         "nav.earlyAccessDrawer": "GET EARLY ACCESS",
@@ -2938,6 +2516,8 @@
         "graph.label2": "YOURGAYA",
         "graph.label3": "Rapid Drop-Off",
         "graph.label4": "Soft Landing.",
+        "graph.axisBasis": "BASE",
+        "graph.axisAbfall": "DROP",
 
         "waitlist.subtitle": "Be there from the very beginning.",
         "waitlist.desc": "Select your sport, secure your spot on the exclusive waitlist for our first product release, and be the first to experience YourGaya.",
@@ -2964,8 +2544,7 @@
         "modal.kontaktTitle": "Contact",
         "modal.kontaktSubtitle": "For general inquiries, athlete partnerships, or strategic investments.",
         "modal.contactPerson": "Contact Person:",
-        "modal.emailDirect": "Email (Direct):",
-        "modal.emailGeneral": "Email (General):",
+        "modal.emailGeneral": "Email:",
         "modal.btnSendEmail": "SEND EMAIL"
       }
     };
@@ -2979,13 +2558,25 @@
       } catch(e) {}
       document.documentElement.lang = lang;
 
-      // 1. Text-Elemente mit data-i18n aktualisieren
+      // 1. Text-Elemente mit data-i18n aktualisieren (inkl. SVG-Achsenbeschriftung)
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (i18n[lang] && i18n[lang][key] !== undefined) {
-          el.innerHTML = i18n[lang][key];
+          if (el.namespaceURI === 'http://www.w3.org/2000/svg') {
+            el.textContent = i18n[lang][key];
+          } else {
+            el.innerHTML = i18n[lang][key];
+          }
         }
       });
+
+      // Kontakt-Button Betreff an Sprache anpassen
+      const kontaktMailto = document.getElementById('modal-kontakt-mailto');
+      if (kontaktMailto) {
+        kontaktMailto.href = lang === 'en'
+          ? 'mailto:contact@yourgaya.de?subject=YourGaya%20Inquiry'
+          : 'mailto:contact@yourgaya.de?subject=Anfrage%20YourGaya';
+      }
 
       // 2. Input-Placeholders mit data-i18n-placeholder aktualisieren
       document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
@@ -3020,9 +2611,9 @@
         el.textContent = lang === 'de' ? 'EN' : 'DE';
       });
 
-      // Navigations-Indikator neu berechnen falls Breiten variieren
-      if (typeof initNavGlidingIndicator === 'function') {
-        setTimeout(initNavGlidingIndicator, 40);
+      // Navigations-Indikator neu berechnen ohne doppelte Event-Listener anzulegen
+      if (typeof repositionNavIndicator === 'function') {
+        setTimeout(repositionNavIndicator, 40);
       }
     }
 
