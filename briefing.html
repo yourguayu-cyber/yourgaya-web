@@ -291,10 +291,22 @@
 
     /* Kompakte Einleitung über dem Audio-Player */
     .briefing-intro {
+      position: relative;
+      isolation: isolate;
       padding: 2.75rem 0 1.75rem;
       text-align: center;
       max-width: 720px;
       margin: 0 auto;
+    }
+
+    /* Dezente Abdunklung ausschließlich hinter dem Willkommen-Bereich */
+    .briefing-intro::before {
+      content: '';
+      position: absolute;
+      inset: -1.5rem -10vw -1.25rem;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(ellipse 68% 68% at 50% 48%, rgba(3, 8, 5, 0.36) 0%, rgba(3, 8, 5, 0.16) 56%, transparent 100%);
     }
 
     @media (min-width: 768px) {
@@ -1357,10 +1369,6 @@
               Kurze Einordnung zu Wirkprinzip, Besonderheit und Markenidee (Pre-NDA).
             </p>
           </div>
-          <div class="audio-meta-pill" id="audio-duration-pill">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
-            <span id="audio-meta-text">5:25 MIN</span>
-          </div>
         </div>
 
         <!-- Natives Audio-Element ohne Autoplay -->
@@ -1593,7 +1601,7 @@
           <div class="contact-grid">
             <!-- WhatsApp -->
             <a
-              href="https://wa.me/352691209689?text=Hallo%20Leonid%2C%20ich%20habe%20mir%20gerade%20das%20YourGaya%20Pre-NDA-Briefing%20angesehen%20und%20freue%20mich%20%C3%BCber%20ein%20kurzes%20Gespr%C3%A4ch."
+              href="https://wa.me/352691209689?text=Hallo%20Leonid%2C%20ich%20habe%20mir%20gerade%20das%20YourGaya%20Pre-NDA-Briefing%20angesehen%20und%20freue%20mich%20%C3%BCber%20ein%20Gespr%C3%A4ch."
               target="_blank"
               rel="noopener noreferrer"
               class="contact-item whatsapp"
@@ -1695,7 +1703,6 @@
       const hoverTip = document.getElementById('hover-tip');
       const timeCurrent = document.getElementById('time-current');
       const timeTotal = document.getElementById('time-total');
-      const metaText = document.getElementById('audio-meta-text');
       const audioError = document.getElementById('audio-error');
       const speedBtns = document.querySelectorAll('.speed-btn');
       const chapterChips = document.querySelectorAll('.chapter-chip');
@@ -1932,7 +1939,6 @@
       audio.addEventListener('loadedmetadata', () => {
         const d = formatTime(audio.duration);
         timeTotal.textContent = d;
-        metaText.textContent = d + ' MIN';
         audioError.classList.remove('visible');
         if (pendingSeekTime !== null) {
           const target = Math.min(pendingSeekTime, getDuration());
