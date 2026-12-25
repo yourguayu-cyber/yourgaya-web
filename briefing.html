@@ -296,8 +296,15 @@
       margin-bottom: 0.8rem;
     }
 
-    .intro-title span {
+    .intro-title .brand-your {
       background: linear-gradient(115deg, #e8d9b2 0%, #cbb279 52%, #b59a62 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .intro-title .brand-gaya {
+      background: linear-gradient(115deg, #74c490 0%, #379962 55%, #218550 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -544,8 +551,8 @@
     }
 
     .wave-bar.is-played {
-      background: linear-gradient(to top, var(--gold) 0%, var(--gold-bright) 72%, var(--accent) 100%);
-      box-shadow: 0 0 8px rgba(212, 175, 55, 0.22);
+      background: linear-gradient(to top, #145433 0%, #218550 65%, #379e68 100%);
+      box-shadow: 0 0 8px rgba(33, 133, 80, 0.28);
     }
 
     .wave-bar.is-buffered:not(.is-played) {
@@ -553,7 +560,7 @@
     }
 
     .wave-bar.is-preview:not(.is-played) {
-      background: rgba(212, 175, 55, 0.45);
+      background: rgba(33, 133, 80, 0.48);
     }
 
     .hover-time-tip {
@@ -585,9 +592,9 @@
       top: 2px;
       bottom: 2px;
       width: 2px;
-      background: var(--gold-bright);
+      background: #4cb078;
       border-radius: 2px;
-      box-shadow: 0 0 10px rgba(245, 228, 155, 0.75);
+      box-shadow: 0 0 10px rgba(33, 133, 80, 0.65);
       pointer-events: none;
       left: 0%;
       opacity: 0;
@@ -1290,7 +1297,7 @@
     <!-- Kompakte Editorial-Eröffnung -->
     <section class="briefing-intro" aria-label="Briefing Übersicht">
       <div class="intro-kicker">Pre-NDA Investor Briefing · 2026</div>
-      <h1 class="intro-title">Willkommen zum <span>YourGaya</span> Briefing.</h1>
+      <h1 class="intro-title">Willkommen zum <span class="brand-your">Your</span><span class="brand-gaya">Gaya</span> Briefing.</h1>
       <p class="intro-sub">
         Kompakte Einführung in die Idee und die Besonderheit der Produktarchitektur.
       </p>
