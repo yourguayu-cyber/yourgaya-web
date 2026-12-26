@@ -439,7 +439,7 @@
     }
     .chart-pos-1 { left: 4%; top: 3%; }
     .chart-pos-2 { left: 31%; right: auto; top: 18%; }
-    .chart-pos-3 { left: 41%; top: 63.5%; }
+    .chart-pos-3 { left: 47%; top: 55.5%; }
     .chart-pos-4 { right: 0.5%; left: auto; top: 46.5%; }
 
     @media (min-width: 640px) {
@@ -462,7 +462,7 @@
       }
       .chart-pos-1 { left: 10%; top: 3.5%; }
       .chart-pos-2 { left: 33.5%; right: auto; top: 15.5%; }
-      .chart-pos-3 { left: 45%; top: 75.5%; }
+      .chart-pos-3 { left: 50%; top: 63%; }
       .chart-pos-4 { right: 1.5%; left: auto; top: 47%; }
     }
 
@@ -470,7 +470,7 @@
       #chart-container {
         height: 310px;
       }
-      .chart-pos-3 { left: 45%; top: 76.5%; }
+      .chart-pos-3 { left: 51.5%; top: 73%; }
     }
 
     /* ==============================================================
@@ -828,7 +828,7 @@
     <div id="chart-container" class="relative w-full select-none">
       
       <!-- 1. LABEL: Roter Marktstandard-Peak -->
-      <div class="chart-label chart-pos-1 transition-all duration-700 ease-out absolute z-20 pointer-events-none opacity-0 translate-y-1" data-delay="1300">
+      <div class="chart-label chart-pos-1 transition-all duration-700 ease-out absolute z-20 pointer-events-none opacity-0 translate-y-1" data-delay="900">
         <div class="chart-badge-pill inline-flex items-center rounded bg-[#1a0f10]/85 border border-red-500/40 font-display font-semibold text-red-300 whitespace-nowrap">
           <span class="chart-badge-dot rounded-full bg-red-400"></span>
           <span data-i18n="graph.label1">Klassische Stimulanzien</span>
@@ -836,7 +836,7 @@
       </div>
 
       <!-- 2. LABEL: YourGaya Konstante Energie & Fokus (ca. 35 Min.) -->
-      <div class="chart-label chart-pos-2 chart-badge-right transition-all duration-700 ease-out absolute z-20 pointer-events-none opacity-0 translate-y-1" data-delay="1700">
+      <div class="chart-label chart-pos-2 chart-badge-right transition-all duration-700 ease-out absolute z-20 pointer-events-none opacity-0 translate-y-1" data-delay="1350">
         <div class="chart-badge-pill inline-flex items-center rounded bg-[#0c2219]/85 border border-[#bbf46d]/75 font-display font-bold tracking-wider uppercase text-[#bbf46d] whitespace-nowrap">
           <span class="chart-badge-dot rounded-full bg-[#bbf46d] animate-pulse"></span>
           <span data-i18n="graph.label2">YOURGAYA</span>
@@ -844,7 +844,7 @@
       </div>
 
       <!-- 3. LABEL: Roter Leistungs-Crash -->
-      <div class="chart-label chart-pos-3 transition-all duration-700 ease-out absolute z-20 pointer-events-none opacity-0 translate-y-1" data-delay="3900">
+      <div class="chart-label chart-pos-3 transition-all duration-700 ease-out absolute z-20 pointer-events-none opacity-0 translate-y-1" data-delay="2200">
         <div class="chart-badge-pill inline-flex items-center rounded bg-[#1a0f10]/85 border border-red-500/35 font-display font-medium text-red-400 whitespace-nowrap">
           <span class="chart-badge-dot rounded-full bg-red-500"></span>
           <span data-i18n="graph.label3">Schnelles Abflachen</span>
@@ -852,7 +852,7 @@
       </div>
 
       <!-- 4. LABEL: YourGaya Soft Landing (endet bei 0%) -->
-      <div class="chart-label chart-pos-4 chart-badge-right transition-all duration-700 ease-out absolute z-20 pointer-events-none opacity-0 translate-y-1" data-delay="5200">
+      <div class="chart-label chart-pos-4 chart-badge-right transition-all duration-700 ease-out absolute z-20 pointer-events-none opacity-0 translate-y-1" data-delay="3100">
         <div class="chart-badge-pill inline-flex items-center rounded bg-[#0c2219]/85 border border-[#bbf46d]/55 font-display font-semibold text-[#bbf46d] whitespace-nowrap">
           <span class="chart-badge-dot rounded-full bg-[#bbf46d]"></span>
           <span data-i18n="graph.label4">Soft Landing.</span>
@@ -908,10 +908,10 @@
         <path id="gold-curve" d="M 80 210 C 135 115, 205 74, 262 74 C 305 74, 340 88.6, 380 92 C 440 97.1, 555 101.2, 615 112 C 675 122.8, 730 178, 780 210" fill="none" stroke="#bbf46d" stroke-width="3.2" stroke-linecap="round" filter="url(#yourgaya-green-glow)" style="stroke-dasharray: 790; stroke-dashoffset: 790; transition: stroke-dashoffset 6.8s cubic-bezier(0.22, 1, 0.36, 1);"></path>
 
         <!-- Dezente Punkte auf den Kurven (inkl. gemeinsamem Endpunkt bei 180 min / BASIS) -->
-        <circle class="chart-dot transition-opacity duration-500 opacity-0" data-delay="1300" cx="215" cy="55" r="3.5" fill="#d9534f"></circle>
-        <circle class="chart-dot transition-opacity duration-500 opacity-0" data-delay="1700" cx="284" cy="75.2" r="4" fill="#bbf46d"></circle>
-        <circle class="chart-dot transition-opacity duration-500 opacity-0" data-delay="3900" cx="490" cy="265" r="3.5" fill="#d9534f"></circle>
-        <circle class="chart-dot transition-opacity duration-500 opacity-0" data-delay="5200" cx="780" cy="210" r="4.5" fill="#bbf46d"></circle>
+        <circle class="chart-dot transition-opacity duration-500 opacity-0" data-delay="900" cx="215" cy="55" r="3.5" fill="#d9534f"></circle>
+        <circle class="chart-dot transition-opacity duration-500 opacity-0" data-delay="1350" cx="284" cy="75.2" r="4" fill="#bbf46d"></circle>
+        <circle class="chart-dot transition-opacity duration-500 opacity-0" data-delay="2200" cx="490" cy="265" r="3.5" fill="#d9534f"></circle>
+        <circle class="chart-dot transition-opacity duration-500 opacity-0" data-delay="3100" cx="780" cy="210" r="4.5" fill="#bbf46d"></circle>
       </svg>
 
     </div>
