@@ -529,6 +529,34 @@
       pointer-events: none;
     }
   
+    /* Navbar Blatt-Logo links neben YOURGAYA */
+    .brand-leaf-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .brand-leaf-icon {
+      height: 22px;
+      width: auto;
+      display: block;
+      flex-shrink: 0;
+      object-fit: contain;
+      filter: drop-shadow(0 0 8px rgba(116, 196, 144, 0.28));
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), filter 0.25s ease;
+    }
+    .brand-leaf-link:hover .brand-leaf-icon {
+      transform: scale(1.06);
+      filter: drop-shadow(0 0 12px rgba(187, 244, 109, 0.42));
+    }
+    @media (min-width: 640px) {
+      .brand-leaf-link { gap: 0.55rem; }
+      .brand-leaf-icon { height: 25px; }
+    }
+    @media (min-width: 768px) {
+      .brand-leaf-link { gap: 0.65rem; }
+      .brand-leaf-icon { height: 29px; }
+    }
+
   </style>
 </head>
 <body class="font-sans selection:bg-gayaAccent selection:text-gayaDark">
@@ -538,7 +566,8 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 h-16 sm:h-20 flex items-center justify-between">
       
       <!-- Logo: YOURGAYA -->
-      <a href="#" class="font-display font-medium text-lg sm:text-xl md:text-2xl tracking-[0.24em] sm:tracking-[0.28em] text-white flex items-center group whitespace-nowrap flex-shrink-0">
+      <a href="#" class="brand-leaf-link font-display font-medium text-lg sm:text-xl md:text-2xl tracking-[0.24em] sm:tracking-[0.28em] text-white flex items-center group whitespace-nowrap flex-shrink-0">
+        <img src="nav-logo.png" alt="YOURGAYA Logo" class="brand-leaf-icon">
         <span class="text-white group-hover:text-gayaAccent transition">YOURGAYA</span>
       </a>
 
