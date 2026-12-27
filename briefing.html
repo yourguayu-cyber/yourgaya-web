@@ -228,6 +228,9 @@
     }
 
     .brand-wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
       font-family: var(--font-display);
       font-weight: 500;
       font-size: 1.15rem;
@@ -238,9 +241,28 @@
       transition: color 0.25s var(--ease);
     }
 
+    .brand-leaf-icon {
+      height: 23px;
+      width: auto;
+      display: block;
+      flex-shrink: 0;
+      object-fit: contain;
+      filter: drop-shadow(0 0 8px rgba(116, 196, 144, 0.28));
+      transition: transform 0.25s var(--ease), filter 0.25s ease;
+    }
+
+    .brand-wordmark:hover .brand-leaf-icon {
+      transform: scale(1.06);
+      filter: drop-shadow(0 0 12px rgba(187, 244, 109, 0.42));
+    }
+
     @media (min-width: 640px) {
       .brand-wordmark {
         font-size: 1.35rem;
+        gap: 0.6rem;
+      }
+      .brand-leaf-icon {
+        height: 27px;
       }
     }
 
@@ -1282,7 +1304,10 @@
        ========================================================================== -->
   <header class="briefing-header">
     <div class="header-inner">
-      <a href="https://www.yourgaya.de/" class="brand-wordmark" aria-label="YOURGAYA Hauptseite">YOURGAYA</a>
+      <a href="https://www.yourgaya.de/" class="brand-wordmark" aria-label="YOURGAYA Hauptseite">
+        <img src="nav-logo.png" alt="YOURGAYA Logo" class="brand-leaf-icon">
+        <span>YOURGAYA</span>
+      </a>
     </div>
   </header>
 
