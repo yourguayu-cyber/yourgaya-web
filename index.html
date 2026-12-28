@@ -304,6 +304,9 @@
         padding-right: 3rem;
       }
     }
+    #hero-cta-buttons {
+      margin-top: 0.5rem;
+    }
     #hero-discover-btn {
       background-color: #218550 !important;
       border-color: #218550 !important;
@@ -564,6 +567,24 @@
     }
 
   </style>
+  <script>
+    // Beim Neuladen immer oben beim Header starten, nicht an der vorherigen Position.
+    (function () {
+      var navEntry = window.performance && performance.getEntriesByType
+        ? performance.getEntriesByType('navigation')[0]
+        : null;
+      var isReload = navEntry
+        ? navEntry.type === 'reload'
+        : !!(window.performance && performance.navigation && performance.navigation.type === 1);
+      if (!isReload) return;
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      if (window.location.hash) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      window.scrollTo(0, 0);
+      window.addEventListener('load', function () { window.scrollTo(0, 0); }, { once: true });
+    })();
+  </script>
 </head>
 <body class="font-sans selection:bg-gayaAccent selection:text-gayaDark">
 
@@ -701,7 +722,7 @@
           Hinweis: Bis zum Launch bleibt der Hauptbestandteil geheim. Investoren und geschäftlich Interessierte erhalten Produktinformationen über unser Kontaktformular.
         </p>
         <div id="hero-cta-buttons" class="flex flex-wrap items-center gap-2.5 sm:gap-4">
-          <a id="hero-discover-btn" href="#lineup" class="inline-flex items-center space-x-2 sm:space-x-3 border border-[#218550] bg-[#218550] hover:bg-[#1b6e42] hover:border-[#1b6e42] text-white font-display text-[10px] sm:text-xs font-bold tracking-[0.16em] sm:tracking-[0.2em] uppercase px-4 sm:px-7 py-2.5 sm:py-4 shadow-[0_0_20px_rgba(33,133,80,0.35)] hover:shadow-[0_0_26px_rgba(27,110,66,0.50)] transition duration-300">
+          <a id="hero-discover-btn" href="#graph-section" class="inline-flex items-center space-x-2 sm:space-x-3 border border-[#218550] bg-[#218550] hover:bg-[#1b6e42] hover:border-[#1b6e42] text-white font-display text-[10px] sm:text-xs font-bold tracking-[0.16em] sm:tracking-[0.2em] uppercase px-4 sm:px-7 py-2.5 sm:py-4 shadow-[0_0_20px_rgba(33,133,80,0.35)] hover:shadow-[0_0_26px_rgba(27,110,66,0.50)] transition duration-300">
             <span data-i18n="hero.btnDiscover">ENTDECKE YOURGAYA</span>
             <span>→</span>
           </a>
