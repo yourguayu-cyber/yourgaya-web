@@ -368,10 +368,18 @@
     }
 
     @media (max-width: 640px) {
+      #hero-inner-container {
+        position: static !important;
+      }
       #hero-header-content {
-        transform: translateY(-28px);
+        transform: none;
+        margin-top: -2.2rem;
         padding-top: 0.25rem;
         padding-bottom: 1rem;
+      }
+      #hero-header-content > :not(#hero-note) {
+        position: relative;
+        z-index: 10;
       }
       #hero-title {
         margin-bottom: 0.7rem;
@@ -381,10 +389,17 @@
         margin-bottom: 0.6rem;
       }
       #hero-note {
-        margin-bottom: 0.95rem;
+        position: absolute;
+        left: 1.25rem;
+        right: 1.25rem;
+        bottom: 2.125rem;
+        bottom: calc(100vh - 100svh + 2.125rem);
+        z-index: 10;
+        margin: 0;
+        font-size: 0.645rem;
       }
       #hero-cta-buttons {
-        margin-top: 1.375rem;
+        margin-top: 2.6rem;
       }
       .hero-mobile-break {
         display: block;
