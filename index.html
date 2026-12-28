@@ -362,8 +362,33 @@
     }
 
     @media (min-width: 641px) {
+      #hero-inner-container {
+        position: static !important;
+      }
       #hero-header-content {
-        transform: translateY(-18px);
+        transform: translateY(-48px);
+      }
+      #hero-header-content > :not(#hero-note) {
+        position: relative;
+        z-index: 10;
+      }
+      #hero-cta-buttons {
+        margin-top: 1.75rem;
+      }
+      #hero-note {
+        position: absolute;
+        left: 1.5rem;
+        bottom: 1.75rem;
+        width: min(30rem, 38vw);
+        margin: 0;
+        z-index: 10;
+        font-size: 0.78rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      #hero-note {
+        left: max(3rem, calc((100vw - 80rem) / 2 + 3rem));
       }
     }
 
