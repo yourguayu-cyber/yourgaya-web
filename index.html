@@ -305,7 +305,7 @@
       }
     }
     #hero-cta-buttons {
-      margin-top: 0.5rem;
+      margin-top: 1rem;
     }
     #hero-discover-btn {
       background-color: #218550 !important;
@@ -375,6 +375,9 @@
       }
       #hero-note {
         margin-bottom: 0.95rem;
+      }
+      #hero-cta-buttons {
+        margin-top: 1.375rem;
       }
     }
 
@@ -568,15 +571,17 @@
 
   </style>
   <script>
-    // Beim Neuladen immer oben beim Header starten, nicht an der vorherigen Position.
+    // Beim Öffnen und Neuladen immer oben beim Header starten,
+    // auch wenn ein externer Link einen Anker wie #lineup enthält.
     (function () {
       var navEntry = window.performance && performance.getEntriesByType
         ? performance.getEntriesByType('navigation')[0]
         : null;
-      var isReload = navEntry
-        ? navEntry.type === 'reload'
-        : !!(window.performance && performance.navigation && performance.navigation.type === 1);
-      if (!isReload) return;
+      var navType = navEntry
+        ? navEntry.type
+        : (window.performance && performance.navigation ? performance.navigation.type : null);
+      var startAtTop = navType === 'navigate' || navType === 'reload' || navType === 0 || navType === 1;
+      if (!startAtTop) return;
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
       if (window.location.hash) {
         history.replaceState(null, '', window.location.pathname + window.location.search);
