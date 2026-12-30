@@ -1276,6 +1276,49 @@
       transform: translate(-50%, 0);
     }
 
+    /* DE / EN Language Switcher (top right in header) */
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-border);
+      background: rgba(6, 22, 16, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      flex-shrink: 0;
+    }
+    .lang-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.34rem 0.72rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .lang-btn:hover {
+      color: #ffffff;
+    }
+    .lang-btn.active {
+      color: #071911;
+      background: linear-gradient(135deg, #f5e49b 0%, #d4af37 100%);
+      box-shadow: 0 2px 10px rgba(212, 175, 55, 0.28);
+    }
+    @media (min-width: 640px) {
+      .lang-btn {
+        font-size: 0.7rem;
+        padding: 0.38rem 0.85rem;
+      }
+    }
+
     @media print {
       body {
         background: #ffffff !important;
@@ -1304,10 +1347,14 @@
        ========================================================================== -->
   <header class="briefing-header">
     <div class="header-inner">
-      <a href="https://www.yourgaya.de/" class="brand-wordmark" aria-label="YOURGAYA Hauptseite">
+      <a href="https://www.yourgaya.de/" class="brand-wordmark" id="brand-home-link" aria-label="YOURGAYA Hauptseite">
         <img src="nav-logo.png" alt="YOURGAYA Logo" class="brand-leaf-icon">
         <span>YOURGAYA</span>
       </a>
+      <div class="lang-switch" role="group" aria-label="Sprache / Language">
+        <button type="button" class="lang-btn active" data-lang="de" aria-pressed="true">DE</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
     </div>
   </header>
 
@@ -1315,9 +1362,9 @@
 
     <!-- Kompakte Editorial-Eröffnung -->
     <section class="briefing-intro" aria-label="Briefing Übersicht">
-      <div class="intro-kicker">Pre-NDA Investor Briefing · 2026</div>
-      <h1 class="intro-title">Willkommen zum <span>YourGaya</span> Briefing.</h1>
-      <p class="intro-sub">
+      <div class="intro-kicker" data-i18n="intro.kicker">Pre-NDA Investor Briefing · 2026</div>
+      <h1 class="intro-title" data-i18n="intro.title">Willkommen zum <span>YourGaya</span> Briefing.</h1>
+      <p class="intro-sub" data-i18n="intro.sub">
         Kompakte Einführung in die Idee und die Besonderheit der Produktarchitektur.
       </p>
       <div class="gold-rule" aria-hidden="true"></div>
@@ -1335,9 +1382,9 @@
 
         <div class="audio-header">
           <div>
-            <div class="section-eyebrow">01 // Audio-Einführung</div>
-            <h2 class="audio-title">Produkt, Besonderheit &amp; die Idee hinter YourGaya</h2>
-            <p class="audio-desc">
+            <div class="section-eyebrow" data-i18n="audio.eyebrow">01 // Audio-Einführung</div>
+            <h2 class="audio-title" data-i18n="audio.title">Produkt, Besonderheit &amp; die Idee hinter YourGaya</h2>
+            <p class="audio-desc" data-i18n="audio.desc">
               Kurze Einordnung zu Wirkprinzip, Besonderheit und Markenidee (Pre-NDA).
             </p>
           </div>
@@ -1427,23 +1474,23 @@
         <div class="chapter-bar" aria-label="Audio-Kapitel">
           <button type="button" class="chapter-chip" data-time="0">
             <span class="chapter-time">0:00</span>
-            <span>Einstieg &amp; Kontext</span>
+            <span data-i18n="audio.ch1">Einstieg &amp; Kontext</span>
           </button>
           <button type="button" class="chapter-chip" data-time="49">
             <span class="chapter-time">0:49</span>
-            <span>Das Wirkprinzip</span>
+            <span data-i18n="audio.ch2">Das Wirkprinzip</span>
           </button>
           <button type="button" class="chapter-chip" data-time="156">
             <span class="chapter-time">2:36</span>
-            <span>Produkt-Besonderheit</span>
+            <span data-i18n="audio.ch3">Produkt-Besonderheit</span>
           </button>
           <button type="button" class="chapter-chip" data-time="251">
             <span class="chapter-time">4:11</span>
-            <span>Vision &amp; Partnerschaft</span>
+            <span data-i18n="audio.ch4">Vision &amp; Partnerschaft</span>
           </button>
         </div>
 
-        <div class="audio-error" id="audio-error" role="alert">
+        <div class="audio-error" id="audio-error" role="alert" data-i18n="audio.error">
           Die Audio-Datei konnte nicht geladen werden. Bitte öffne <strong>briefing.mp3</strong> direkt oder lade die Seite neu.
         </div>
       </div>
@@ -1461,14 +1508,14 @@
 
         <div class="deck-toolbar">
           <div class="deck-title-group">
-            <div class="section-eyebrow">02 // Präsentation · Pre-NDA</div>
-            <h2>YourGaya Investor Teaser Deck</h2>
+            <div class="section-eyebrow" data-i18n="deck.eyebrow">02 // Präsentation · Pre-NDA</div>
+            <h2 data-i18n="deck.title">YourGaya Investor Teaser Deck</h2>
             <div class="deck-meta">
-              <span>9 Folien</span>
+              <span data-i18n="deck.slides">9 Folien</span>
               <span class="dot">•</span>
               <span>16:9 PDF</span>
               <span class="dot">•</span>
-              <span>Streng vertraulich</span>
+              <span data-i18n="deck.conf">Streng vertraulich</span>
             </div>
           </div>
 
@@ -1478,7 +1525,7 @@
                 <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
                 <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>
               </svg>
-              <span>Vollbild</span>
+              <span data-i18n="deck.fullscreen">Vollbild</span>
             </button>
 
             <button type="button" class="action-btn" id="btn-print" title="Präsentation drucken">
@@ -1487,10 +1534,10 @@
                 <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
                 <rect x="6" y="14" width="12" height="8"/>
               </svg>
-              <span>Drucken</span>
+              <span data-i18n="deck.print">Drucken</span>
             </button>
 
-            <a href="yourgaya-pre-nda.pdf?v=3" download="YOURGAYA-Pre-NDA-Investor-Teaser.pdf" class="action-btn primary" title="PDF herunterladen">
+            <a id="btn-download" href="yourgaya-pre-nda.pdf?v=4" download="YOURGAYA-Pre-NDA-Investor-Teaser.pdf" class="action-btn primary" title="PDF herunterladen">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                 <polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
@@ -1505,36 +1552,36 @@
           <div class="pdf-stage" id="pdf-stage">
             <button type="button" class="btn-exit-fs" id="btn-exit-fs" aria-label="Vollbild beenden">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-              <span>Schließen</span>
+              <span data-i18n="deck.close">Schließen</span>
             </button>
 
             <!-- Wird per JS erst nach Seitenload & nur ab Desktop-Breite (>= 768px) eingehängt,
                  damit Safari/Mobile-Browser keinen hängenden Ladebalken durch versteckte PDF-Objekte erzeugen -->
             <div id="pdf-embed-mount" class="pdf-object">
               <div class="inline-pdf-fallback">
-                <img src="briefing-cover.jpg?v=2" alt="YOURGAYA Pre-NDA Investor Teaser Vorschau" loading="lazy" decoding="async">
-                <p style="font-size: 0.86rem; color: #a3bcaf; max-width: 440px;">
+                <img id="fallback-cover-img" src="briefing-cover.jpg?v=4" alt="YOURGAYA Pre-NDA Investor Teaser Vorschau" loading="lazy" decoding="async">
+                <p data-i18n="deck.loading" style="font-size: 0.86rem; color: #a3bcaf; max-width: 440px;">
                   Präsentation wird geladen …
                 </p>
-                <a href="yourgaya-pre-nda.pdf?v=3" target="_blank" rel="noopener noreferrer" class="action-btn primary">PDF öffnen</a>
+                <a id="fallback-open-link" href="yourgaya-pre-nda.pdf?v=4" target="_blank" rel="noopener noreferrer" class="action-btn primary" data-i18n="deck.openPdf">PDF öffnen</a>
               </div>
             </div>
           </div>
 
           <div class="deck-helper-note">
-            <span>Tipp: Innerhalb des Rahmens scrollen, um alle 9 Folien durchzusehen.</span>
-            <a href="yourgaya-pre-nda.pdf?v=3" target="_blank" rel="noopener noreferrer">In eigenem Tab öffnen →</a>
+            <span data-i18n="deck.tip">Tipp: Innerhalb des Rahmens scrollen, um alle 9 Folien durchzusehen.</span>
+            <a id="helper-open-link" href="yourgaya-pre-nda.pdf?v=4" target="_blank" rel="noopener noreferrer" data-i18n="deck.newTab">In eigenem Tab öffnen →</a>
           </div>
         </div>
 
         <!-- Mobile Fallback (optimiert für iOS & Android) -->
         <div class="mobile-deck-fallback">
-          <a href="yourgaya-pre-nda.pdf?v=3" target="_blank" rel="noopener noreferrer" class="cover-preview-link" aria-label="Präsentation öffnen (9 Folien, PDF)">
-            <img src="briefing-cover.jpg?v=2" alt="YOURGAYA Pre-NDA Investor Teaser – Titelfolie" decoding="async">
+          <a id="mobile-open-link" href="yourgaya-pre-nda.pdf?v=4" target="_blank" rel="noopener noreferrer" class="cover-preview-link" aria-label="Präsentation öffnen (9 Folien, PDF)">
+            <img id="mobile-cover-img" src="briefing-cover.jpg?v=4" alt="YOURGAYA Pre-NDA Investor Teaser – Titelfolie" decoding="async">
             <div class="cover-overlay">
               <span class="cover-open-pill">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                Präsentation öffnen · 9 Folien
+                <span data-i18n="deck.mobileOpen">Präsentation öffnen · 9 Folien</span>
               </span>
             </div>
           </a>
@@ -1554,7 +1601,7 @@
 
         <div class="contact-layout">
           <div>
-            <div class="section-eyebrow">03 // Nächster Schritt</div>
+            <div class="section-eyebrow" data-i18n="contact.eyebrow">03 // Nächster Schritt</div>
             <div class="founder-row">
               <div class="founder-monogram" aria-hidden="true">LZ</div>
               <div>
@@ -1562,7 +1609,7 @@
                 <p class="founder-role">Founder, YOURGAYA</p>
               </div>
             </div>
-            <p class="contact-note">
+            <p class="contact-note" data-i18n="contact.note">
               Für ein kurzes Gespräch oder einen persönlichen Termin, NDA-Unterlagen sowie Zugang zum vollständigen Investor Pitch Deck melde dich gerne direkt über deinen bevorzugten Kanal.
             </p>
           </div>
@@ -1570,6 +1617,7 @@
           <div class="contact-grid">
             <!-- WhatsApp -->
             <a
+              id="contact-whatsapp-link"
               href="https://wa.me/352691209689?text=Hallo%20Leonid%2C%20ich%20habe%20mir%20gerade%20das%20YourGaya%20Pre-NDA-Briefing%20angesehen%20und%20freue%20mich%20%C3%BCber%20ein%20Gespr%C3%A4ch."
               target="_blank"
               rel="noopener noreferrer"
@@ -1582,7 +1630,7 @@
               </span>
               <span style="min-width:0;">
                 <span class="contact-label">WhatsApp</span>
-                <span class="contact-value">Nachricht senden</span>
+                <span class="contact-value" data-i18n="contact.wa">Nachricht senden</span>
               </span>
             </a>
 
@@ -1594,20 +1642,20 @@
                 </svg>
               </span>
               <span style="min-width:0;">
-                <span class="contact-label">Telefon</span>
+                <span class="contact-label" data-i18n="contact.phone">Telefon</span>
                 <span class="contact-value">+352 691 209 689</span>
               </span>
             </a>
 
             <!-- E-Mail -->
-            <a href="mailto:leonid@yourgaya.de?subject=YourGaya%20Pre-NDA%20Briefing%20%E2%80%93%20Gespr%C3%A4chsanfrage" class="contact-item">
+            <a id="contact-email-link" href="mailto:leonid@yourgaya.de?subject=YourGaya%20Pre-NDA%20Briefing%20%E2%80%93%20Gespr%C3%A4chsanfrage" class="contact-item">
               <span class="contact-icon" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
                 </svg>
               </span>
               <span style="min-width:0;">
-                <span class="contact-label">E-Mail</span>
+                <span class="contact-label" data-i18n="contact.email">E-Mail</span>
                 <span class="contact-value">leonid@yourgaya.de</span>
               </span>
             </a>
@@ -1646,7 +1694,7 @@
   <footer class="briefing-footer">
     <div class="footer-inner">
       <span>© YOURGAYA 2026</span>
-      <a href="https://www.yourgaya.de/" class="footer-link">Zur Hauptseite →</a>
+      <a href="https://www.yourgaya.de/" class="footer-link" data-i18n="footer.home">Zur Hauptseite →</a>
     </div>
   </footer>
 
@@ -1657,6 +1705,10 @@
       // ========================================================================
       // 1. CUSTOM AUDIO PLAYER (KEIN AUTOPLAY, WAVEFORM, SPEED, KAPITEL)
       // ========================================================================
+      const urlLang = new URLSearchParams(window.location.search).get('lang');
+      let currentLang = (urlLang === 'en' || urlLang === 'de')
+        ? urlLang
+        : ((() => { try { return localStorage.getItem('yourgaya_lang'); } catch (_) { return null; } })() === 'en' ? 'en' : 'de');
       const audio = document.getElementById('briefing-audio');
       const card = document.getElementById('audio-card');
       const btnPlay = document.getElementById('btn-play');
@@ -1710,7 +1762,7 @@
         card.classList.toggle('is-playing', playing);
         iconPlay.style.display = playing ? 'none' : 'block';
         iconPause.style.display = playing ? 'block' : 'none';
-        btnPlay.setAttribute('aria-label', playing ? 'Audio pausieren' : 'Audio abspielen');
+        btnPlay.setAttribute('aria-label', currentLang === 'en' ? (playing ? 'Pause audio' : 'Play audio') : (playing ? 'Audio pausieren' : 'Audio abspielen'));
       }
 
       function updateChapters(currentTime) {
@@ -1772,7 +1824,7 @@
         timeTotal.textContent = formatTime(dur);
         waveform.setAttribute('aria-valuemax', String(Math.round(dur)));
         waveform.setAttribute('aria-valuenow', String(Math.round(cur)));
-        waveform.setAttribute('aria-valuetext', `${formatTime(cur)} von ${formatTime(dur)}`);
+        waveform.setAttribute('aria-valuetext', currentLang === 'en' ? `${formatTime(cur)} of ${formatTime(dur)}` : `${formatTime(cur)} von ${formatTime(dur)}`);
         updateChapters(cur);
       }
 
@@ -1928,6 +1980,151 @@
         audioError.classList.add('visible');
       });
 
+      // ========================================================================
+      // 4. DE / EN SPRACHUMSCHALTER (SYNCHRON MIT WWW.YOURGAYA.DE + PDF-WECHSEL)
+      // ========================================================================
+      const BRIEFING_I18N = {
+        de: {
+          pageTitle: 'YOURGAYA – Vertrauliches Pre-NDA Investoren-Briefing',
+          'intro.kicker': 'Pre-NDA Investor Briefing · 2026',
+          'intro.title': 'Willkommen zum <span>YourGaya</span> Briefing.',
+          'intro.sub': 'Kompakte Einführung in die Idee und die Besonderheit der Produktarchitektur.',
+          'audio.eyebrow': '01 // Audio-Einführung',
+          'audio.title': 'Produkt, Besonderheit &amp; die Idee hinter YourGaya',
+          'audio.desc': 'Kurze Einordnung zu Wirkprinzip, Besonderheit und Markenidee (Pre-NDA).',
+          'audio.ch1': 'Einstieg &amp; Kontext',
+          'audio.ch2': 'Das Wirkprinzip',
+          'audio.ch3': 'Produkt-Besonderheit',
+          'audio.ch4': 'Vision &amp; Partnerschaft',
+          'audio.error': 'Die Audio-Datei konnte nicht geladen werden. Bitte öffne <strong>briefing.mp3</strong> direkt oder lade die Seite neu.',
+          'deck.eyebrow': '02 // Präsentation · Pre-NDA',
+          'deck.title': 'YourGaya Investor Teaser Deck',
+          'deck.slides': '9 Folien',
+          'deck.conf': 'Streng vertraulich',
+          'deck.fullscreen': 'Vollbild',
+          'deck.print': 'Drucken',
+          'deck.close': 'Schließen',
+          'deck.loading': 'Präsentation wird geladen …',
+          'deck.openPdf': 'PDF öffnen',
+          'deck.tip': 'Tipp: Innerhalb des Rahmens scrollen, um alle 9 Folien durchzusehen.',
+          'deck.newTab': 'In eigenem Tab öffnen →',
+          'deck.mobileOpen': 'Präsentation öffnen · 9 Folien',
+          'contact.eyebrow': '03 // Nächster Schritt',
+          'contact.note': 'Für ein kurzes Gespräch oder einen persönlichen Termin, NDA-Unterlagen sowie Zugang zum vollständigen Investor Pitch Deck melde dich gerne direkt über deinen bevorzugten Kanal.',
+          'contact.wa': 'Nachricht senden',
+          'contact.phone': 'Telefon',
+          'contact.email': 'E-Mail',
+          'footer.home': 'Zur Hauptseite →',
+          waUrl: 'https://wa.me/352691209689?text=Hallo%20Leonid%2C%20ich%20habe%20mir%20gerade%20das%20YourGaya%20Pre-NDA-Briefing%20angesehen%20und%20freue%20mich%20%C3%BCber%20ein%20Gespr%C3%A4ch.',
+          mailUrl: 'mailto:leonid@yourgaya.de?subject=YourGaya%20Pre-NDA%20Briefing%20%E2%80%93%20Gespr%C3%A4chsanfrage',
+          fsTitle: 'Präsentation im Vollbild anzeigen',
+          printTitle: 'Präsentation drucken',
+          dlTitle: 'PDF herunterladen',
+          homeLabel: 'YOURGAYA Hauptseite',
+          mobileLinkLabel: 'Präsentation öffnen (9 Folien, PDF)',
+          playLabel: 'Audio abspielen',
+          pauseLabel: 'Audio pausieren'
+        },
+        en: {
+          pageTitle: 'YOURGAYA – Confidential Pre-NDA Investor Briefing',
+          'intro.kicker': 'Pre-NDA Investor Briefing · 2026',
+          'intro.title': 'Welcome to the <span>YourGaya</span> Briefing.',
+          'intro.sub': 'A concise introduction to the concept and the architecture behind our product.',
+          'audio.eyebrow': '01 // Audio Introduction (German)',
+          'audio.title': 'Product, Edge &amp; the Idea Behind YourGaya',
+          'audio.desc': 'Short overview of the mechanism, product edge, and brand vision (Pre-NDA · German audio).',
+          'audio.ch1': 'Intro &amp; Context',
+          'audio.ch2': 'The Mechanism',
+          'audio.ch3': 'Product Edge',
+          'audio.ch4': 'Vision &amp; Partnership',
+          'audio.error': 'The audio file could not be loaded. Please open <strong>briefing.mp3</strong> directly or reload the page.',
+          'deck.eyebrow': '02 // Presentation · Pre-NDA',
+          'deck.title': 'YourGaya Investor Teaser Deck',
+          'deck.slides': '9 Slides',
+          'deck.conf': 'Strictly confidential',
+          'deck.fullscreen': 'Fullscreen',
+          'deck.print': 'Print',
+          'deck.close': 'Close',
+          'deck.loading': 'Loading presentation …',
+          'deck.openPdf': 'Open PDF',
+          'deck.tip': 'Tip: Scroll inside the frame to browse all 9 slides.',
+          'deck.newTab': 'Open in new tab →',
+          'deck.mobileOpen': 'Open presentation · 9 slides',
+          'contact.eyebrow': '03 // Next Step',
+          'contact.note': 'For a brief intro call or personal meeting, NDA documents, and access to the full Investor Pitch Deck, feel free to reach out via your preferred channel.',
+          'contact.wa': 'Send message',
+          'contact.phone': 'Phone',
+          'contact.email': 'Email',
+          'footer.home': 'Back to main site →',
+          waUrl: 'https://wa.me/352691209689?text=Hi%20Leonid%2C%20I%20just%20reviewed%20the%20YourGaya%20Pre-NDA%20briefing%20and%20would%20love%20to%20connect.',
+          mailUrl: 'mailto:leonid@yourgaya.de?subject=YourGaya%20Pre-NDA%20Briefing%20%E2%80%93%20Intro%20Request',
+          fsTitle: 'View presentation fullscreen',
+          printTitle: 'Print presentation',
+          dlTitle: 'Download PDF',
+          homeLabel: 'YOURGAYA Main Site',
+          mobileLinkLabel: 'Open presentation (9 slides, PDF)',
+          playLabel: 'Play audio',
+          pauseLabel: 'Pause audio'
+        }
+      };
+
+      const langBtns = document.querySelectorAll('.lang-btn');
+      function applyLang(lang, persist) {
+        currentLang = (lang === 'en') ? 'en' : 'de';
+        if (persist) {
+          try { localStorage.setItem('yourgaya_lang', currentLang); } catch (_) {}
+        }
+        const dict = BRIEFING_I18N[currentLang];
+        const cfg = DECK_FILES[currentLang];
+
+        document.documentElement.lang = currentLang;
+        document.title = dict.pageTitle;
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key] !== undefined) el.innerHTML = dict[key];
+        });
+
+        langBtns.forEach(btn => {
+          const isActive = btn.dataset.lang === currentLang;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        });
+
+        const dl = document.getElementById('btn-download');
+        if (dl) { dl.href = cfg.pdf; dl.setAttribute('download', cfg.download); dl.title = dict.dlTitle; }
+        const fbLink = document.getElementById('fallback-open-link');
+        if (fbLink) fbLink.href = cfg.pdf;
+        const hpLink = document.getElementById('helper-open-link');
+        if (hpLink) hpLink.href = cfg.pdf;
+        const mobLink = document.getElementById('mobile-open-link');
+        if (mobLink) { mobLink.href = cfg.pdf; mobLink.setAttribute('aria-label', dict.mobileLinkLabel); }
+        const fbCov = document.getElementById('fallback-cover-img');
+        if (fbCov) { fbCov.src = cfg.cover; fbCov.alt = cfg.alt; }
+        const mobCov = document.getElementById('mobile-cover-img');
+        if (mobCov) { mobCov.src = cfg.cover; mobCov.alt = cfg.alt; }
+        if (activeIframe) {
+          activeIframe.src = cfg.pdf + '#view=FitH&toolbar=0&navpanes=0';
+          activeIframe.title = cfg.title;
+        }
+
+        const fsBtn = document.getElementById('btn-fullscreen');
+        if (fsBtn) fsBtn.title = dict.fsTitle;
+        const prBtn = document.getElementById('btn-print');
+        if (prBtn) prBtn.title = dict.printTitle;
+        const homeLink = document.getElementById('brand-home-link');
+        if (homeLink) homeLink.setAttribute('aria-label', dict.homeLabel);
+        const wa = document.getElementById('contact-whatsapp-link');
+        if (wa) wa.href = dict.waUrl;
+        const mail = document.getElementById('contact-email-link');
+        if (mail) mail.href = dict.mailUrl;
+        btnPlay.setAttribute('aria-label', (!audio.paused && !audio.ended) ? dict.pauseLabel : dict.playLabel);
+      }
+
+      langBtns.forEach(btn => {
+        btn.addEventListener('click', () => applyLang(btn.dataset.lang, true));
+      });
+
       updateProgressUI();
 
       // ========================================================================
@@ -1938,17 +2135,43 @@
       const desktopMedia = window.matchMedia('(min-width: 768px)');
       let pdfMounted = false;
 
+      const DECK_FILES = {
+        de: {
+          pdf: 'yourgaya-pre-nda.pdf?v=4',
+          download: 'YOURGAYA-Pre-NDA-Investor-Teaser.pdf',
+          cover: 'briefing-cover.jpg?v=4',
+          title: 'YOURGAYA Pre-NDA Investor Teaser PDF',
+          alt: 'YOURGAYA Pre-NDA Investor Teaser – Titelfolie'
+        },
+        en: {
+          pdf: 'yourgaya-pre-nda-en.pdf?v=1',
+          download: 'YOURGAYA-Pre-NDA-Investor-Teaser-EN.pdf',
+          cover: 'briefing-cover-en.jpg?v=1',
+          title: 'YOURGAYA Pre-NDA Investor Teaser PDF (EN)',
+          alt: 'YOURGAYA Pre-NDA Investor Teaser – Cover Slide'
+        }
+      };
+
+      let activeIframe = null;
+      function getPdfUrl() {
+        return (DECK_FILES[currentLang] || DECK_FILES.de).pdf;
+      }
+
       function mountDesktopPdfIfNeeded() {
         if (pdfMounted || !pdfEmbedMount || !desktopMedia.matches) return;
         pdfMounted = true;
+        const cfg = DECK_FILES[currentLang] || DECK_FILES.de;
         const iframe = document.createElement('iframe');
         iframe.className = 'pdf-object';
-        iframe.src = 'yourgaya-pre-nda.pdf?v=3#view=FitH&toolbar=0&navpanes=0';
-        iframe.title = 'YOURGAYA Pre-NDA Investor Teaser PDF';
+        iframe.src = cfg.pdf + '#view=FitH&toolbar=0&navpanes=0';
+        iframe.title = cfg.title;
         iframe.loading = 'lazy';
         pdfEmbedMount.innerHTML = '';
         pdfEmbedMount.appendChild(iframe);
+        activeIframe = iframe;
       }
+
+      applyLang(currentLang, false);
 
       const schedulePdfMount = () => {
         setTimeout(mountDesktopPdfIfNeeded, 150);
@@ -1983,7 +2206,7 @@
       }
 
       const openPdfTab = () => {
-        window.open('yourgaya-pre-nda.pdf?v=3', '_blank', 'noopener,noreferrer');
+        window.open(getPdfUrl(), '_blank', 'noopener,noreferrer');
       };
 
       if (btnFullscreen) {
@@ -2022,7 +2245,7 @@
         btnPrint.addEventListener('click', () => {
           // Auf Mobilgeräten oder wenn iframe-Druck blockiert ist: PDF sauber öffnen
           if (window.innerWidth < 768) {
-            showToast('PDF wird zum Drucken geöffnet …');
+            showToast(currentLang === 'en' ? 'Opening PDF for printing …' : 'PDF wird zum Drucken geöffnet …');
             openPdfTab();
             return;
           }
@@ -2032,7 +2255,7 @@
 
             const frame = document.createElement('iframe');
             frame.id = 'pdf-print-frame';
-            frame.src = 'yourgaya-pre-nda.pdf?v=3';
+            frame.src = getPdfUrl();
             frame.style.position = 'fixed';
             frame.style.right = '0';
             frame.style.bottom = '0';
@@ -2046,13 +2269,13 @@
                   frame.contentWindow.focus();
                   frame.contentWindow.print();
                 } catch (_) {
-                  showToast('Drucken im Browser-PDF-Tab gestartet');
+                  showToast(currentLang === 'en' ? 'Opened in browser PDF tab for printing' : 'Drucken im Browser-PDF-Tab gestartet');
                   openPdfTab();
                 }
               }, 350);
             };
             document.body.appendChild(frame);
-            showToast('Druckdialog wird vorbereitet …');
+            showToast(currentLang === 'en' ? 'Preparing print dialog …' : 'Druckdialog wird vorbereitet …');
           } catch (_) {
             openPdfTab();
           }
