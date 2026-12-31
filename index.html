@@ -452,7 +452,7 @@
        - Other Sports (#multi-sport): Sowohl auf PC als auch Mobile sofort kristallklar,
          ohne Weichzeichner / Skalierungs-Ghosting (1.0s Standbild)
        - Marathon, Cycling, Hyrox:
-         PC (>= 1024px): 4.5s Standbild mit sanftem Ken-Burns-Dissolve
+         PC (>= 1024px): 3.5s Standbild mit sanftem Ken-Burns-Dissolve
          Mobile (< 1024px): 100% gestochen scharfes Standbild ohne Video
        ============================================================== */
     #multi-sport .still-image {
@@ -1957,7 +1957,7 @@
       // 2. HERO VIDEO (Managed by #hero-full-video handler - 0 to 49s full loop)
 
       // 3. STANDBILD -> SCROLL-VIDEO SYNCHRONISATION
-      // Marathon, Cycling, Hyrox (PC >= 1024px): 4.5s Standbild mit sanftem Ken Burns Dissolve
+      // Marathon, Cycling, Hyrox (PC >= 1024px): 3.5s Standbild mit sanftem Ken Burns Dissolve
       // Marathon, Cycling, Hyrox (Mobile < 1024px): Bleiben 100% reines Standbild
       // Other Sports (#multi-sport, PC & Mobile): 1.0s Standbild, startet dann sofort kristallklar & flüssig
       const isMobileDevice = () => window.innerWidth < 1024;
@@ -2042,10 +2042,10 @@
 
               // Standbild-Dauer:
               // Für #multi-sport (PC & Mobile): 1.0s für schnellen, optimalen Start
-              // Für Marathon, Cycling, Hyrox (PC): 4.5s
-              const delay = isMultiSport ? 1000 : 4500;
+              // Für Marathon, Cycling, Hyrox (PC): 3.5s
+              const delay = isMultiSport ? 1000 : 3500;
               if (badgeText) {
-                badgeText.textContent = isMultiSport ? 'Standbild aktiv (1.0s)...' : 'Standbild aktiv (4.5s)...';
+                badgeText.textContent = isMultiSport ? 'Standbild aktiv (1.0s)...' : 'Standbild aktiv (3.5s)...';
               }
 
               clearTimeout(startTimeout);
